@@ -21,7 +21,7 @@
 - Supabase security, performance and health issue checks returned no findings at the final check.
 - The first migration attempt failed on a composite foreign-key constraint and was corrected before the successful application.
 - GitHub Actions CI passed for commit `b9a78312eeb29ad95b77bd85a7c25e47dd5eec30`: dependency installation, TypeScript typecheck and Vite production build all completed successfully.
-- Remote migrations were applied via Supabase MCP. A canonical local replayable migration export remains to be generated and committed.
+- Remote migrations were applied via Supabase MCP. A canonical baseline migration was exported from the live catalog and committed at `supabase/migrations/20261204120000_canonical_platform_baseline.sql`. It is a clean-project baseline, not a migration to reapply to the already-provisioned live project. The pre-existing `public.rls_auto_enable()` permission hardening is environment-specific and documented separately.
 - The official logo asset is not in the repository tree; the current typographic mark is a temporary placeholder, not the official logo.
 - Supabase project URL and publishable key are configured as public frontend build variables in Cloudflare Pages. Provider credentials, R2 and a custom domain are not configured.
 - No AI model calls, outreach, publication, paid campaigns, billing or customer-facing automation are active.
