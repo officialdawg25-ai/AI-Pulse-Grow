@@ -12,7 +12,7 @@
 - Verification and dispute events are written to the audit ledger.
 
 ## Source review limitation
-The source library currently stores private documents and records HTTPS website URLs, but does not extract or crawl their contents. A reviewer must inspect the original document or linked website before verifying a fact. The system does not claim that a source was automatically analysed.
+The source library stores private documents and can fetch one authorised public HTTPS page into private text storage. It does not extract PDF/Office documents or crawl links. A reviewer must inspect the original document or fetched website text before verifying a fact. The system does not claim that raw source content was automatically analysed by AI.
 
 ## Outreach control
 The Prospect CRM can now submit an exact message and recipient for approval. The approval service requires a same-workspace prospect, documented consent and a contact method. This only records an approval request; no message is sent.
