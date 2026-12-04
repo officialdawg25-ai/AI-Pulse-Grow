@@ -27,10 +27,10 @@ Deno.serve(async(req:Request)=>{
   if(type==="send_message"){
    const prospectId=String((payload as Record<string,unknown>).prospect_id||"");
    if(!/^[0-9a-f-]{36}$/i.test(prospectId))return reply(req,400,{error:"prospect_id_required_for_outreach"});
-   const{data:prospect}=await admin.from("prospects").select("consent_status,consent_evidence,email,phone").eq("id",prospectId).eq("organization_id",org).maybeSingle();
+   const{data:prospect}=await admin.from("prospects").select("consent_status,consent_evidence,contact_email,contact_phone").eq("id",prospectId).eq("organization_id",org).maybeSingle();
    if(!prospect)return reply(req,404,{error:"prospect_not_found"});
    if(prospect.consent_status!=="consented"||!prospect.consent_evidence)return reply(req,403,{error:"documented_consent_required"});
-   if(!prospect.email&&!prospect.phone)return reply(req,422,{error:"prospect_contact_method_missing"});
+   if(!prospect.contact_email&&!prospect.contact_phone)return reply(req,422,{error:"prospect_contact_method_missing"});
   }
   const digest=await hash(payload);
   const{data:created,error}=await admin.from("approval_requests").insert({organization_id:org,requested_by:u.user.id,action_type:type,action_payload:payload,payload_sha256:digest,status:"pending",expires_at:new Date(Date.now()+7*24*60*60*1000).toISOString()}).select("id,action_type,action_payload,payload_sha256,status,expires_at,created_at").single();
