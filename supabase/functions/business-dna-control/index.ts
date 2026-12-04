@@ -25,7 +25,9 @@ Deno.serve(async(req:Request)=>{
   if(!/^[0-9a-f-]{36}$/i.test(sourceId))return reply(req,400,{error:"source_reference_required"});
   const{data:source}=await admin.from("business_sources").select("id").eq("id",sourceId).eq("organization_id",org).maybeSingle();
   if(!source)return reply(req,404,{error:"source_not_found_in_workspace"});
-  const{data:fact,error}=await admin.from("business_facts").insert({organization_id:org,business_profile_id:(await admin.from("business_profiles").select("id").eq("organization_id",org).single()).data?.id,source_id:sourceId,fact_key:key,fact_value:{value},confidence,verification_status:"unverified",created_by:u.user.id}).select("id,fact_key,fact_value,source_id,confidence,verification_status,created_at").single();
+  const{data:profile}=await admin.from("business_profiles").select("id").eq("organization_id",org).maybeSingle();
+  if(!profile)return reply(req,409,{error:"business_profile_required"});
+  const{data:fact,error}=await admin.from("business_facts").insert({organization_id:org,business_profile_id:profile.id,source_id:sourceId,fact_key:key,fact_value:{value},confidence,verification_status:"unverified",created_by:u.user.id}).select("id,fact_key,fact_value,source_id,confidence,verification_status,created_at").single();
   if(error||!fact)return reply(req,500,{error:"fact_creation_failed"});
   await admin.from("audit_events").insert({organization_id:org,actor_id:u.user.id,event_type:"business_fact_created",resource_type:"business_fact",resource_id:fact.id,event_data:{fact_key:key,source_id:sourceId}});
   return reply(req,201,{fact});
