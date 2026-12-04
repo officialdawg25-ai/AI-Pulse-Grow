@@ -51,10 +51,13 @@ Deno.serve(async(req:Request)=>{
  const prompt=typeof task.input?.request==="string"?task.input.request.trim():"";
  if(prompt.length<12||prompt.length>5000)return reply(req,400,{error:"task_request_length_invalid"});
  let agent;try{agent=selectAgent(task.task_type)}catch{return reply(req,422,{error:"specialist_not_registered"})}
+ const metricsPromise=["analytics","reporting"].includes(task.task_type)
+  ? admin.from("metric_observations").select("source_name,source_url,metric_name,metric_value,metric_unit,period_start,period_end,coverage_note,attribution_note,observed_at").eq("organization_id",task.organization_id).order("observed_at",{ascending:false}).limit(100)
+  : Promise.resolve({data:[]});
  const [{data:profile},{data:facts},{data:metrics}]=await Promise.all([
   admin.from("business_profiles").select("business_name,website_url,industry,business_stage,business_summary,status").eq("organization_id",task.organization_id).maybeSingle(),
   admin.from("business_facts").select("id,fact_key,fact_value,confidence,source_id,verification_status").eq("organization_id",task.organization_id).eq("verification_status","verified").limit(60),
-  admin.from("metric_observations").select("source_name,source_url,metric_name,metric_value,metric_unit,period_start,period_end,coverage_note,attribution_note,observed_at").eq("organization_id",task.organization_id).order("observed_at",{ascending:false}).limit(100)
+  metricsPromise
  ]);
  const metricContext=["analytics","reporting"].includes(task.task_type)?(metrics??[]).map(x=>({...x,evidence_class:"owner_reported_unverified"})):[];
  const context={business_profile:profile?{...profile,evidence_class:profile.status==="verified"?"verified":"owner_provided_unverified"}:null,verified_facts:facts??[],owner_reported_metrics:metricContext,source_content_available:false};
