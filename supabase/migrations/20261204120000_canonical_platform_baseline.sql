@@ -259,7 +259,7 @@ CREATE TABLE public.ai_tasks (
   CONSTRAINT ai_tasks_pkey PRIMARY KEY (id),
   CONSTRAINT ai_tasks_requested_by_fkey FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE RESTRICT,
   CONSTRAINT ai_tasks_status_check CHECK ((status = ANY (ARRAY['queued'::text, 'processing'::text, 'awaiting_approval'::text, 'completed'::text, 'failed'::text, 'cancelled'::text]))),
-  CONSTRAINT ai_tasks_task_type_check CHECK ((task_type = ANY (ARRAY['business_dna'::text, 'research'::text, 'strategy'::text, 'content'::text, 'seo'::text, 'campaign_plan'::text, 'analytics'::text, 'sales_research'::text, 'other'::text])))
+  CONSTRAINT ai_tasks_task_type_check CHECK ((task_type = ANY (ARRAY['business_dna'::text, 'research'::text, 'strategy'::text, 'content'::text, 'seo'::text, 'campaign_plan'::text, 'analytics'::text, 'sales_research'::text, 'other'::text, 'marketing_strategy'::text, 'client_success'::text, 'operations'::text, 'finance'::text, 'compliance'::text, 'customer_retention'::text, 'campaign_review'::text, 'reporting'::text, 'competitor_analysis'::text])))
 );
 
 CREATE TABLE public.agent_runs (
