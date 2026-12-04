@@ -86,3 +86,8 @@ Before implementing the live data and intelligence layer, verify:
 - selected model-provider account, API key availability and hard spend limit.
 
 Until then, the application must remain safe-by-default and must not simulate live operational data.
+
+
+## Post-audit status update
+
+The project was initially observed as `INACTIVE`, then `COMING_UP`. The user subsequently unpaused the project. The latest verified status is `ACTIVE_HEALTHY` on PostgreSQL 17 in `eu-west-1`. No restore operation was issued by the assistant. The confirmed project ref and URL remain unchanged.
