@@ -66,7 +66,7 @@ function validatePublicUrl(raw) {
   const host = parsed.hostname.toLowerCase();
   const blocked = [".localhost",".local",".internal",".test",".invalid",".nip.io",".sslip.io",".xip.io",".localtest.me"];
   if (parsed.protocol !== "https:" || parsed.username || parsed.password || (parsed.port && parsed.port !== "443") ||
-      host.includes(":") || /^(?:\\d{1,3}\\.){3}\\d{1,3}$/.test(host) || host === "localhost" ||
+      host.includes(":") || /^(?:\d{1,3}\\.){3}\d{1,3}$/.test(host) || host === "localhost" ||
       blocked.some(suffix => host.endsWith(suffix)) || host === "metadata.google.internal") {
     throw new Error("https_public_hostname_required");
   }
@@ -128,10 +128,10 @@ async function fetchWebsiteText(rawUrl) {
       .on("title", { text(text) { titleText += text.text; } })
       .on("body", { text(text) { bodyText += text.text + " "; } });
     await new Response(rewriter.transform(new Response(raw))).text();
-    title = titleText.replace(/\\s+/g, " ").trim().slice(0, 180) || title;
+    title = titleText.replace(/\s+/g, " ").trim().slice(0, 180) || title;
     extracted = bodyText;
   }
-  extracted = extracted.replace(/\\s+/g, " ").trim().slice(0, 100000);
+  extracted = extracted.replace(/\s+/g, " ").trim().slice(0, 100000);
   if (extracted.length < 80) throw new Error("website_text_insufficient");
   return { url: current.toString(), title, text: extracted, content_type: contentType };
 }
