@@ -11,10 +11,11 @@ AI Pulse Grow is being built as a commercially accountable growth operation: bus
 - **Phase 3 — Source foundation:** private R2 bucket and authenticated source-ingestion Worker deployed; Business DNA source library added. Website crawling and document extraction remain pending.
 - **Phase 4 — AI gateway:** specialist registry, Anthropic adapter, structured outputs and atomic hard-budget reservations deployed. Live model execution remains blocked until the owner configures a provider key, model, current pricing and non-zero ceiling.
 - **Phase 5 — Human approvals:** authenticated request and decision workflows with payload-integrity checks and audit events deployed. Approval does not trigger external execution.
+- **Phase 6 — Public website:** capability-led landing page and real sign-in/sign-up calls added. The official logo and exact slogan must be restored before production promotion.
 - **Cloudflare Pages:** project `ai-pulse-grow` is linked to this repository. Production branch is `main`; preview deployment succeeded. Production remains on the existing main branch until the implementation branch is reviewed and merged.
 - **Not yet live:** model provider execution, source ingestion, R2 storage, client integrations, outreach, publishing, paid campaigns and billing.
 
-See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md), [Phase 3 source ingestion](docs/PHASE_3_SOURCE_INGESTION.md) [Phase 4 AI gateway](docs/PHASE_4_AI_GATEWAY.md) and [Phase 5 approvals](docs/PHASE_5_APPROVALS.md).
+See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md), [Phase 3 source ingestion](docs/PHASE_3_SOURCE_INGESTION.md) [Phase 4 AI gateway](docs/PHASE_4_AI_GATEWAY.md) [Phase 5 approvals](docs/PHASE_5_APPROVALS.md) and [Phase 6 public website](docs/PHASE_6_PUBLIC_SITE.md).
 
 ## Product architecture
 
