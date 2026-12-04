@@ -59,6 +59,83 @@ async function createSource(env, token, row) {
 function safeName(value) {
   return String(value || "source").normalize("NFKC").replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^\.+/, "").slice(0, 100) || "source";
 }
+
+function validatePublicUrl(raw) {
+  let parsed;
+  try { parsed = new URL(raw); } catch { throw new Error("valid_url_required"); }
+  const host = parsed.hostname.toLowerCase();
+  const blocked = [".localhost",".local",".internal",".test",".invalid",".nip.io",".sslip.io",".xip.io",".localtest.me"];
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password || (parsed.port && parsed.port !== "443") ||
+      host.includes(":") || /^(?:\\d{1,3}\\.){3}\\d{1,3}$/.test(host) || host === "localhost" ||
+      blocked.some(suffix => host.endsWith(suffix)) || host === "metadata.google.internal") {
+    throw new Error("https_public_hostname_required");
+  }
+  return parsed;
+}
+async function readBounded(response, maxBytes) {
+  if (!response.body) return "";
+  const declared = Number(response.headers.get("Content-Length") || "0");
+  if (declared > maxBytes) throw new Error("website_response_too_large");
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > maxBytes) { await reader.cancel(); throw new Error("website_response_too_large"); }
+    chunks.push(part.value);
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { merged.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder("utf-8", { fatal: false }).decode(merged);
+}
+async function fetchWebsiteText(rawUrl) {
+  let current = validatePublicUrl(rawUrl);
+  let response = null;
+  for (let hop = 0; hop <= 3; hop++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      response = await fetch(current.toString(), {
+        method: "GET", redirect: "manual", signal: controller.signal,
+        headers: { "Accept": "text/html,application/xhtml+xml,text/plain;q=0.8", "User-Agent": "AIPulseGrowSourceBot/1.0" }
+      });
+    } catch {
+      throw new Error("website_fetch_failed_or_timed_out");
+    } finally { clearTimeout(timeout); }
+    if ([301,302,303,307,308].includes(response.status)) {
+      const location = response.headers.get("Location");
+      if (!location || hop === 3) throw new Error("website_redirect_limit_exceeded");
+      current = validatePublicUrl(new URL(location, current).toString());
+      continue;
+    }
+    break;
+  }
+  if (!response || response.status !== 200) throw new Error("website_response_not_ok");
+  const contentType = (response.headers.get("Content-Type") || "").toLowerCase();
+  if (!contentType.includes("text/html") && !contentType.includes("application/xhtml+xml") && !contentType.includes("text/plain")) {
+    throw new Error("website_content_type_not_supported");
+  }
+  const raw = await readBounded(response, 2 * 1024 * 1024);
+  let title = current.hostname;
+  let extracted = raw;
+  if (!contentType.includes("text/plain")) {
+    let titleText = "", bodyText = "";
+    const rewriter = new HTMLRewriter()
+      .on("script,style,noscript,svg,nav,footer,header,iframe,form", { element(element) { element.remove(); } })
+      .on("title", { text(text) { titleText += text.text; } })
+      .on("body", { text(text) { bodyText += text.text + " "; } });
+    await new Response(rewriter.transform(new Response(raw))).text();
+    title = titleText.replace(/\\s+/g, " ").trim().slice(0, 180) || title;
+    extracted = bodyText;
+  }
+  extracted = extracted.replace(/\\s+/g, " ").trim().slice(0, 100000);
+  if (extracted.length < 80) throw new Error("website_text_insufficient");
+  return { url: current.toString(), title, text: extracted, content_type: contentType };
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
@@ -105,6 +182,43 @@ export default {
       }
       const rows = await inserted.json();
       return json(request, env, 201, { source: rows[0], storage: "private-r2", ingestion_status: "pending" });
+    }
+
+    if (request.method === "POST" && url.pathname === "/crawl") {
+      let body;
+      try { body = await request.json(); } catch { return json(request, env, 400, { error: "invalid_json" }); }
+      const organizationId = String(body.organization_id || "");
+      const sourceUrl = String(body.url || "").trim();
+      const permission = body.authorized_to_process === true;
+      if (!/^[0-9a-f-]{36}$/i.test(organizationId)) return json(request, env, 400, { error: "valid_organization_id_required" });
+      if (!permission) return json(request, env, 400, { error: "website_processing_authorisation_required" });
+      if (!(await membership(env, token, user.id, organizationId))) return json(request, env, 403, { error: "workspace_access_denied" });
+      let page;
+      try { page = await fetchWebsiteText(sourceUrl); } catch (error) {
+        return json(request, env, 422, { error: error instanceof Error ? error.message : "website_fetch_failed" });
+      }
+      const filename = "website-extract.txt";
+      const key = "org/" + organizationId + "/sources/" + crypto.randomUUID() + "/" + filename;
+      const bytes = new TextEncoder().encode(page.text);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      const hash = Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, "0")).join("");
+      try {
+        await env.SOURCE_BUCKET.put(key, bytes, { httpMetadata: { contentType: "text/plain; charset=utf-8", contentDisposition: "attachment; filename=\"" + filename + "\"" } });
+      } catch {
+        return json(request, env, 502, { error: "object_storage_write_failed" });
+      }
+      const inserted = await createSource(env, token, {
+        organization_id: organizationId, source_type: "website", source_url: page.url,
+        storage_provider: "cloudflare_r2", object_key: key, title: String(body.title || page.title).slice(0, 180),
+        ingestion_status: "needs_review", created_by: user.id,
+        metadata: { original_url: page.url, original_filename: filename, content_type: page.content_type, extracted_characters: page.text.length, content_sha256: hash, extraction_method: "Cloudflare HTMLRewriter", fetched_at: new Date().toISOString(), human_review_required: true }
+      });
+      if (!inserted.ok) {
+        await env.SOURCE_BUCKET.delete(key);
+        return json(request, env, 502, { error: "source_record_creation_failed" });
+      }
+      const rows = await inserted.json();
+      return json(request, env, 201, { source: rows[0], storage: "private-r2", ingestion_status: "needs_review", note: "Public page text was stored privately. Review the source before verifying facts; no AI analysis was performed." });
     }
 
     if (request.method === "POST" && url.pathname === "/url") {
