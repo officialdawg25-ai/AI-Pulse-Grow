@@ -1,129 +1,67 @@
-# AI Pulse Grow — gated implementation roadmap
+# AI Pulse Grow — implementation roadmap and release gates
 
-Every phase must end with an evidence-based audit, automated tests, security review and explicit acceptance criteria. A phase is not complete because a UI exists.
+The first thirteen foundation phases have been implemented on `foundation/phase-1-platform-baseline`. Production remains on `main`; this branch is available for review through PR #1. “Implemented” below means code/schema/deployment exists, not that every external workflow has been live-tested.
 
-## Phase 1 — Foundation and verified baseline
-**Status:** Complete for repository and connected-account discovery; documentation committed on `foundation/phase-1-platform-baseline`. Application/runtime implementation has not started.
-
-Deliverables:
-- verified repository, infrastructure and permissions inventory;
-- target architecture and operating contracts;
-- decision log and known blockers;
-- isolated development branch and safe change process.
-
-Exit gate:
-- repository baseline is committed and readable;
-- all external resources are either verified or clearly marked blocked;
-- no unrelated venture infrastructure is modified.
+## Phase 1 — Verified baseline
+**Status: complete.** Repository, connected GitHub/Supabase/Cloudflare accounts, permissions, project identity and known blockers audited. No unrelated venture resources were modified.
 
 ## Phase 2 — Platform and tenant foundation
-Deliverables:
-- identify/activate the correct AI Pulse Grow database project (no new paid project without cost review);
-- schema and migration strategy;
-- tenant/workspace membership and role model;
-- RLS policies, server-side authorisation and audit log;
-- secret/configuration boundaries;
-- initial app shell and health/diagnostic endpoints.
-
-Exit gate:
-- cross-tenant isolation tests pass;
-- unauthorised access tests pass;
-- migration replay and rollback strategy verified;
-- no privileged secret is exposed to a browser bundle.
+**Status: implemented; adversarial isolation tests still required.** Multi-tenant schema, owner bootstrap, role model, RLS on all 18 public tables, audit events, canonical clean-project migration, frontend shell and CI.
 
 ## Phase 3 — Business DNA and source intelligence
-Deliverables:
-- structured intake and evidence capture;
-- source provenance, confidence, freshness and conflict handling;
-- versioned Business DNA;
-- secure document/asset ingestion;
-- retrieval limited to authorised tenant material.
-
-Exit gate:
-- source-to-fact traceability demonstrated;
-- unknowns remain unknown;
-- tenant-isolation and deletion/retention tests pass.
+**Status: partially implemented.** Private R2 document storage, authenticated downloads, bounded one-page public HTTPS text extraction, source-linked facts and human verification. PDF/Office parsing, OCR, multi-page crawling, embeddings, semantic retrieval, retention lifecycle and malware scanning remain pending.
 
 ## Phase 4 — Pulse Intelligence and model gateway
-Deliverables:
-- provider-neutral model adapter;
-- initial Claude provider integration after key and spend limit are configured;
-- task/model allowlists and routing;
-- token/cost metering, budget guardrails and prompt versioning;
-- evaluation suite and quality review.
+**Status: backend deployed; live calls gated.** Anthropic adapter, 12-role registry, structured output, usage ledger, atomic budget reservation/settlement and hard stop. A provider key, model ID, verified current pricing and a non-zero workspace budget have not been configured. No live model call has been made.
 
-Exit gate:
-- model calls are server-side;
-- budget exhaustion blocks billable calls;
-- provider failures and timeouts are handled;
-- evaluations meet defined task-specific thresholds.
-
-## Phase 5 — Executive orchestration and specialist agents
-Deliverables:
-- executive orchestrator;
-- scoped specialist agent contracts and tool permissions;
-- task queue, state machine, retries and idempotency;
-- agent memory with tenant scope, provenance and retention;
-- human approval centre.
-
-Exit gate:
-- every agent action is attributable;
-- no agent can self-escalate privileges;
-- approvals bind to exact action payloads;
-- prohibited actions are blocked in tests.
+## Phase 5 — Human approvals and controlled actions
+**Status: approval controls implemented; external executors pending.** Immutable action-payload hash, owner/admin decisions and audit trail. Approval is a decision record only; it does not send, publish, spend, export or sign.
 
 ## Phase 6 — Commercial growth engine
-Deliverables:
-- prospect research and qualification;
-- pipeline and customer lifecycle;
-- strategy, experiment and campaign planning;
-- proposal/quotation drafting;
-- controlled outreach and client onboarding.
+**Status: core planning workflows implemented.** Prospect CRM, qualification, consent evidence, outreach approval checks, campaign planning and creative drafts. No email/SMS/WhatsApp, CRM, social or ad platform is connected.
 
-Exit gate:
-- real source-backed leads only;
-- consent, suppression and opt-out controls work;
-- no message, contract, price commitment or paid campaign is sent/launched without required approval.
-
-## Phase 7 — Delivery, analytics and adaptive growth
-Deliverables:
-- client delivery plans and task ownership;
-- analytics instrumentation and source reconciliation;
-- baseline, KPI and experiment tracking;
-- margin/cost reporting;
-- periodic strategy review and evidence-led iteration.
-
-Exit gate:
-- outputs and business outcomes are clearly separated;
-- reports disclose data coverage and attribution limits;
-- no synthetic customer or performance data is represented as real.
+## Phase 7 — Measurement and adaptive growth
+**Status: measurement register implemented.** Owner-reported metric observations feed analytics/reporting tasks with attribution caveats. Automatic analytics collection, source reconciliation, client reporting exports and outcome attribution remain pending.
 
 ## Phase 8 — Controlled integrations and scale
-Deliverables:
-- WhatsApp and approved workspace integrations;
-- CRM/advertising/analytics connectors as validated;
-- caching, queues, rate limits and capacity controls;
-- disaster recovery, retention and incident response;
-- load, security and cost tests.
-
-Exit gate:
-- each integration has verified permissions and revocation;
-- scale behaviour is measured;
-- cost per tenant/task is observable;
-- incident and recovery procedures are tested.
+**Status: pending.** Integrations require owner-authorised credentials, scopes, cost review, idempotency, revocation and action-specific approvals. Rate limiting, quotas, retention, disaster recovery, load tests and incident exercises remain required.
 
 ## Phase 9 — Noctra Hours integration
-AI Pulse Grow may become a qualified client-acquisition and growth channel for Noctra Hours. Integration must preserve separate company identity, tenant boundaries, finances, customer agreements and technical delivery responsibilities. Shared services must be explicit and auditable.
+**Status: not started.** Any future shared acquisition/delivery workflow must preserve separate company identity, tenant boundaries, finances, contracts, customer data and permissions.
 
 ## Phase 10 — Orion Ventures integration
-Only after AI Pulse Grow and the Noctra integration pass their acceptance gates should the group-level operating system be connected. Orion receives authorised portfolio-level reporting and controls; it does not collapse subsidiary identities, customer data, finances or permissions into one shared tenant.
+**Status: not started.** Orion may receive authorised portfolio-level reporting only after subsidiary controls are accepted. It must not collapse subsidiary identities, customer data, finances or permissions into a shared tenant.
 
-## Change-control rules
+## Additional release-readiness phases
 
-- Work on a feature branch; do not commit directly to `main` during foundation work.
-- Inspect before modifying; preserve any newly discovered existing system.
+### Phase 11 — Production identity and brand
+Restore the official AI Pulse Grow logo and exact slogan, configure the approved domain, Supabase Auth Site URL/Redirect URLs and authorised SMTP provider, and complete a visual/accessibility review.
+
+### Phase 12 — End-to-end validation
+Run authenticated workspace creation, tenant-isolation tests, source upload/download/website-fetch smoke tests, Business DNA verification, budget-hard-stop tests, provider failure/reconciliation tests and approval permission tests. Record evidence and failures.
+
+### Phase 13 — Provider activation and agent evaluation
+Configure the approved model key, model ID, current pricing and explicit budget cap. Run task-specific evaluations, red-team prompt-injection tests, model-quality checks and cost-per-task measurements before enabling production generation.
+
+### Phase 14 — Multi-agent collaboration
+Implement explicit workflow graphs, delegated subtasks, bounded retries, shared task context, evaluation checkpoints and deterministic stop conditions. No parallel agent execution is claimed today.
+
+### Phase 15 — Document intelligence
+Add isolated parsers for PDF/Office, OCR where required, chunking, embeddings, provenance and deletion propagation. Raw source content remains untrusted and must never become executable instructions.
+
+### Phase 16 — External execution integrations
+Add email, messaging, social publishing, advertising, analytics and CRM integrations individually. Each needs verified scopes, tenant isolation, budget caps, idempotency, revocation, payload-bound approval and a separate post-action receipt.
+
+### Phase 17 — Commercial operations
+Add service catalogue/pricing supplied by the owner, proposal and quotation workflow, contracts with legal review, client onboarding, delivery ownership, billing and retention policies. No prices or legal terms are invented.
+
+### Phase 18 — Scale and reliability
+Implement per-user/workspace rate limits, quotas, cost-per-tenant reporting, caching, queues, backup/restore, incident response and load testing. Validate actual costs before increasing capacity.
+
+## Non-negotiable change controls
+- Keep implementation on a feature branch until review and release gates pass.
+- Inspect before modifying; preserve existing systems.
 - No destructive production changes without explicit approval.
 - No fabricated records, metrics, testimonials, customer logos, integration status or success states.
-- Mark findings `VERIFIED`, `PARTIAL`, `INFERRED`, `PROPOSED` or `BLOCKED`.
-- Run build, tests, static checks, dependency/security review and visual inspection where applicable.
-- Record commands, outcomes and limitations. Never report a test as passed unless it was run.
+- Classify findings as `VERIFIED`, `PARTIAL`, `INFERRED`, `PROPOSED` or `BLOCKED`.
+- Record tests only when run; visual inspection and authenticated runtime smoke tests are still outstanding.
