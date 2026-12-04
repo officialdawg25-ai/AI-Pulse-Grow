@@ -66,7 +66,7 @@ function validatePublicUrl(raw) {
   const host = parsed.hostname.toLowerCase();
   const blocked = [".localhost",".local",".internal",".test",".invalid",".nip.io",".sslip.io",".xip.io",".localtest.me"];
   if (parsed.protocol !== "https:" || parsed.username || parsed.password || (parsed.port && parsed.port !== "443") ||
-      host.includes(":") || /^(?:\d{1,3}\\.){3}\d{1,3}$/.test(host) || host === "localhost" ||
+      host.includes(":") || /^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) || host === "localhost" ||
       blocked.some(suffix => host.endsWith(suffix)) || host === "metadata.google.internal") {
     throw new Error("https_public_hostname_required");
   }
