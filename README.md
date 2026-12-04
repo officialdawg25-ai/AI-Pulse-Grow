@@ -2,22 +2,28 @@
 
 **The AI-native business growth and intelligence company within Orion Ventures.**
 
-AI Pulse Grow is being built as a commercially accountable growth operation: it combines business intelligence, specialist AI-assisted work, controlled execution and measurable outcome tracking. It is not intended to be a generic content-generation agency or a dashboard that claims work has happened when it has not.
+AI Pulse Grow is being built as a commercially accountable growth operation: business intelligence, specialist AI-assisted work, controlled execution and measurable outcomes. It is not a generic content-generation agency or a dashboard that claims work has happened when it has not.
 
-## Current status
+## Implementation status
 
-The repository audit on 2026-12-04 found a clean repository containing only the initial README. No application source, migrations, deployment project or application runtime was present in this repository at the time of audit.
+- **Phase 1 — Baseline:** repository, infrastructure and operating contracts audited.
+- **Phase 2 — Platform foundation:** Supabase tenant schema and RLS applied; React/Vite workspace authored; authenticated Pulse Intelligence safety gate deployed; GitHub CI build and typecheck passed.
+- **Cloudflare Pages:** project `ai-pulse-grow` created and linked to this repository. Production branch is `main`; branch previews are enabled. The first deployment is pending.
+- **Not yet live:** model provider execution, source ingestion, R2 storage, client integrations, outreach, publishing, paid campaigns and billing.
 
-Implementation is proceeding in gated phases. This branch records the verified baseline and the architecture/operating contracts before application and infrastructure changes are introduced.
+See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md).
 
-- [Phase 1 audit](docs/PHASE_1_AUDIT.md)
+## Product architecture
+
 - [Platform architecture](docs/ARCHITECTURE.md)
 - [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
 - [Security and governance](docs/SECURITY_AND_GOVERNANCE.md)
+- [Decision log](docs/DECISION_LOG.md)
+- [Phase 1 audit](docs/PHASE_1_AUDIT.md)
 
 ## Operating principles
 
-1. Evidence before recommendations; verified facts are distinct from client-provided information, assumptions and hypotheses.
+1. Evidence before recommendations; verified facts are distinct from owner-provided information, assumptions and hypotheses.
 2. Business outcomes before vanity metrics.
 3. One isolated tenant boundary per client workspace.
 4. Human approval for consequential external actions.
@@ -27,4 +33,4 @@ Implementation is proceeding in gated phases. This branch records the verified b
 
 ## Intended commercial model
 
-The company may deliver SaaS capabilities, managed growth services, implementation projects and enterprise engagements. The precise packages, pricing, service-level commitments and legal terms remain to be validated before publication.
+The company may deliver SaaS capabilities, managed growth services, implementation projects and enterprise engagements. Precise packages, pricing, service-level commitments and legal terms remain to be validated before publication.
