@@ -58,6 +58,9 @@ CREATE TABLE public.business_profiles (
   created_by uuid NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
   updated_at timestamp with time zone DEFAULT now() NOT NULL,
+  verified_by uuid,
+  verified_at timestamp with time zone,
+  verification_note text,
   CONSTRAINT business_profiles_business_name_check CHECK (((char_length(TRIM(BOTH FROM business_name)) >= 2) AND (char_length(TRIM(BOTH FROM business_name)) <= 180))),
   CONSTRAINT business_profiles_created_by_fkey FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE RESTRICT,
   CONSTRAINT business_profiles_dna_version_check CHECK ((dna_version > 0)),
@@ -65,7 +68,9 @@ CREATE TABLE public.business_profiles (
   CONSTRAINT business_profiles_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
   CONSTRAINT business_profiles_organization_id_key UNIQUE (organization_id),
   CONSTRAINT business_profiles_pkey PRIMARY KEY (id),
-  CONSTRAINT business_profiles_status_check CHECK ((status = ANY (ARRAY['incomplete'::text, 'collecting'::text, 'review_required'::text, 'verified'::text])))
+  CONSTRAINT business_profiles_status_check CHECK ((status = ANY (ARRAY['incomplete'::text, 'collecting'::text, 'review_required'::text, 'verified'::text]))),
+  CONSTRAINT business_profiles_verified_by_fkey FOREIGN KEY (verified_by) REFERENCES auth.users(id) ON DELETE RESTRICT,
+  CONSTRAINT business_profiles_verified_signoff_check CHECK (((status <> 'verified'::text) OR ((verified_by IS NOT NULL) AND (verified_at IS NOT NULL) AND (verification_note IS NOT NULL) AND (char_length(TRIM(BOTH FROM verification_note)) >= 10))))
 );
 
 CREATE TABLE public.business_sources (
@@ -113,7 +118,8 @@ CREATE TABLE public.business_facts (
   CONSTRAINT business_facts_pkey PRIMARY KEY (id),
   CONSTRAINT business_facts_source_id_organization_id_fkey FOREIGN KEY (source_id, organization_id) REFERENCES business_sources(id, organization_id),
   CONSTRAINT business_facts_verification_status_check CHECK ((verification_status = ANY (ARRAY['unverified'::text, 'verified'::text, 'disputed'::text, 'superseded'::text]))),
-  CONSTRAINT business_facts_verified_by_fkey FOREIGN KEY (verified_by) REFERENCES auth.users(id) ON DELETE SET NULL
+  CONSTRAINT business_facts_verified_by_fkey FOREIGN KEY (verified_by) REFERENCES auth.users(id) ON DELETE SET NULL,
+  CONSTRAINT business_facts_verified_requires_source_check CHECK (((verification_status <> 'verified'::text) OR ((source_id IS NOT NULL) AND (verified_by IS NOT NULL))))
 );
 
 CREATE TABLE public.growth_plans (
@@ -423,6 +429,7 @@ CREATE INDEX ai_tasks_org_status_idx ON public.ai_tasks USING btree (organizatio
 CREATE INDEX approvals_org_status_idx ON public.approval_requests USING btree (organization_id, status, created_at DESC);
 CREATE INDEX audit_org_created_idx ON public.audit_events USING btree (organization_id, created_at DESC);
 CREATE INDEX business_facts_org_key_idx ON public.business_facts USING btree (organization_id, fact_key);
+CREATE INDEX business_facts_org_status_idx ON public.business_facts USING btree (organization_id, verification_status, created_at DESC);
 CREATE INDEX business_sources_org_created_idx ON public.business_sources USING btree (organization_id, created_at DESC);
 CREATE INDEX campaign_assets_org_campaign_idx ON public.campaign_assets USING btree (organization_id, campaign_id, created_at DESC);
 CREATE INDEX campaign_assets_org_status_idx ON public.campaign_assets USING btree (organization_id, status, created_at DESC);
@@ -486,7 +493,7 @@ CREATE POLICY approvals_member_select ON public.approval_requests AS permissive 
 CREATE POLICY audit_member_select ON public.audit_events AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
    FROM organization_members m
   WHERE ((m.organization_id = audit_events.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid))))));
-CREATE POLICY business_facts_member_insert ON public.business_facts AS permissive FOR INSERT TO authenticated WITH CHECK (((created_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
+CREATE POLICY business_facts_member_insert ON public.business_facts AS permissive FOR INSERT TO authenticated WITH CHECK (((created_by = ( SELECT auth.uid() AS uid)) AND (verification_status = 'unverified'::text) AND (verified_by IS NULL) AND (EXISTS ( SELECT 1
    FROM organization_members m
   WHERE ((m.organization_id = business_facts.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)))))));
 CREATE POLICY business_facts_member_select ON public.business_facts AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
