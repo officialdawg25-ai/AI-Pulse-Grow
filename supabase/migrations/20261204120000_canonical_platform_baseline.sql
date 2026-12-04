@@ -1,5 +1,5 @@
--- AI Pulse Grow canonical baseline, generated from verified live schema.
--- Target: Supabase PostgreSQL 17. Apply only to a clean project.
+-- AI Pulse Grow canonical baseline generated from verified live schema.
+-- Target: clean Supabase PostgreSQL 17 project only. Do not reapply to provisioned production.
 begin;
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
@@ -170,11 +170,36 @@ CREATE TABLE public.campaigns (
   updated_at timestamp with time zone DEFAULT now() NOT NULL,
   CONSTRAINT campaigns_budget_amount_check CHECK ((budget_amount >= (0)::numeric)),
   CONSTRAINT campaigns_created_by_fkey FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE RESTRICT,
+  CONSTRAINT campaigns_id_organization_id_key UNIQUE (id, organization_id),
   CONSTRAINT campaigns_name_check CHECK (((char_length(TRIM(BOTH FROM name)) >= 2) AND (char_length(TRIM(BOTH FROM name)) <= 180))),
   CONSTRAINT campaigns_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
   CONSTRAINT campaigns_pkey PRIMARY KEY (id),
   CONSTRAINT campaigns_plan_check CHECK ((jsonb_typeof(plan) = 'object'::text)),
   CONSTRAINT campaigns_status_check CHECK ((status = ANY (ARRAY['draft'::text, 'planning'::text, 'review'::text, 'approved'::text, 'paused'::text, 'completed'::text, 'archived'::text])))
+);
+
+CREATE TABLE public.campaign_assets (
+  id uuid DEFAULT gen_random_uuid() NOT NULL,
+  organization_id uuid NOT NULL,
+  campaign_id uuid NOT NULL,
+  asset_type text NOT NULL,
+  channel text,
+  title text NOT NULL,
+  content text NOT NULL,
+  status text DEFAULT 'draft'::text NOT NULL,
+  metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
+  created_by uuid NOT NULL,
+  created_at timestamp with time zone DEFAULT now() NOT NULL,
+  updated_at timestamp with time zone DEFAULT now() NOT NULL,
+  CONSTRAINT campaign_assets_asset_type_check CHECK ((asset_type = ANY (ARRAY['social_post'::text, 'ad_copy'::text, 'email'::text, 'landing_page'::text, 'video_script'::text, 'creative_brief'::text]))),
+  CONSTRAINT campaign_assets_campaign_id_organization_id_fkey FOREIGN KEY (campaign_id, organization_id) REFERENCES campaigns(id, organization_id) ON DELETE CASCADE,
+  CONSTRAINT campaign_assets_content_check CHECK (((char_length(content) >= 1) AND (char_length(content) <= 50000))),
+  CONSTRAINT campaign_assets_created_by_fkey FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE RESTRICT,
+  CONSTRAINT campaign_assets_metadata_check CHECK ((jsonb_typeof(metadata) = 'object'::text)),
+  CONSTRAINT campaign_assets_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
+  CONSTRAINT campaign_assets_pkey PRIMARY KEY (id),
+  CONSTRAINT campaign_assets_status_check CHECK ((status = ANY (ARRAY['draft'::text, 'review'::text, 'archived'::text]))),
+  CONSTRAINT campaign_assets_title_check CHECK (((char_length(TRIM(BOTH FROM title)) >= 2) AND (char_length(TRIM(BOTH FROM title)) <= 180)))
 );
 
 CREATE TABLE public.metric_observations (
@@ -394,6 +419,8 @@ CREATE INDEX approvals_org_status_idx ON public.approval_requests USING btree (o
 CREATE INDEX audit_org_created_idx ON public.audit_events USING btree (organization_id, created_at DESC);
 CREATE INDEX business_facts_org_key_idx ON public.business_facts USING btree (organization_id, fact_key);
 CREATE INDEX business_sources_org_created_idx ON public.business_sources USING btree (organization_id, created_at DESC);
+CREATE INDEX campaign_assets_org_campaign_idx ON public.campaign_assets USING btree (organization_id, campaign_id, created_at DESC);
+CREATE INDEX campaign_assets_org_status_idx ON public.campaign_assets USING btree (organization_id, status, created_at DESC);
 CREATE INDEX campaigns_org_status_idx ON public.campaigns USING btree (organization_id, status, created_at DESC);
 CREATE INDEX growth_plans_org_status_idx ON public.growth_plans USING btree (organization_id, status, created_at DESC);
 CREATE INDEX metrics_org_metric_date_idx ON public.metric_observations USING btree (organization_id, metric_name, observed_at DESC);
@@ -403,6 +430,7 @@ CREATE INDEX usage_org_created_idx ON public.ai_usage_events USING btree (organi
 
 CREATE TRIGGER ai_tasks_touch_updated_at BEFORE UPDATE ON public.ai_tasks FOR EACH ROW EXECUTE FUNCTION private.touch_updated_at();
 CREATE TRIGGER business_profiles_touch_updated_at BEFORE UPDATE ON public.business_profiles FOR EACH ROW EXECUTE FUNCTION private.touch_updated_at();
+CREATE TRIGGER set_campaign_assets_updated_at BEFORE UPDATE ON public.campaign_assets FOR EACH ROW EXECUTE FUNCTION private.touch_updated_at();
 CREATE TRIGGER campaigns_touch_updated_at BEFORE UPDATE ON public.campaigns FOR EACH ROW EXECUTE FUNCTION private.touch_updated_at();
 CREATE TRIGGER growth_plans_touch_updated_at BEFORE UPDATE ON public.growth_plans FOR EACH ROW EXECUTE FUNCTION private.touch_updated_at();
 CREATE TRIGGER organizations_touch_updated_at BEFORE UPDATE ON public.organizations FOR EACH ROW EXECUTE FUNCTION private.touch_updated_at();
@@ -418,6 +446,7 @@ ALTER TABLE public.audit_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.business_facts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.business_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.business_sources ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.campaign_assets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.campaigns ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.growth_plans ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.metric_observations ENABLE ROW LEVEL SECURITY;
@@ -471,6 +500,17 @@ CREATE POLICY business_sources_member_insert ON public.business_sources AS permi
 CREATE POLICY business_sources_member_select ON public.business_sources AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
    FROM organization_members m
   WHERE ((m.organization_id = business_sources.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid))))));
+CREATE POLICY campaign_assets_member_insert ON public.campaign_assets AS permissive FOR INSERT TO authenticated WITH CHECK (((created_by = ( SELECT auth.uid() AS uid)) AND (status = 'draft'::text) AND (EXISTS ( SELECT 1
+   FROM organization_members m
+  WHERE ((m.organization_id = campaign_assets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)))))));
+CREATE POLICY campaign_assets_member_select ON public.campaign_assets AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
+   FROM organization_members m
+  WHERE ((m.organization_id = campaign_assets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid))))));
+CREATE POLICY campaign_assets_member_update ON public.campaign_assets AS permissive FOR UPDATE TO authenticated USING ((EXISTS ( SELECT 1
+   FROM organization_members m
+  WHERE ((m.organization_id = campaign_assets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND ((campaign_assets.created_by = ( SELECT auth.uid() AS uid)) OR (m.role = ANY (ARRAY['owner'::text, 'admin'::text]))))))) WITH CHECK (((status = ANY (ARRAY['draft'::text, 'review'::text, 'archived'::text])) AND (EXISTS ( SELECT 1
+   FROM organization_members m
+  WHERE ((m.organization_id = campaign_assets.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND ((campaign_assets.created_by = ( SELECT auth.uid() AS uid)) OR (m.role = ANY (ARRAY['owner'::text, 'admin'::text]))))))));
 CREATE POLICY campaigns_creator_update_draft ON public.campaigns AS permissive FOR UPDATE TO authenticated USING (((created_by = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'planning'::text, 'review'::text])) AND (EXISTS ( SELECT 1
    FROM organization_members m
   WHERE ((m.organization_id = campaigns.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid))))))) WITH CHECK (((created_by = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'planning'::text, 'review'::text])) AND (EXISTS ( SELECT 1
@@ -541,7 +581,7 @@ CREATE POLICY prospects_member_select ON public.prospects AS permissive FOR SELE
 
 revoke all on all tables in schema public from anon, authenticated;
 grant usage on schema public to authenticated;
-grant select, insert, update, delete on public.profiles, public.organizations, public.organization_members, public.business_profiles, public.business_sources, public.business_facts, public.growth_plans, public.prospects, public.campaigns, public.metric_observations, public.ai_tasks, public.agent_runs, public.approval_requests, public.org_ai_budgets, public.ai_usage_events, public.audit_events to authenticated;
+grant select, insert, update, delete on public.profiles, public.organizations, public.organization_members, public.business_profiles, public.business_sources, public.business_facts, public.growth_plans, public.prospects, public.campaigns, public.campaign_assets, public.metric_observations, public.ai_tasks, public.agent_runs, public.approval_requests, public.org_ai_budgets, public.ai_usage_events, public.audit_events to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
 revoke all on public.ai_usage_reservations from anon, authenticated;
 grant all on public.ai_usage_reservations to service_role;
