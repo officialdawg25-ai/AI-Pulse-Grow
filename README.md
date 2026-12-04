@@ -8,10 +8,11 @@ AI Pulse Grow is being built as a commercially accountable growth operation: bus
 
 - **Phase 1 — Baseline:** repository, infrastructure and operating contracts audited.
 - **Phase 2 — Platform foundation:** Supabase tenant schema and RLS applied; React/Vite workspace authored; authenticated Pulse Intelligence safety gate deployed; GitHub CI build and typecheck passed.
-- **Cloudflare Pages:** project `ai-pulse-grow` created and linked to this repository. Production branch is `main`; branch previews are enabled. The first deployment is pending.
+- **Phase 3 — Source foundation:** private R2 bucket and authenticated source-ingestion Worker deployed; Business DNA source library added. Website crawling and document extraction remain pending.
+- **Cloudflare Pages:** project `ai-pulse-grow` is linked to this repository. Production branch is `main`; preview deployment succeeded. Production remains on the existing main branch until the implementation branch is reviewed and merged.
 - **Not yet live:** model provider execution, source ingestion, R2 storage, client integrations, outreach, publishing, paid campaigns and billing.
 
-See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md).
+See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md) and [Phase 3 source ingestion](docs/PHASE_3_SOURCE_INGESTION.md).
 
 ## Product architecture
 
