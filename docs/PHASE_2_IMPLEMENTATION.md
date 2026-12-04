@@ -20,8 +20,8 @@
 - RLS policy definitions were inspected in `pg_policies`; tenant references are explicitly qualified.
 - Supabase security, performance and health issue checks returned no findings at the final check.
 - The first migration attempt failed on a composite foreign-key constraint and was corrected before the successful application.
-- The first CI run failed before dependency installation because setup-node npm caching required a lockfile. The workflow was corrected to remove caching; a new successful CI run is still pending.
+- GitHub Actions CI passed for commit `b9a78312eeb29ad95b77bd85a7c25e47dd5eec30`: dependency installation, TypeScript typecheck and Vite production build all completed successfully.
 - Remote migrations were applied via Supabase MCP. A canonical local replayable migration export remains to be generated and committed.
 - The official logo asset is not in the repository tree; the current typographic mark is a temporary placeholder, not the official logo.
-- Provider credentials, R2, custom domain and deployment environment variables are not configured.
+- Supabase project URL and publishable key are configured as public frontend build variables in Cloudflare Pages. Provider credentials, R2 and a custom domain are not configured.
 - No AI model calls, outreach, publication, paid campaigns, billing or customer-facing automation are active.
