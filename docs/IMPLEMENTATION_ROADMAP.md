@@ -3,7 +3,7 @@
 Every phase must end with an evidence-based audit, automated tests, security review and explicit acceptance criteria. A phase is not complete because a UI exists.
 
 ## Phase 1 — Foundation and verified baseline
-**Status:** Audit complete; baseline documentation being committed on `foundation/phase-1-platform-baseline`.
+**Status:** Complete for repository and connected-account discovery; documentation committed on `foundation/phase-1-platform-baseline`. Application/runtime implementation has not started.
 
 Deliverables:
 - verified repository, infrastructure and permissions inventory;
