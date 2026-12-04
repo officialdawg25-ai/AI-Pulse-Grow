@@ -14,10 +14,11 @@ AI Pulse Grow is being built as a commercially accountable growth operation: bus
 - **Phase 6 — Public website:** capability-led landing page and real sign-in/sign-up calls added. The official logo and exact slogan must be restored before production promotion.
 - **Phase 7 — Campaign workbench:** campaign plans, channel/audience/offer/measurement briefs, creative drafts and approval submission added. No ad account or spend integration is active.
 - **Phase 8 — Prospect CRM:** qualification pipeline, contact records and documented-consent gates for outreach approvals added. No messages are sent.
+- **Phase 9 — Spend visibility:** owner/admin-only usage and pending-reservation ledger added; regular members cannot view provider costs.
 - **Cloudflare Pages:** project `ai-pulse-grow` is linked to this repository. Production branch is `main`; preview deployment succeeded. Production remains on the existing main branch until the implementation branch is reviewed and merged.
 - **Not yet live:** model provider execution, source ingestion, R2 storage, client integrations, outreach, publishing, paid campaigns and billing.
 
-See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md), [Phase 3 source ingestion](docs/PHASE_3_SOURCE_INGESTION.md) [Phase 4 AI gateway](docs/PHASE_4_AI_GATEWAY.md) [Phase 5 approvals](docs/PHASE_5_APPROVALS.md) [Phase 6 public website](docs/PHASE_6_PUBLIC_SITE.md) [Phase 7 campaign workbench](docs/PHASE_7_CAMPAIGN_WORKBENCH.md) and [Phase 8 prospect CRM](docs/PHASE_8_PROSPECT_CRM.md).
+See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md), [Phase 3 source ingestion](docs/PHASE_3_SOURCE_INGESTION.md) [Phase 4 AI gateway](docs/PHASE_4_AI_GATEWAY.md) [Phase 5 approvals](docs/PHASE_5_APPROVALS.md) [Phase 6 public website](docs/PHASE_6_PUBLIC_SITE.md) [Phase 7 campaign workbench](docs/PHASE_7_CAMPAIGN_WORKBENCH.md) [Phase 8 prospect CRM](docs/PHASE_8_PROSPECT_CRM.md) and [Phase 9 spend visibility](docs/PHASE_9_SPEND_VISIBILITY.md).
 
 ## Product architecture
 
