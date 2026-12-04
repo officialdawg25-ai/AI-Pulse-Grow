@@ -8,7 +8,7 @@ AI Pulse Grow is being built as a commercially accountable growth operation: bus
 
 - **Phase 1 — Baseline:** repository, infrastructure and operating contracts audited.
 - **Phase 2 — Platform foundation:** Supabase tenant schema and RLS applied; React/Vite workspace authored; authenticated Pulse Intelligence safety gate deployed; GitHub CI build and typecheck passed.
-- **Phase 3 — Source foundation:** private R2 bucket and authenticated source-ingestion Worker deployed; Business DNA source library added. Website crawling and document extraction remain pending.
+- **Phase 3 — Source foundation:** private R2 bucket and authenticated source-ingestion Worker deployed; Business DNA source library added. Single-page public HTTPS text extraction is deployed; multi-page crawling and document extraction remain pending.
 - **Phase 4 — AI gateway:** specialist registry, Anthropic adapter, structured outputs and atomic hard-budget reservations deployed. Live model execution remains blocked until the owner configures a provider key, model, current pricing and non-zero ceiling.
 - **Phase 5 — Human approvals:** authenticated request and decision workflows with payload-integrity checks and audit events deployed. Approval does not trigger external execution.
 - **Phase 6 — Public website:** capability-led landing page and real sign-in/sign-up calls added. The official logo and exact slogan must be restored before production promotion.
