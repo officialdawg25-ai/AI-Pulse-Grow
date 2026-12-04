@@ -148,8 +148,13 @@ CREATE TABLE public.prospects (
   created_by uuid NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
   updated_at timestamp with time zone DEFAULT now() NOT NULL,
+  consent_evidence text,
+  consent_evidence_recorded_at timestamp with time zone,
+  contact_phone text,
   CONSTRAINT prospects_company_name_check CHECK (((char_length(TRIM(BOTH FROM company_name)) >= 2) AND (char_length(TRIM(BOTH FROM company_name)) <= 180))),
   CONSTRAINT prospects_consent_status_check CHECK ((consent_status = ANY (ARRAY['unknown'::text, 'consented'::text, 'legitimate_interest_review'::text, 'opted_out'::text, 'suppressed'::text]))),
+  CONSTRAINT prospects_consented_requires_evidence_check CHECK (((consent_status <> 'consented'::text) OR ((consent_evidence IS NOT NULL) AND (char_length(TRIM(BOTH FROM consent_evidence)) >= 5) AND (consent_evidence_recorded_at IS NOT NULL)))),
+  CONSTRAINT prospects_contact_phone_length_check CHECK (((contact_phone IS NULL) OR ((char_length(TRIM(BOTH FROM contact_phone)) >= 7) AND (char_length(TRIM(BOTH FROM contact_phone)) <= 30)))),
   CONSTRAINT prospects_created_by_fkey FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE RESTRICT,
   CONSTRAINT prospects_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE,
   CONSTRAINT prospects_pkey PRIMARY KEY (id),
@@ -425,6 +430,7 @@ CREATE INDEX campaigns_org_status_idx ON public.campaigns USING btree (organizat
 CREATE INDEX growth_plans_org_status_idx ON public.growth_plans USING btree (organization_id, status, created_at DESC);
 CREATE INDEX metrics_org_metric_date_idx ON public.metric_observations USING btree (organization_id, metric_name, observed_at DESC);
 CREATE INDEX organization_members_user_idx ON public.organization_members USING btree (user_id, organization_id);
+CREATE INDEX prospects_org_consent_qualification_idx ON public.prospects USING btree (organization_id, consent_status, qualification_status, created_at DESC);
 CREATE INDEX prospects_org_status_idx ON public.prospects USING btree (organization_id, qualification_status, created_at DESC);
 CREATE INDEX usage_org_created_idx ON public.ai_usage_events USING btree (organization_id, created_at DESC);
 
