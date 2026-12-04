@@ -471,9 +471,12 @@ CREATE POLICY ai_tasks_member_insert ON public.ai_tasks AS permissive FOR INSERT
 CREATE POLICY ai_tasks_member_select ON public.ai_tasks AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
    FROM organization_members m
   WHERE ((m.organization_id = ai_tasks.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid))))));
-CREATE POLICY usage_member_select ON public.ai_usage_events AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
+CREATE POLICY usage_admin_select ON public.ai_usage_events AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
    FROM organization_members m
-  WHERE ((m.organization_id = ai_usage_events.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid))))));
+  WHERE ((m.organization_id = ai_usage_events.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text]))))));
+CREATE POLICY ai_reservations_admin_select ON public.ai_usage_reservations AS permissive FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
+   FROM organization_members m
+  WHERE ((m.organization_id = ai_usage_reservations.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.role = ANY (ARRAY['owner'::text, 'admin'::text]))))));
 CREATE POLICY approvals_member_insert ON public.approval_requests AS permissive FOR INSERT TO authenticated WITH CHECK (((requested_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (EXISTS ( SELECT 1
    FROM organization_members m
   WHERE ((m.organization_id = approval_requests.organization_id) AND (m.user_id = ( SELECT auth.uid() AS uid)))))));
@@ -588,8 +591,9 @@ CREATE POLICY prospects_member_select ON public.prospects AS permissive FOR SELE
 revoke all on all tables in schema public from anon, authenticated;
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on public.profiles, public.organizations, public.organization_members, public.business_profiles, public.business_sources, public.business_facts, public.growth_plans, public.prospects, public.campaigns, public.campaign_assets, public.metric_observations, public.ai_tasks, public.agent_runs, public.approval_requests, public.org_ai_budgets, public.ai_usage_events, public.audit_events to authenticated;
+grant select on public.ai_usage_reservations to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
-revoke all on public.ai_usage_reservations from anon, authenticated;
+revoke insert, update, delete on public.ai_usage_reservations from authenticated;
 grant all on public.ai_usage_reservations to service_role;
 revoke all on function public.reserve_ai_budget(uuid, uuid, numeric) from public, anon, authenticated;
 grant execute on function public.reserve_ai_budget(uuid, uuid, numeric) to service_role;
