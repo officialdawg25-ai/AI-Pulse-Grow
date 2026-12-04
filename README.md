@@ -16,10 +16,11 @@ AI Pulse Grow is being built as a commercially accountable growth operation: bus
 - **Phase 8 — Prospect CRM:** qualification pipeline, contact records and documented-consent gates for outreach approvals added. No messages are sent.
 - **Phase 9 — Spend visibility:** owner/admin-only usage and pending-reservation ledger added; regular members cannot view provider costs.
 - **Phase 10 — Business DNA verification:** source-linked facts, owner/admin verification, profile sign-off and consent-gated outreach approval requests added. No outreach is sent.
+- **Phase 11 — Specialist departments:** 12-role executive/specialist registry and expanded task routing for research, strategy, creative, SEO, paid media, measurement, client success, operations, finance and compliance.
 - **Cloudflare Pages:** project `ai-pulse-grow` is linked to this repository. Production branch is `main`; preview deployment succeeded. Production remains on the existing main branch until the implementation branch is reviewed and merged.
 - **Not yet live:** model provider execution, source ingestion, R2 storage, client integrations, outreach, publishing, paid campaigns and billing.
 
-See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md), [Phase 3 source ingestion](docs/PHASE_3_SOURCE_INGESTION.md) [Phase 4 AI gateway](docs/PHASE_4_AI_GATEWAY.md) [Phase 5 approvals](docs/PHASE_5_APPROVALS.md) [Phase 6 public website](docs/PHASE_6_PUBLIC_SITE.md) [Phase 7 campaign workbench](docs/PHASE_7_CAMPAIGN_WORKBENCH.md) [Phase 8 prospect CRM](docs/PHASE_8_PROSPECT_CRM.md) [Phase 9 spend visibility](docs/PHASE_9_SPEND_VISIBILITY.md) and [Phase 10 Business DNA](docs/PHASE_10_BUSINESS_DNA.md).
+See [Phase 2 implementation and verification](docs/PHASE_2_IMPLEMENTATION.md), [Phase 3 source ingestion](docs/PHASE_3_SOURCE_INGESTION.md) [Phase 4 AI gateway](docs/PHASE_4_AI_GATEWAY.md) [Phase 5 approvals](docs/PHASE_5_APPROVALS.md) [Phase 6 public website](docs/PHASE_6_PUBLIC_SITE.md) [Phase 7 campaign workbench](docs/PHASE_7_CAMPAIGN_WORKBENCH.md) [Phase 8 prospect CRM](docs/PHASE_8_PROSPECT_CRM.md) [Phase 9 spend visibility](docs/PHASE_9_SPEND_VISIBILITY.md) [Phase 10 Business DNA](docs/PHASE_10_BUSINESS_DNA.md) and [Phase 11 specialist departments](docs/PHASE_11_SPECIALIST_DEPARTMENTS.md).
 
 ## Product architecture
 
