@@ -63,8 +63,8 @@ function safeName(value) {
 function validatePublicUrl(raw) {
   let parsed;
   try { parsed = new URL(raw); } catch { throw new Error("valid_url_required"); }
-  const host = parsed.hostname.toLowerCase();
-  const blocked = [".localhost",".local",".internal",".test",".invalid",".nip.io",".sslip.io",".xip.io",".localtest.me"];
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, "");
+  const blocked = [".localhost",".local",".internal",".test",".invalid",".nip.io",".sslip.io",".xip.io",".localtest.me",".home",".home.arpa",".lan",".corp",".onion"];
   if (parsed.protocol !== "https:" || parsed.username || parsed.password || (parsed.port && parsed.port !== "443") ||
       host.includes(":") || /^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) || host === "localhost" ||
       blocked.some(suffix => host.endsWith(suffix)) || host === "metadata.google.internal") {
