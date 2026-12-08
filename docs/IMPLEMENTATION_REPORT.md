@@ -11,7 +11,7 @@ The repository contained a single `README.md` with a heading and nothing else: n
 | Decision | Why |
 |---|---|
 | Palette taken from the official logo: near-black `#050505`, greys (`#ededed` text, `#aeaeae` wordmark grey as the secondary accent) and **brand orange `#fc7834`** | Orange is reserved for meaning: the logo, the primary action on hover, focus rings, the selected/active state (ecosystem node, tabs, explorer choice, form selections), live signals in motion pieces and draft markers. Labels, numbers, italic accents and hovers stay grey, so orange always signals "this is the one". Green `#79c9a1` is kept only for growth/approval states. All tokens in `src/styles/global.css` |
-| Type hierarchy: Inter Tight (display, editorial headlines, UI), Instrument Serif italic (editorial accents), JetBrains Mono (technical identifiers like `INT/01`) | Six distinct roles: cinematic display, editorial headline, technical identifier, body, interface label, pricing (tabular numerals). Self-hosted, latin subsets ~130 KB |
+| **Arial throughout** (headlines, body, italic accents and technical labels), with metric-identical Liberation Sans / Arimo as fallbacks where Arial is not installed | Requested by the business. Hierarchy now comes from size, weight, case, italics and tracking rather than separate typefaces; tracking was relaxed for Arial's wider letterforms. No web fonts are downloaded, which removes ~130 KB and any font flash |
 | **Official mark, live**: the supplied logo redrawn as SVG (13 people, 23 links) in `src/components/Logo.astro`; `src/scripts/logo-mesh.ts` makes the network breathe in and out continuously, each person on its own phase so links stretch and relax; large instances lean towards the pointer | Expresses interconnection without a video or library (≈1 KB gz). One shared animation loop, paused off-screen and in background tabs, static under reduced motion and without JS. Small sizes drop the person glyphs and thicken links to stay legible. Favicon, `og.png` and `logo.png` generated from the same node map (`scripts/generate-images.cjs`) |
 | Visual concepts expressed through motion: particles → connections → network → pulse → identity | The brand becomes recognisable without the logo |
 
@@ -66,7 +66,7 @@ Nothing on the site presents a module as live. The AI Business Manager visual is
 
 ## F. Technical architecture
 
-* **Frontend:** Astro 7 (static output), TypeScript strict, zero UI framework runtime. Client JS only where interactive: header (≈0.3 KB), reveals/tracking, explorer (4.5 KB gz), form, homepage motion (hero 2.6 KB + GSAP/ScrollTrigger 44 KB gz, homepage only).
+* **Frontend:** Astro 7 (static output), TypeScript strict, zero UI framework runtime. No web fonts (system Arial). Client JS only where interactive: header (≈0.3 KB), reveals/tracking, explorer (4.5 KB gz), form, homepage motion (hero 2.6 KB + GSAP/ScrollTrigger 44 KB gz, homepage only).
 * **Content/config:** `src/data/*.ts` (site, disciplines, pricing, journey, platform, solutions, insights).
 * **Logic:** `src/lib/recommend.ts`, `src/lib/enquiry.ts` — dependency-free, shared by browser, server and tests.
 * **Server:** `functions/api/enquiry.ts` (Cloudflare Pages Function): same-origin check, JSON-only, 20 KB cap, honeypot, optional KV rate limit, authoritative validation, forwarding to a configurable webhook, honest 503 when unconfigured.

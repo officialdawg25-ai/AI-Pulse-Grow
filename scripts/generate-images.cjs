@@ -37,10 +37,10 @@ const fav = mark(32, { glyphs: false, rScale: 1.7, stroke: 13 })
   .replace(/width="32" height="32" viewBox="-2 -6 316 350">/, 'viewBox="-40 -38 392 422"><rect x="-40" y="-38" width="392" height="422" rx="86" fill="#0b0b0c"/>');
 fs.writeFileSync(path.join(__dirname, '../public/favicon.svg'), fav + '\n');
 
-const og = `<html><body style="margin:0;width:1200px;height:630px;background:${INK};color:#ededed;font-family:'Inter Tight',system-ui,sans-serif;position:relative;overflow:hidden">
+const og = `<html><body style="margin:0;width:1200px;height:630px;background:${INK};color:#ededed;font-family:Arial,'Liberation Sans',sans-serif;position:relative;overflow:hidden">
 <div style="position:absolute;right:-60px;top:-40px;width:720px;height:720px;background:radial-gradient(closest-side,rgba(252,120,52,.10),transparent 70%)"></div>
 <div style="position:absolute;right:110px;top:95px">${mark(420)}</div>
-<div style="position:absolute;left:80px;top:84px;font:500 17px monospace;letter-spacing:.2em;color:#8a8a8a">INTELLIGENCE BEHIND GROWTH</div>
+<div style="position:absolute;left:80px;top:84px;font:400 17px Arial,'Liberation Sans',sans-serif;letter-spacing:.2em;color:#8a8a8a">INTELLIGENCE BEHIND GROWTH</div>
 <div style="position:absolute;left:80px;top:228px;font-weight:600;font-size:64px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:#c4c4c4">AI PulseGrow</div>
 <div style="position:absolute;left:82px;top:318px;font-size:17px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:${ORANGE}">Amplify your presence, accelerate your growth</div>
 <div style="position:absolute;left:80px;bottom:72px;font-size:22px;line-height:1.35;color:#b8b8b8;width:560px">Business, growth, creative, market, campaign and performance intelligence — connected.</div>
