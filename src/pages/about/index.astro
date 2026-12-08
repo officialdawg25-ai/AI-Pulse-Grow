@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Principles from '../../components/Principles.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { breadcrumbLd } from '../../lib/seo';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }];
+const method = [
+  ['Signal', 'Gather what the business knows and what can be verified, and mark what is missing.'],
+  ['Network', 'Connect it into one Business DNA that every discipline shares.'],
+  ['Flow', 'Turn it into decisions, briefs and approved actions through defined workflows.'],
+  ['Growth', 'Measure honestly, learn and feed the results back into the next cycle.'],
+];
+const portfolio = [
+  { name: 'Orion Ventures', role: 'Holding and portfolio operations', body: 'Owns and supports the portfolio companies. Not a service provider to customers.' },
+  { name: 'AI Pulse Grow', role: 'Business intelligence, growth strategy, marketing intelligence and creative direction', body: 'Understands the business, decides where to focus, shapes communication and measures progress.' },
+  { name: 'Noctra Hours', role: 'Digital infrastructure, software development, websites, applications and business systems', body: 'Builds the technology a growth plan requires, under its own scope, contract and invoice.' },
+];
+---
+<Base title="About" description="AI Pulse Grow is an AI-native business growth and intelligence ecosystem in the Orion Ventures portfolio. Our philosophy, methodology, principles and operating model." jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="About" title='Intelligence <span class="serif pulse">behind growth.</span>' lede="We exist to help businesses make better growth decisions, by connecting what they know into intelligence they can act on, with people accountable for every outcome." crumbs={crumbs} />
+
+  <section class="section--tight section" style="padding-top:0">
+    <div class="wrap split">
+      <div><span class="id">Philosophy</span></div>
+      <div class="body ab__big">
+        <p>Most businesses are not short of information or effort. They are short of connection: between what they know and what they decide, between strategy and execution, between what they spend and what they learn.</p>
+        <p>AI makes it practical to organise and analyse business information at a scale that used to require a large team. Used carelessly, it also produces confident nonsense. Our position is simple: AI should augment skilled people, show its evidence and never take consequential action on its own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <span class="id">Methodology</span>
+      <h2 class="headline" style="margin-top:1.25rem;max-width:20ch">Signal. Network. Flow. <span class="serif">Growth.</span></h2>
+      <ol class="ab__method">{method.map(([t, b], i) => <li><span>0{i + 1}</span><h3>{t}</h3><p>{b}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <Principles heading="Six commitments" />
+
+  <section class="section ink-1">
+    <div class="wrap">
+      <div class="split">
+        <div><span class="id">Operating model</span><h2 class="title" style="margin-top:1rem">Part of the Orion Ventures portfolio</h2></div>
+        <p class="body">AI Pulse Grow operates within Orion Ventures. Each portfolio business keeps its own brand, scope, contracts and accountability. Where a customer needs more than one, each business scopes, quotes and invoices its own work, and the customer approves each separately.</p>
+      </div>
+      <ol class="ab__port">
+        {portfolio.map((p) => <li><h3>{p.name}</h3><p class="label">{p.role}</p><p>{p.body}</p></li>)}
+      </ol>
+      <div class="ab__example">
+        <p class="label">How a referral works</p>
+        <p>AI Pulse Grow identifies that a restaurant needs an ordering website, customer acquisition infrastructure and WhatsApp ordering. We develop the growth strategy and specify what the technology must achieve. Noctra Hours separately scopes, quotes and builds it. Two proposals, two agreements, two invoices, and the owner decides on each.</p>
+      </div>
+    </div>
+  </section>
+  <FinalCta />
+</Base>
+<style>
+  .ab__big { font-size: clamp(1.15rem, 1.8vw, 1.35rem); }
+  .ab__method { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .ab__method li { border-top: 1px solid var(--paper-ink); padding-top: 1.25rem; display: grid; gap: .5rem; }
+  .ab__method span { font-family: var(--font-mono); font-size: .72rem; color: var(--paper-muted); }
+  .ab__method h3 { font-size: 1.5rem; letter-spacing: -.03em; }
+  .ab__method p { color: var(--text-2); }
+  .ab__port { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 3rem; }
+  .ab__port li { background: var(--ink-1); padding: 1.75rem; display: grid; gap: .6rem; align-content: start; }
+  .ab__port li:nth-child(2) { background: var(--ink-2); }
+  .ab__port li:nth-child(2) h3 { color: var(--pulse); }
+  .ab__port h3 { font-size: 1.35rem; letter-spacing: -.02em; }
+  .ab__port p:last-child { color: var(--text-2); font-size: .93rem; }
+  .ab__example { margin-top: 2rem; padding: 1.5rem; border-left: 2px solid var(--pulse); display: grid; gap: .5rem; max-width: 60rem; }
+  .ab__example p:last-child { color: var(--text-2); }
+  @media (max-width: 900px) { .ab__method, .ab__port { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .ab__method, .ab__port { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,230 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PackageExplorer from '../../components/PackageExplorer.astro';
+import { projects, managedPlans, softwareTiers, softwareAvailability, overages, aiCreditNote, addOns, commercialTerms, pricingMeta, formatRand } from '../../data/pricing';
+import { disciplineBySlug } from '../../data/disciplines';
+import { breadcrumbLd, serviceLd } from '../../lib/seo';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Packages', href: '/packages/' }];
+const jsonLd = [
+  breadcrumbLd(crumbs, Astro.site),
+  serviceLd({ name: 'AI Pulse Grow intelligence projects', description: 'Once-off business intelligence, growth strategy, brand, visibility and campaign projects.', url: '/packages/', site: Astro.site, offers: projects.map((p) => ({ name: p.name, price: p.price })) }),
+];
+const q = (type: string, service: string) => `/get-started/?${new URLSearchParams({ type, service })}`;
+const rows: { key: keyof (typeof softwareTiers)[number]; label: string }[] = [
+  { key: 'users', label: 'Users' }, { key: 'organisations', label: 'Organisations' }, { key: 'aiAllowance', label: 'AI usage' },
+  { key: 'documents', label: 'Documents' }, { key: 'storage', label: 'Storage' }, { key: 'support', label: 'Support' },
+  { key: 'integrations', label: 'Integrations' }, { key: 'reporting', label: 'Reporting' }, { key: 'upgradeWhen', label: 'Upgrade when' },
+];
+---
+<Base title="Packages & pricing" description="Proposed pricing in ZAR for AI Pulse Grow: once-off intelligence projects from R1,500, monthly growth management from R1,499/month, and upcoming Pulse Intelligence software tiers. Advertising spend is always separate." jsonLd={jsonLd}>
+  <PageHero id="Packages" title='Know exactly <span class="serif pulse">what you are buying.</span>' lede="Three ways to work with us. Each has defined deliverables, limits and exclusions, so there are no surprises on the invoice." crumbs={crumbs}>
+    <nav class="pk__jump" aria-label="On this page">
+      <a href="#projects">A · Once-off projects</a><a href="#managed">B · Monthly management</a><a href="#software">C · Software</a><a href="#add-ons">Add-ons</a><a href="#terms">Terms</a><a href="#explorer">Find your fit</a>
+    </nav>
+  </PageHero>
+
+  <div class="wrap"><p class="notice"><strong>Proposed pricing.</strong> {pricingMeta.statusNote} {pricingMeta.vatNote}</p></div>
+
+  <!-- A -->
+  <section id="projects" class="section" aria-labelledby="projects-title">
+    <div class="wrap">
+      <header class="pk__head">
+        <span class="id">A · Once-off intelligence projects</span>
+        <h2 id="projects-title" class="headline">Fixed scope. <span class="serif">Fixed price.</span></h2>
+        <p class="body">Best when you need a specific answer or asset. Each project can stand alone or become the foundation for monthly management.</p>
+      </header>
+      <ol class="pj">
+        {projects.map((p) => (
+          <li id={p.id} class="pj__item">
+            <div class="pj__main">
+              <a class="label" href={`/intelligence/${p.discipline}/`}>{disciplineBySlug(p.discipline)?.name}</a>
+              <h3 class="pj__name">{p.name}</h3>
+              <p class="pj__sum">{p.summary}</p>
+            </div>
+            <div class="pj__price">
+              <span class="price price-lg">{formatRand(p.price)}</span>
+              <span class="muted">once-off · excl. VAT</span>
+              <span class="muted">Target: {p.targetWorkingDays[0]}–{p.targetWorkingDays[1]} working days</span>
+            </div>
+            <div class="pj__cols">
+              <div><p class="label">Deliverables</p><ul class="ticks">{p.deliverables.map((x) => <li>{x}</li>)}</ul></div>
+              <div><p class="label">Scope</p><ul class="ticks">{p.scope.map((x) => <li>{x}</li>)}</ul></div>
+              <div><p class="label">Not included</p><ul class="ticks ticks--x">{p.excludes.map((x) => <li>{x}</li>)}</ul></div>
+            </div>
+            <a class="btn btn--ghost pj__cta" href={q('quotation', p.name)} data-track={`project_${p.id}`}>Request this project<span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section id="managed" class="section paper" aria-labelledby="managed-title">
+    <div class="wrap">
+      <header class="pk__head">
+        <span class="id">B · Monthly growth management</span>
+        <h2 id="managed-title" class="headline">An intelligence operation, <span class="serif">sized to your business.</span></h2>
+        <p class="body">Ongoing strategy, creative, campaigns and reporting, delivered by our specialists with defined monthly limits. We propose an initial three-month term, then month-to-month.</p>
+      </header>
+      <div class="mp">
+        {managedPlans.map((m, i) => (
+          <article class="mp__plan" aria-labelledby={`plan-${m.id}`}>
+            <span class="mp__n">0{i + 1}</span>
+            <h3 id={`plan-${m.id}`} class="mp__name">{m.name}</h3>
+            <p class="mp__pos serif">{m.positioning}</p>
+            <p class="mp__price"><span class="price price-lg">{m.from ? 'From ' : ''}{formatRand(m.price)}</span><span class="muted"> / month, excl. VAT</span></p>
+            <div><p class="label">Includes</p><ul class="ticks">{m.includes.map((x) => <li>{x}</li>)}</ul></div>
+            <div><p class="label">Monthly limits</p><ul class="ticks">{m.limits.map((x) => <li>{x}</li>)}</ul></div>
+            <div><p class="label">Not included</p><ul class="ticks ticks--x">{m.excludes.map((x) => <li>{x}</li>)}</ul></div>
+            <p class="mp__cad"><span class="label">Review cadence</span> {m.reviewCadence}</p>
+            <a class="btn" href={q(m.from ? 'quotation' : 'consultation', 'Monthly growth management') + `&plan=${m.id}`} data-track={`plan_${m.id}`}>{m.from ? 'Request a quotation' : 'Book a consultation'}<span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+      <div class="mp__path">
+        <p class="label">Upgrade pathway</p>
+        <ol>
+          <li><strong>Pulse Start</strong> when you need a dependable foundation and rhythm.</li>
+          <li><strong>Pulse Advance</strong> when you are ready to run campaigns and need search and performance reporting.</li>
+          <li><strong>Pulse Intelligence</strong> when several channels, teams or locations need coordinating.</li>
+        </ol>
+        <p class="mp__adnote"><strong>Advertising spend is never included in these fees.</strong> Media budgets are paid by you directly to Google, Meta or other platforms, or invoiced separately at cost, so you always see exactly what was spent on media and what was paid for management.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section id="software" class="section" aria-labelledby="software-title">
+    <div class="wrap">
+      <header class="pk__head">
+        <span class="id">C · Pulse Intelligence software</span>
+        <h2 id="software-title" class="headline">Software access, <span class="serif">priced separately from services.</span></h2>
+        <p class="body">Software subscriptions give your team self-serve access to the platform. They do not include managed work by our specialists. Modules marked for later releases are not charged for until they exist.</p>
+      </header>
+      {!softwareAvailability.available && <p class="notice sw__notice"><strong>Not yet on sale.</strong> {softwareAvailability.note}</p>}
+      <div class="sw__scroll" role="region" aria-label="Software tier comparison" tabindex="0">
+        <table class="sw">
+          <caption class="sr-only">Proposed Pulse Intelligence software tiers</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Feature</span></th>
+              {softwareTiers.map((t) => <th scope="col"><span class="sw__tier">{t.name}</span><span class="price sw__price">{t.price === null ? 'Custom' : t.price === 0 ? 'Free' : formatRand(t.price)}</span><span class="muted sw__unit">{t.price ? '/ month' : t.price === 0 ? 'forever' : 'quotation'}</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Modules</th>{softwareTiers.map((t) => <td><ul>{t.modules.map((m) => <li>{m}</li>)}</ul></td>)}</tr>
+            {rows.map((r) => <tr><th scope="row">{r.label}</th>{softwareTiers.map((t) => <td>{t[r.key] as string}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="sw__foot">
+        <div>
+          <p class="label">Overage pricing (proposed)</p>
+          <ul class="ticks">{overages.map((o) => <li>{o.item}: <strong>{o.price}</strong></li>)}</ul>
+        </div>
+        <div>
+          <p class="label">About AI usage</p>
+          <p class="body">{aiCreditNote} There is no unlimited AI tier.</p>
+        </div>
+        <a class="btn" href={q('early-access', 'Pulse Intelligence software (early access)')} data-track="software_early_access">Join the early-access list<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="add-ons" class="section--tight section ink-1" aria-labelledby="addons-title">
+    <div class="wrap split">
+      <div><span class="id">Optional</span><h2 id="addons-title" class="title" style="margin-top:1rem">Add-ons</h2></div>
+      <dl class="dl">{addOns.map((a) => <><dt>{a.name}</dt><dd class="price" style="font-weight:550">{a.price}</dd></>)}</dl>
+    </div>
+  </section>
+
+  <section id="terms" class="section--tight section" aria-labelledby="terms-title">
+    <div class="wrap split">
+      <div><span class="id">The fine print, in plain language</span><h2 id="terms-title" class="title" style="margin-top:1rem">Commercial terms</h2></div>
+      <div class="stack">
+        <ol class="terms">{commercialTerms.map((t) => <li>{t}</li>)}</ol>
+        <p><a class="link" href="/terms/">Read the full commercial terms →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <PackageExplorer id="explorer" />
+
+  <section class="section--tight section">
+    <div class="wrap pk__custom">
+      <h2 class="title">Need something different?</h2>
+      <p class="body">Multi-location businesses, franchise groups and enterprises usually need a scoped statement of work. Tell us what you need and we will quote it properly.</p>
+      <a class="btn" href="/get-started/?type=quotation" data-track="custom_quote">Request a custom quotation<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pk__jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.5rem; }
+  .pk__jump a { text-decoration: none; font-size: .85rem; padding: .45rem .9rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); }
+  .pk__jump a:hover { color: var(--ink-0); background: var(--text); }
+  .pk__head { display: grid; gap: 1.25rem; max-width: 56rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+
+  .pj { list-style: none; border-top: 1px solid var(--line-strong); }
+  .pj__item { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 1.5rem 3rem; padding-block: 2.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+  .pj__item:target { background: linear-gradient(90deg, var(--pulse-soft), transparent 60%); }
+  .pj__main { display: grid; gap: .6rem; }
+  .pj__main .label { text-decoration: none; color: var(--pulse); }
+  .pj__name { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.03em; line-height: 1.05; }
+  .pj__sum { color: var(--text-2); max-width: 60ch; }
+  .pj__price { display: grid; gap: .3rem; align-content: start; justify-items: end; text-align: right; }
+  .pj__price .muted { font-size: .85rem; }
+  .pj__cols { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; font-size: .93rem; color: var(--text-2); }
+  .pj__cols .label { margin-bottom: .6rem; }
+  .pj__cta { justify-self: start; }
+
+  .mp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--paper-ink); }
+  .mp__plan { display: grid; gap: 1.25rem; align-content: start; padding: 2rem clamp(1rem, 2.5vw, 2rem) 2.5rem 0; font-size: .93rem; }
+  .mp__plan + .mp__plan { border-left: 1px solid var(--paper-line); padding-left: clamp(1rem, 2.5vw, 2rem); }
+  .mp__plan .label { margin-bottom: .5rem; }
+  .mp__plan .ticks { color: var(--text-2); }
+  .mp__plan .btn { justify-self: start; }
+  .mp__n { font-family: var(--font-mono); font-size: .75rem; color: var(--paper-muted); }
+  .mp__name { font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -.035em; text-transform: uppercase; line-height: 1; }
+  .mp__pos { font-size: 1.25rem; line-height: 1.3; }
+  .mp__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem; padding-block: .75rem; border-block: 1px solid var(--paper-line); }
+  .mp__cad { font-size: .88rem; }
+  .mp__path { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--paper-line); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem 3rem; }
+  .mp__path ol { list-style: none; display: grid; gap: .5rem; counter-reset: s; }
+  .mp__path ol li::before { counter-increment: s; content: counter(s) ' → '; font-family: var(--font-mono); font-size: .75rem; color: var(--paper-muted); }
+  .mp__adnote { grid-column: 2; padding: 1rem 1.25rem; background: var(--paper-2); border-radius: var(--radius); font-size: .93rem; }
+
+  .sw__notice { margin-bottom: 2rem; }
+  .sw__scroll { overflow-x: auto; border-top: 1px solid var(--line-strong); }
+  .sw { width: 100%; min-width: 880px; border-collapse: collapse; font-size: .88rem; }
+  .sw th, .sw td { text-align: left; vertical-align: top; padding: .9rem 1rem .9rem 0; border-bottom: 1px solid var(--line); }
+  .sw thead th { padding-block: 1.25rem; }
+  .sw tbody th { color: var(--muted); font-weight: 500; width: 9rem; }
+  .sw td { color: var(--text-2); }
+  .sw td ul { list-style: none; display: grid; gap: .3rem; }
+  .sw__tier { display: block; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+  .sw__price { display: block; font-size: 1.7rem; margin-top: .4rem; }
+  .sw__unit { font-size: .78rem; font-weight: 400; }
+  .sw__foot { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 2rem 3rem; align-items: start; margin-top: 2.5rem; }
+  .sw__foot .label { margin-bottom: .6rem; }
+  .sw__foot .ticks { color: var(--text-2); font-size: .93rem; }
+  .sw__foot .body { font-size: .93rem; }
+
+  .terms { display: grid; gap: .9rem; padding-left: 1.25rem; color: var(--text-2); }
+  .terms li::marker { color: var(--pulse); font-family: var(--font-mono); font-size: .8rem; }
+  .pk__custom { display: grid; gap: 1rem; justify-items: start; max-width: 48rem; }
+
+  @media (max-width: 960px) {
+    .mp { grid-template-columns: 1fr; }
+    .mp__plan + .mp__plan { border-left: 0; padding-left: 0; border-top: 1px solid var(--paper-line); }
+    .mp__path { grid-template-columns: 1fr; } .mp__adnote { grid-column: 1; }
+    .sw__foot { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .pj__item { grid-template-columns: 1fr; }
+    .pj__price { justify-items: start; text-align: left; }
+    .pj__cols { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+</style>

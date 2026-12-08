@@ -1,0 +1,167 @@
+---
+const phases = ['Signals', 'Connections', 'Network', 'Pulse', 'Intelligence'];
+---
+<section class="signal" data-signal aria-labelledby="hero-title">
+  <div class="signal__stage">
+    <div class="signal__backdrop" aria-hidden="true"></div>
+    <canvas class="signal__canvas" aria-hidden="true" data-signal-canvas></canvas>
+    <div class="signal__vignette" aria-hidden="true"></div>
+
+    <div class="signal__layer signal__layer--a wrap" data-layer-a>
+      <span class="id">Intelligence / 001</span>
+      <h1 id="hero-title" class="display">
+        Every business generates signals. <span class="signal__dim">Few know how to read them.</span>
+      </h1>
+      <p class="signal__sub serif">Make your next move intelligent.</p>
+      <p class="signal__copy">Business intelligence. Growth strategy. Creative execution. Performance measurement. One connected intelligence ecosystem.</p>
+      <div class="signal__ctas">
+        <a class="btn" href="#ecosystem" data-track="hero_explore">Explore the intelligence ecosystem<span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn--ghost" href="/get-started/" data-track="hero_workspace">Build your growth workspace<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="signal__layer signal__layer--b" aria-hidden="true" data-layer-b>
+      <p class="signal__caption" data-caption>Signals</p>
+    </div>
+
+    <div class="signal__layer signal__layer--c wrap" aria-hidden="true" data-layer-c>
+      <p class="signal__brand">AI Pulse Grow</p>
+      <p class="signal__brandline serif">Intelligence behind growth.</p>
+    </div>
+
+    <ol class="signal__phases wrap" aria-hidden="true" data-phases>
+      {phases.map((p, i) => <li data-phase={i}><span>0{i + 1}</span>{p}</li>)}
+    </ol>
+    <div class="signal__scrollhint" aria-hidden="true" data-hint><span></span>Scroll</div>
+  </div>
+</section>
+
+<style>
+  .signal { position: relative; background: var(--ink-0); }
+  .signal.is-live { height: 340vh; }
+  .signal__stage { position: relative; min-height: 100svh; overflow: hidden; display: grid; align-items: center; }
+  .signal.is-live .signal__stage { position: sticky; top: 0; height: 100svh; }
+  .signal__backdrop {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 50% at 70% 55%, rgb(242 184 75 / .07), transparent 70%),
+      radial-gradient(1px 1px at 20% 30%, rgb(236 233 226 / .5), transparent 100%),
+      radial-gradient(1px 1px at 80% 20%, rgb(236 233 226 / .4), transparent 100%),
+      radial-gradient(1px 1px at 65% 75%, rgb(236 233 226 / .4), transparent 100%),
+      radial-gradient(1px 1px at 35% 85%, rgb(236 233 226 / .3), transparent 100%);
+  }
+  .signal.has-canvas .signal__backdrop { opacity: 0; }
+  .signal__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .signal__vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, var(--ink-0) 100%), linear-gradient(90deg, rgb(6 7 8 / .85) 0%, rgb(6 7 8 / .3) 45%, transparent 70%); }
+  .signal__layer { position: relative; z-index: 2; }
+  .signal__layer--a { padding-top: 5.5rem; padding-bottom: 4.5rem; will-change: opacity, transform; }
+  .signal__layer--a .display { max-width: 13ch; margin-top: 1.75rem; }
+  .signal__layer--a .display { font-size: clamp(2.5rem, min(8vw, 10.5vh), 7.25rem); }
+  .signal__dim { display: block; color: rgb(236 233 226 / .38); }
+  .signal__sub { font-size: clamp(1.5rem, 2.6vw, 2.2rem); margin-top: 1.5rem; color: var(--pulse); }
+  .signal__copy { max-width: 46ch; color: var(--text-2); margin-top: .75rem; }
+  .signal__ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+
+  .signal__layer--b, .signal__layer--c { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; }
+  .signal__caption { position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text-2); }
+  .signal__layer--c { align-content: end; justify-items: center; text-align: center; gap: .75rem; padding-bottom: 14vh; }
+  .signal__layer--c :global(svg) { color: var(--text); }
+  .signal__brand { font-size: clamp(2.6rem, 7.5vw, 6.5rem); font-weight: 650; letter-spacing: -.05em; text-transform: uppercase; line-height: .9; text-shadow: 0 0 60px rgb(6 7 8 / .9); }
+  .signal__brandline { font-size: clamp(1.4rem, 3vw, 2.4rem); color: var(--pulse); }
+
+  .signal__phases { position: absolute; left: 0; right: 0; bottom: 1.75rem; z-index: 3; list-style: none; display: none; gap: 1.5rem; justify-content: flex-end; font-family: var(--font-mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .signal.is-live .signal__phases { display: flex; }
+  .signal__phases li { display: flex; gap: .45rem; align-items: center; transition: color .3s; }
+  .signal__phases li span { opacity: .5; }
+  .signal__phases li.is-on { color: var(--pulse); }
+  .signal__scrollhint { position: absolute; left: var(--gutter); bottom: 1.75rem; z-index: 3; display: none; align-items: center; gap: .6rem; font-family: var(--font-mono); font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .signal.is-live .signal__scrollhint { display: flex; }
+  .signal__scrollhint span { width: 1px; height: 28px; background: linear-gradient(var(--pulse), transparent); animation: hint 2s var(--ease) infinite; transform-origin: top; }
+  @keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  @media (max-width: 700px) {
+    .signal.is-live { height: 260vh; }
+    .signal__phases { justify-content: center; gap: .9rem; font-size: .56rem; }
+    .signal__phases li span { display: none; }
+    .signal__scrollhint { display: none !important; }
+    .signal__vignette { background: radial-gradient(120% 90% at 50% 50%, transparent 40%, var(--ink-0) 100%), linear-gradient(180deg, rgb(6 7 8 / .2) 0%, rgb(6 7 8 / .75) 60%); }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { createSignalField } from '../../scripts/signal-field';
+
+  const root = document.querySelector<HTMLElement>('[data-signal]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-signal-canvas]');
+  if (root && canvas) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = window.matchMedia('(max-width: 700px)').matches;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+    const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory ?? 8) <= 2 || !!nav.connection?.saveData;
+    const count = lowPower ? 80 : small ? 120 : 220;
+    const field = createSignalField({ canvas, count, dprCap: small || lowPower ? 1.5 : 2 });
+
+    if (field) {
+      root.classList.add('has-canvas');
+      const layerA = root.querySelector<HTMLElement>('[data-layer-a]')!;
+      const layerB = root.querySelector<HTMLElement>('[data-layer-b]')!;
+      const layerC = root.querySelector<HTMLElement>('[data-layer-c]')!;
+      const caption = root.querySelector<HTMLElement>('[data-caption]')!;
+      const phaseEls = Array.from(root.querySelectorAll<HTMLElement>('[data-phase]'));
+      const hint = root.querySelector<HTMLElement>('[data-hint]')!;
+      const sm = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const captions: [number, string][] = [[0.1, 'Disconnected signals'], [0.28, 'Signals connect'], [0.45, 'A network forms'], [0.62, 'A pulse emerges'], [0.8, 'Intelligence']];
+
+      if (reduce) {
+        // Static, fully legible composition: the formed network with its pulse.
+        const still = () => field.draw(0.76, 0, window.innerWidth > 900 ? 0.74 : 0.5);
+        still();
+        window.addEventListener('resize', () => { field.resize(); still(); });
+      } else {
+        root.classList.add('is-live');
+        gsap.registerPlugin(ScrollTrigger);
+        let target = 0, p = 0, running = false, visible = true, start = performance.now(), last = -1;
+        ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', onUpdate: (self) => { target = self.progress; } });
+        field.resize();
+
+        const frame = (now: number) => {
+          if (!running) return;
+          p += (target - p) * 0.1;
+          if (Math.abs(target - p) < 0.0005) p = target;
+          field.draw(p, (now - start) / 1000);
+          layerA.style.opacity = String(1 - sm(0.02, 0.13, p));
+          layerA.style.transform = `translate3d(0, ${-p * 120}px, 0)`;
+          layerA.style.visibility = p > 0.14 ? 'hidden' : 'visible';
+          layerB.style.opacity = String(sm(0.12, 0.18, p) * (1 - sm(0.78, 0.86, p)));
+          layerC.style.opacity = String(sm(0.84, 0.97, p));
+          hint.style.opacity = String(1 - sm(0.02, 0.08, p));
+          let idx = 0;
+          captions.forEach(([at], i) => { if (p >= at) idx = i; });
+          if (idx !== last) {
+            last = idx;
+            caption.textContent = captions[idx][1];
+            phaseEls.forEach((el, i) => el.classList.toggle('is-on', i === idx));
+          }
+          requestAnimationFrame(frame);
+        };
+        const startLoop = () => { if (!running && visible && !document.hidden) { running = true; requestAnimationFrame(frame); } };
+        const stopLoop = () => { running = false; };
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? startLoop() : stopLoop(); }).observe(root);
+        document.addEventListener('visibilitychange', () => (document.hidden ? stopLoop() : startLoop()));
+        // Mobile browsers fire resize when the address bar shows/hides; only
+        // recompute scroll geometry when the width actually changes.
+        let rt = 0, lastW = window.innerWidth;
+        window.addEventListener('resize', () => {
+          cancelAnimationFrame(rt);
+          rt = requestAnimationFrame(() => {
+            field.resize();
+            if (window.innerWidth !== lastW) { lastW = window.innerWidth; ScrollTrigger.refresh(); }
+          });
+        });
+        startLoop();
+      }
+    }
+  }
+</script>

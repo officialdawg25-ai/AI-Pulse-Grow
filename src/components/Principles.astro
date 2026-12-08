@@ -1,0 +1,29 @@
+---
+import { principles } from '../data/site';
+interface Props { heading?: string }
+const { heading = 'How we operate' } = Astro.props;
+---
+<section class="pr section--tight section" aria-labelledby="pr-title">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="id">Principles</span><h2 id="pr-title" class="title" style="margin-top:1rem">{heading}</h2></div>
+      <ol class="pr__list">
+        {principles.map((p, i) => (
+          <li data-reveal>
+            <span class="pr__n">0{i + 1}</span>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .pr__list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+  .pr__list li { border-top: 1px solid var(--line); padding: 1.4rem 0 1.6rem; display: grid; grid-template-columns: 2.5rem 1fr; gap: .4rem 0; }
+  .pr__n { font-family: var(--font-mono); font-size: .7rem; color: var(--pulse); padding-top: .3rem; grid-row: span 2; }
+  .pr__list h3 { font-size: 1.05rem; letter-spacing: -.01em; }
+  .pr__list p { color: var(--text-2); font-size: .93rem; }
+  @media (max-width: 700px) { .pr__list { grid-template-columns: 1fr; } }
+</style>

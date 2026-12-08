@@ -1,0 +1,11 @@
+# Cloudflare Pages project configuration.
+# The Pages project itself has not been created or linked from this repository
+# (no Cloudflare credentials were available). See docs/DEPLOYMENT.md.
+name = "ai-pulse-grow"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "dist"
+
+# Uncomment after creating a KV namespace to enable per-IP rate limiting:
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "<namespace-id>"

@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { stages } from '../../data/journey';
+import { breadcrumbLd } from '../../lib/seo';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Customer journey', href: '/journey/' }];
+---
+<Base title="The customer journey" description="Four stages from business understanding to measurable progress: discovery, strategy, creative development and activation, and measurement. What you provide, what we do, what AI does and what people do." jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="360° customer journey" title='From business understanding <span class="serif pulse">to measurable progress.</span>' lede="Four stages, each with a clear deliverable and an approval point. Turnaround figures are our service-level targets, which depend on receiving your inputs on time." crumbs={crumbs} />
+  <div class="wrap">
+    <nav class="jn" aria-label="Stages">{stages.map((s) => <a href={`#${s.id}`}><span>{s.n}</span>{s.verb}</a>)}</nav>
+  </div>
+  {stages.map((s, i) => (
+    <section id={s.id} class:list={['section--tight section jd', { 'ink-1': i % 2 === 1 }]} aria-labelledby={`${s.id}-t`}>
+      <div class="wrap">
+        <header class="jd__head" data-reveal>
+          <span class="jd__n">{s.n}</span>
+          <div>
+            <span class="id">{s.verb}</span>
+            <h2 id={`${s.id}-t`} class="headline jd__title">{s.name}</h2>
+            <p class="lede">{s.summary}</p>
+          </div>
+        </header>
+        <div class="jd__grid">
+          <div><p class="label">What happens</p><ul class="ticks">{s.whatHappens.map((x) => <li>{x}</li>)}</ul></div>
+          <div><p class="label">What you provide</p><ul class="ticks">{s.youProvide.map((x) => <li>{x}</li>)}</ul></div>
+          <div><p class="label">What AI Pulse Grow does</p><p>{s.weDo}</p></div>
+          <div><p class="label">What AI contributes</p><p>{s.aiContributes}</p></div>
+          <div><p class="label">What our specialists contribute</p><p>{s.specialistsContribute}</p></div>
+          <div><p class="label">Your approval</p><p>{s.approval}</p></div>
+        </div>
+        <dl class="jd__meta">
+          <div><dt>Deliverable</dt><dd>{s.deliverable}</dd></div>
+          <div><dt>Target turnaround</dt><dd>{s.targetWorkingDays[0]}–{s.targetWorkingDays[1]} working days</dd></div>
+          <div><dt>What happens next</dt><dd>{s.next}</dd></div>
+        </dl>
+      </div>
+    </section>
+  ))}
+  <FinalCta />
+</Base>
+<style>
+  .jn { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .jn a { text-decoration: none; padding: .5rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .88rem; display: flex; gap: .6rem; }
+  .jn a span { font-family: var(--font-mono); color: var(--pulse); font-size: .72rem; }
+  .jn a:hover { border-color: var(--pulse); }
+  .jd { scroll-margin-top: 4rem; border-top: 1px solid var(--line); }
+  .jd__head { display: grid; grid-template-columns: minmax(5rem, 10rem) 1fr; gap: 2rem; }
+  .jd__n { font-size: clamp(4rem, 10vw, 8rem); font-weight: 650; letter-spacing: -.06em; line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--pulse); }
+  .jd__head > div { display: grid; gap: 1.25rem; }
+  .jd__title { font-size: clamp(1.8rem, 4vw, 3.25rem); }
+  .jd__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 3rem; color: var(--text-2); font-size: .95rem; }
+  .jd__grid > div { border-top: 1px solid var(--line); padding-top: 1rem; }
+  .jd__grid .label { margin-bottom: .6rem; }
+  .jd__meta { margin: 2.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .jd__meta dt { font-size: .75rem; color: var(--muted); }
+  .jd__meta dd { margin: .3rem 0 0; font-weight: 550; }
+  @media (max-width: 900px) { .jd__grid { grid-template-columns: 1fr 1fr; } .jd__meta { grid-template-columns: 1fr; } .jd__head { grid-template-columns: 1fr; gap: 1rem; } }
+  @media (max-width: 600px) { .jd__grid { grid-template-columns: 1fr; } }
+</style>

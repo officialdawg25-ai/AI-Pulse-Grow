@@ -1,0 +1,103 @@
+---
+import { priorityOptions, sizeOptions } from '../lib/recommend';
+interface Props { id?: string; tone?: 'paper' | 'ink' }
+const { id = 'explorer', tone = 'paper' } = Astro.props;
+---
+<section id={id} class:list={['px section', tone === 'paper' ? 'paper' : 'ink-1']} aria-labelledby={`${id}-title`} data-explorer>
+  <div class="wrap px__grid">
+    <header class="px__head">
+      <span class="id">Package explorer</span>
+      <h2 id={`${id}-title`} class="headline">Find your growth <span class="serif">starting point.</span></h2>
+      <p class="body">Two questions. Your answers are used only on this page to suggest a sensible place to start; nothing is stored or sent, and nothing is charged.</p>
+    </header>
+
+    <form class="px__form" data-explorer-form novalidate>
+      <fieldset>
+        <legend class="px__q"><span class="px__qn">01</span>What is your biggest priority?</legend>
+        {priorityOptions.map((o) => (
+          <label class="px__opt"><input type="radio" name="priority" value={o.id} required /><span>{o.label}</span></label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend class="px__q"><span class="px__qn">02</span>Which best describes your business?</legend>
+        {sizeOptions.map((o) => (
+          <label class="px__opt"><input type="radio" name="size" value={o.id} required /><span>{o.label}</span></label>
+        ))}
+      </fieldset>
+      <noscript><p class="notice">The explorer needs JavaScript. You can compare every package on the <a href="/packages/">packages page</a> or <a href="/get-started/">ask us for a recommendation</a>.</p></noscript>
+    </form>
+
+    <div class="px__result" aria-live="polite" data-explorer-result>
+      <p class="px__empty">Answer both questions to see a recommendation.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .px__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  .px__head { display: grid; gap: 1.25rem; }
+  .px__form { display: grid; gap: 2rem; }
+  .px__form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .px__q { font-weight: 600; font-size: 1.05rem; margin-bottom: .6rem; display: flex; gap: .75rem; align-items: baseline; }
+  .px__qn { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
+  .px__opt { position: relative; display: block; cursor: pointer; }
+  .px__opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .px__opt span { display: block; padding: .85rem 1rem .85rem 2.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: .95rem; transition: border-color .2s, background .2s; position: relative; }
+  .px__opt span::before { content: ''; position: absolute; left: 1rem; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .55; }
+  .px__opt input:checked + span { border-color: currentColor; background: rgb(19 19 19 / .05); font-weight: 550; }
+  .px__opt input:checked + span::before { opacity: 1; background: radial-gradient(circle, currentColor 0 3px, transparent 4px); }
+  .px__opt input:focus-visible + span { outline: 2px solid #8a5a00; outline-offset: 2px; }
+  .px__opt:hover span { border-color: currentColor; }
+  .px__result { border: 1px solid var(--line-strong); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2rem); min-height: 20rem; display: grid; align-content: start; gap: 1rem; background: rgb(255 255 255 / .35); }
+  .ink-1 .px__result { background: var(--ink-2); }
+  .ink-1 .px__opt input:checked + span { background: var(--pulse-soft); }
+  .px__empty { color: var(--muted); align-self: center; text-align: center; margin-block: auto; padding-block: 6rem; }
+  .px__result :global(h3) { font-size: 1.6rem; letter-spacing: -.03em; line-height: 1.1; }
+  .px__result :global(.px__price) { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .px__result :global(.px__sub) { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .px__result :global(.px__cols) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: .88rem; }
+  .px__result :global(.px__cols ul) { list-style: none; display: grid; gap: .35rem; margin-top: .45rem; }
+  .px__result :global(.px__actions) { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+  @media (max-width: 1080px) { .px__grid { grid-template-columns: 1fr 1fr; } .px__head { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .px__grid { grid-template-columns: 1fr; } .px__result :global(.px__cols) { grid-template-columns: 1fr; } .px__empty { padding-block: 2rem; } .px__result { min-height: 0; } }
+</style>
+
+<script>
+  import { recommend, isPriority, isSize } from '../lib/recommend';
+  import { track } from '../scripts/track';
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  document.querySelectorAll<HTMLElement>('[data-explorer]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-explorer-form]')!;
+    const out = root.querySelector<HTMLElement>('[data-explorer-result]')!;
+    const render = () => {
+      const data = new FormData(form);
+      const priority = data.get('priority'), size = data.get('size');
+      if (!isPriority(priority) || !isSize(size)) return;
+      const r = recommend(priority, size);
+      const services = [...r.first.map((p) => p.name), 'Monthly growth management'];
+      const qs = new URLSearchParams({ type: r.quote ? 'quotation' : 'consultation', plan: r.plan.id });
+      services.forEach((s) => qs.append('service', s));
+      const steps = r.first.map((p) => p.name).join(' + ');
+      out.innerHTML = `
+        <p class="px__sub">Suggested starting point</p>
+        <h3>${esc(steps)}<br/><span class="serif">then ${esc(r.plan.name)}</span></h3>
+        <p class="px__price">${esc(r.indicative)}</p>
+        <p>${esc(r.why)}</p>
+        <div class="px__cols">
+          <div><p class="px__sub">Included</p><ul class="ticks">${r.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div><p class="px__sub">Not included</p><ul class="ticks ticks--x">${r.excludes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        </div>
+        <p><strong>Next step:</strong> ${esc(r.next)}</p>
+        <div class="px__actions">
+          <a class="btn" href="/get-started/?${qs.toString()}" data-track="explorer_cta">${r.quote ? 'Request a quotation' : 'Request a consultation'}<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/packages/#managed">Compare packages</a>
+        </div>
+        <p class="px__sub">Indicative proposed pricing, excluding VAT. Confirmed in a written proposal.</p>`;
+      track('explorer_result', { priority, size, plan: r.plan.id });
+    };
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  });
+</script>

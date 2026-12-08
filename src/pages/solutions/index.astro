@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { solutions } from '../../data/solutions';
+import { managedPlans, formatRand } from '../../data/pricing';
+import { breadcrumbLd } from '../../lib/seo';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Solutions', href: '/solutions/' }];
+---
+<Base title="Solutions by business stage" description="How AI Pulse Grow works with small and emerging businesses, growing established businesses, and multi-team enterprises." jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="Solutions" title='Different stages. <span class="serif pulse">Different starting points.</span>' lede="The same intelligence disciplines, applied at the scale your business actually operates at." crumbs={crumbs} />
+  <section class="section--tight section" style="padding-top:0">
+    <div class="wrap">
+      <ol class="sl">
+        {solutions.map((s, i) => {
+          const plan = managedPlans.find((p) => p.id === s.plan)!;
+          return (
+            <li data-reveal>
+              <a href={`/solutions/${s.slug}/`} class="sl__row">
+                <span class="sl__n">0{i + 1}</span>
+                <span class="sl__body">
+                  <span class="sl__name">{s.name}</span>
+                  <span class="sl__aud">{s.audience}</span>
+                </span>
+                <span class="sl__head serif">{s.headline}</span>
+                <span class="sl__plan"><span class="label">Typical package</span>{plan.name} · {plan.from ? 'from ' : ''}{formatRand(plan.price)}/mo</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .sl { list-style: none; border-top: 1px solid var(--line-strong); }
+  .sl__row { display: grid; grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 2rem; padding-block: 2.5rem; border-bottom: 1px solid var(--line); text-decoration: none; align-items: start; transition: background .3s; }
+  .sl__row:hover { background: var(--ink-1); }
+  .sl__row:hover .sl__name { color: var(--pulse); }
+  .sl__n { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); padding-top: .5rem; }
+  .sl__body { display: grid; gap: .6rem; }
+  .sl__name { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; transition: color .3s; }
+  .sl__aud { color: var(--text-2); font-size: .95rem; }
+  .sl__head { font-size: 1.4rem; line-height: 1.25; }
+  .sl__plan { display: grid; gap: .3rem; font-size: .93rem; font-weight: 550; }
+  @media (max-width: 900px) { .sl__row { grid-template-columns: 2.5rem 1fr; } .sl__head, .sl__plan { grid-column: 2; } }
+</style>

@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { disciplines } from '../../data/disciplines';
+import { projects, managedPlans, formatRand } from '../../data/pricing';
+import { stages } from '../../data/journey';
+import { breadcrumbLd } from '../../lib/seo';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }];
+const approvals = [
+  ['Strategy documents', 'You review and approve before they guide any work.'],
+  ['Public content and copy', 'Nothing is published until an authorised person in your business approves it.'],
+  ['Campaign launch', 'Creative, targeting and budget are approved in writing before activation.'],
+  ['Spend', 'No media spend is committed on your behalf without written approval of the amount.'],
+  ['Changes to your accounts', 'Website, listings or ad account changes are agreed before they are made.'],
+];
+---
+<Base title="Services" description="What AI Pulse Grow delivers: intelligence projects and monthly growth management across business, growth, creative, market & search, campaign and performance intelligence, with human approval before any external action." jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="Services" title='Deliverables, <span class="serif pulse">not activity.</span>' lede="Every service is defined by what you receive, how it is produced, what you need to provide and what it does not include." crumbs={crumbs} />
+
+  <section class="section--tight section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sv">
+        {disciplines.map((d) => (
+          <article class="sv__row" data-reveal>
+            <div>
+              <span class="id id--plain">{d.code}</span>
+              <h2 class="sv__name"><a href={`/intelligence/${d.slug}/`}>{d.name}</a></h2>
+              <p class="serif sv__short">{d.short}</p>
+            </div>
+            <div class="sv__deliv"><p class="label">Deliverables</p><ul class="ticks">{d.deliverables.map((x) => <li>{x}</li>)}</ul></div>
+            <div class="sv__how">
+              <p class="label">Available as</p>
+              <ul class="sv__buy">
+                {projects.filter((p) => p.discipline === d.slug).map((p) => <li><a href={`/packages/#${p.id}`}>{p.name}</a> <span class="price">{formatRand(p.price)}</span></li>)}
+                <li><a href="/packages/#managed">Monthly management</a> <span class="price">from {formatRand(managedPlans[0].price)}/mo</span></li>
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap split">
+      <div><span class="id">Implementation process</span><h2 class="title" style="margin-top:1rem">How every engagement runs</h2></div>
+      <ol class="sv__proc">
+        {stages.map((s) => (
+          <li><span>{s.n}</span><div><h3>{s.name}</h3><p>{s.summary}</p><p class="sv__deliverable">Deliverable: <strong>{s.deliverable}</strong></p></div></li>
+        ))}
+        <li class="sv__more"><a class="link" href="/journey/">Full detail for each stage →</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div><span class="id">Human control</span><h2 class="title" style="margin-top:1rem">What always needs your approval</h2><p class="body" style="margin-top:1rem">AI speeds up research, drafting and analysis. It never takes consequential external action on its own.</p></div>
+      <dl class="dl">{approvals.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl>
+    </div>
+  </section>
+
+  <section class="section--tight section ink-1">
+    <div class="wrap split">
+      <div><span class="id">Technology delivery</span><h2 class="title" style="margin-top:1rem">When you need systems, not strategy</h2></div>
+      <div class="body">
+        <p>Some growth plans need technology: an ordering website, a booking system, WhatsApp integration, a CRM or customer acquisition infrastructure. AI Pulse Grow does not build software. Where a plan needs it, we can refer you to <strong>Noctra Hours</strong>, a separate digital infrastructure and software development business in the Orion Ventures portfolio, which scopes and quotes the work independently.</p>
+        <p>The two businesses keep separate scopes, contracts, invoices and responsibilities. You approve each separately, and you are free to use any other provider.</p>
+      </div>
+    </div>
+  </section>
+  <FinalCta />
+</Base>
+<style>
+  .sv { border-top: 1px solid var(--line-strong); }
+  .sv__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); gap: 2rem; padding-block: 2.25rem; border-bottom: 1px solid var(--line); }
+  .sv__name { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.03em; margin-top: .5rem; line-height: 1.1; }
+  .sv__name a { text-decoration: none; } .sv__name a:hover { color: var(--pulse); }
+  .sv__short { color: var(--text-2); font-size: 1.2rem; margin-top: .4rem; }
+  .sv__deliv .ticks, .sv__buy { font-size: .93rem; color: var(--text-2); margin-top: .6rem; }
+  .sv__buy { list-style: none; display: grid; gap: .55rem; }
+  .sv__buy li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--line); padding-bottom: .5rem; }
+  .sv__buy a { color: var(--text); }
+  .sv__proc { list-style: none; border-top: 1px solid var(--paper-line); }
+  .sv__proc li { display: grid; grid-template-columns: 3rem 1fr; padding: 1.5rem 0; border-bottom: 1px solid var(--paper-line); }
+  .sv__proc span { font-family: var(--font-mono); font-size: .75rem; color: var(--paper-muted); }
+  .sv__proc h3 { font-size: 1.2rem; }
+  .sv__proc p { color: var(--text-2); margin-top: .3rem; }
+  .sv__deliverable { font-size: .9rem; }
+  .sv__more { display: block !important; border: 0 !important; }
+  @media (max-width: 900px) { .sv__row { grid-template-columns: 1fr; gap: 1.25rem; } }
+</style>

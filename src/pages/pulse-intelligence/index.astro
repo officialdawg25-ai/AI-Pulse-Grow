@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlatformPreview from '../../components/home/PlatformPreview.astro';
+import { platformModules, governance, releases, knowledgeClasses } from '../../data/platform';
+import { disciplineBySlug } from '../../data/disciplines';
+import { breadcrumbLd } from '../../lib/seo';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Pulse Intelligence', href: '/pulse-intelligence/' }];
+const statusLabel = { live: 'Live', 'in-development': 'In development', planned: 'Planned' } as const;
+---
+<Base title="Pulse Intelligence platform" description="Pulse Intelligence is the AI Pulse Grow platform: a shared intelligence core with modules for Business DNA, an AI Business Manager, growth planning, brand, content, opportunities, campaigns and performance. In development; release roadmap and status." jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="Pulse Intelligence · Platform" title='Your business. <span class="serif">Understood. Connected.</span> <span class="pulse">Continuously improving.</span>' lede="Pulse Intelligence is the operational engine behind AI Pulse Grow: one intelligence core that holds your Business DNA, with specialist modules that use it. It is being built in public releases." crumbs={crumbs}>
+    <p class="notice" style="margin-top:2rem;max-width:56rem"><strong>Current status:</strong> no module is available to customers yet. First-release modules are in development; later modules are planned. Today, the same methods are delivered through our managed services.</p>
+  </PageHero>
+
+  <section class="section--tight section" style="padding-top:0">
+    <div class="wrap">
+      <div class="abc">
+        <div><span class="tag tag--live">A · Available now</span><h2 class="title">Managed intelligence services</h2><p class="body">Delivered by AI Pulse Grow specialists using the methods described here. <a class="link" href="/services/">Services</a></p></div>
+        <div><span class="tag tag--dev">B · In development</span><h2 class="title">Software you can use</h2><p class="body">Self-serve access for your team, starting with the first-release modules below. <a class="link" href="/packages/#software">Proposed tiers</a></p></div>
+        <div><span class="tag tag--planned">C · Planned</span><h2 class="title">Future capabilities</h2><p class="body">Second- and third-release modules. Designed, not yet built, and never sold before they exist.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="wrap">
+      <header class="pi__head"><span class="id">Architecture</span><h2 class="headline">One core. <span class="serif">Eight modules.</span> Governance throughout.</h2></header>
+      <div class="arch">
+        <div class="arch__core">
+          <span class="id id--plain">Pulse Intelligence Core</span>
+          <p>Business DNA, documents, evidence register, and the permissions that decide who and what can see them. Every module reads from and writes to the core.</p>
+        </div>
+        <ol class="arch__mods">
+          {platformModules.map((m) => (
+            <li class="mod">
+              <div class="mod__top"><span class:list={['tag', m.status === 'in-development' ? 'tag--dev' : 'tag--planned']}>{statusLabel[m.status]} · R{m.release}</span></div>
+              <h3>{m.name}</h3>
+              <p>{m.summary}</p>
+              <ul>{m.capabilities.map((c) => <li>{c}</li>)}</ul>
+              <a href={`/intelligence/${m.discipline}/`} class="mod__d">{disciplineBySlug(m.discipline)?.name}</a>
+            </li>
+          ))}
+        </ol>
+        <div class="arch__gov">
+          <span class="id id--plain">Cross-cutting governance</span>
+          <ul>{governance.map((g) => <li>{g}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div><span class="id">Transparent answers</span><h2 class="title" style="margin-top:1rem">Every statement says where it came from</h2></div>
+      <div class="stack">
+        <p class="body">The AI Business Manager is designed to separate four kinds of information in every answer, so you always know what is fact, what is your own input, what is the system’s suggestion and what is missing.</p>
+        <dl class="dl">{knowledgeClasses.map((k) => <><dt>{k.label}</dt><dd>{k.detail}</dd></>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <PlatformPreview />
+
+  <section class="section ink-1">
+    <div class="wrap">
+      <header class="pi__head"><span class="id">Roadmap</span><h2 class="headline">Released in stages, <span class="serif">labelled honestly.</span></h2></header>
+      <ol class="rm">
+        {releases.map((r) => (
+          <li>
+            <span class="rm__n">R{r.n}</span>
+            <h3>{r.name}</h3>
+            <span class:list={['tag', r.n === 1 ? 'tag--dev' : 'tag--planned']}>{r.status}</span>
+            <ul class="ticks">{r.items.map((x) => <li>{x}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <p class="body" style="margin-top:2.5rem">We do not publish release dates until a release is ready for testing with customers. <a class="link" href="/get-started/?type=early-access&service=Pulse+Intelligence+software+%28early+access%29">Join the early-access list</a> to be contacted first.</p>
+    </div>
+  </section>
+
+  <section class="section--tight section">
+    <div class="wrap split">
+      <div><span class="id">Security by design</span><h2 class="title" style="margin-top:1rem">How customer data will be protected</h2></div>
+      <ul class="ticks body">
+        <li>Each organisation’s data isolated at the database level with row-level security, so one customer can never query another’s records.</li>
+        <li>Role-based permissions inside each organisation: owner, admin, member and viewer.</li>
+        <li>AI features read only documents the user is authorised to see, and cannot publish, send, spend or change external accounts.</li>
+        <li>Consequential actions require a recorded human approval; every approval and change is written to an audit log.</li>
+        <li>AI usage metered per organisation against the plan allowance, with costs monitored.</li>
+        <li>Documents stored privately with signed, expiring access links.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .abc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+  .abc > div { display: grid; gap: .8rem; align-content: start; }
+  .abc .tag { justify-self: start; }
+  .abc .body { font-size: .95rem; }
+  .pi__head { display: grid; gap: 1.25rem; max-width: 56rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .arch { display: grid; gap: 1px; background: var(--paper-line); border: 1px solid var(--paper-line); }
+  .arch > * { background: var(--paper); }
+  .arch__core { padding: 2rem; display: grid; gap: .75rem; background: var(--paper-ink) !important; color: var(--paper); }
+  .arch__core .id { color: var(--pulse); }
+  .arch__core p { max-width: 62ch; color: #cfcbc1; }
+  .arch__mods { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--paper-line); }
+  .mod { background: var(--paper); padding: 1.5rem; display: grid; gap: .6rem; align-content: start; }
+  .mod h3 { font-size: 1.1rem; }
+  .mod p { font-size: .88rem; color: var(--text-2); }
+  .mod ul { list-style: none; font-size: .8rem; color: var(--paper-muted); display: grid; gap: .25rem; }
+  .mod ul li::before { content: '· '; }
+  .mod__d { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-muted); text-decoration: none; margin-top: .25rem; }
+  .arch__gov { padding: 1.5rem 2rem; display: grid; gap: .9rem; }
+  .arch__gov ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .arch__gov li { border: 1px solid var(--paper-line); padding: .25rem .7rem; border-radius: 999px; font-size: .82rem; }
+  .rm { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+  .rm > li { padding: 2rem 2rem 2rem 0; display: grid; gap: .9rem; align-content: start; }
+  .rm > li + li { border-left: 1px solid var(--line); padding-left: 2rem; }
+  .rm .tag { justify-self: start; }
+  .rm .ticks { color: var(--text-2); font-size: .93rem; }
+  .rm__n { font-size: 3rem; font-weight: 650; letter-spacing: -.05em; line-height: 1; color: var(--pulse); }
+  .rm h3 { font-size: 1.25rem; }
+  @media (max-width: 1000px) { .arch__mods { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 800px) { .abc, .rm { grid-template-columns: 1fr; } .rm > li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 520px) { .arch__mods { grid-template-columns: 1fr; } }
+</style>

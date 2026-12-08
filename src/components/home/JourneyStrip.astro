@@ -1,0 +1,61 @@
+---
+import { stages } from '../../data/journey';
+---
+<section class="js-journey section ink-1" aria-labelledby="journey-title" data-journey>
+  <div class="wrap">
+    <header class="jy__head">
+      <span class="id">Act V / The customer journey</span>
+      <h2 id="journey-title" class="headline" data-reveal>From business understanding <span class="serif pulse">to measurable progress.</span></h2>
+    </header>
+    <div class="jy__line" aria-hidden="true"><span data-jline></span></div>
+    <ol class="jy__stages">
+      {stages.map((s) => (
+        <li class="jy__stage" data-reveal>
+          <span class="jy__dot" aria-hidden="true"></span>
+          <span class="id id--plain">{s.n} · {s.verb}</span>
+          <h3 class="jy__name">{s.name}</h3>
+          <p class="jy__sum">{s.summary}</p>
+          <dl class="jy__meta">
+            <div><dt>Deliverable</dt><dd>{s.deliverable}</dd></div>
+            <div><dt>Target turnaround</dt><dd>{s.targetWorkingDays[0]}–{s.targetWorkingDays[1]} working days</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+    <p class="jy__foot"><a class="link" href="/journey/" data-track="journey_detail">See every stage in detail: what you provide, what we do, what AI does and what people do →</a></p>
+  </div>
+</section>
+
+<style>
+  .jy__head { max-width: 56rem; display: grid; gap: 1.5rem; }
+  .jy__line { position: relative; height: 1px; background: var(--line); margin-top: clamp(3rem, 7vw, 5rem); }
+  .jy__line span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--pulse), var(--grow)); transform-origin: left; transform: scaleX(0); }
+  .jy__stages { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+  .jy__stage { position: relative; padding-top: 2rem; display: grid; gap: .75rem; align-content: start; }
+  .jy__dot { position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-1); border: 1.5px solid var(--pulse); }
+  .jy__name { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.2; }
+  .jy__sum { color: var(--text-2); font-size: .95rem; }
+  .jy__meta { margin: .5rem 0 0; display: grid; gap: .6rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+  .jy__meta dt { font-size: .72rem; color: var(--muted); }
+  .jy__meta dd { margin: 0; font-size: .92rem; font-weight: 550; }
+  .jy__foot { margin-top: 3rem; }
+  @media (max-width: 900px) {
+    .jy__line { display: none; }
+    .jy__stages { grid-template-columns: 1fr; margin-top: 2.5rem; border-left: 1px solid var(--line); padding-left: 1.5rem; gap: 2.5rem; }
+    .jy__stage { padding-top: 0; }
+    .jy__dot { left: calc(-1.5rem - 5px); top: .2rem; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  const line = document.querySelector<HTMLElement>('[data-jline]');
+  if (line) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) line.style.transform = 'none';
+    else {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to(line, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '[data-journey]', start: 'top 60%', end: 'center 50%', scrub: 0.5 } });
+    }
+  }
+</script>

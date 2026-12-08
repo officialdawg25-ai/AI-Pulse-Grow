@@ -1,0 +1,44 @@
+---
+import { projects, managedPlans, softwareTiers, formatRand, pricingMeta } from '../../data/pricing';
+const minProject = Math.min(...projects.map((p) => p.price));
+const minPlan = Math.min(...managedPlans.map((p) => p.price));
+const paidTiers = softwareTiers.filter((t) => t.price);
+const minSoftware = Math.min(...paidTiers.map((t) => t.price as number));
+const ways = [
+  { k: 'A', name: 'Once-off intelligence projects', from: `From ${formatRand(minProject)}`, unit: 'per project', body: 'Assessments, Business DNA, roadmaps, positioning, audits and campaign blueprints with fixed scope and deliverables.', href: '/packages/#projects' },
+  { k: 'B', name: 'Monthly growth management', from: `From ${formatRand(minPlan)}`, unit: 'per month', body: 'Pulse Start, Pulse Advance and Pulse Intelligence: ongoing strategy, content, campaigns and reporting with defined monthly limits.', href: '/packages/#managed' },
+  { k: 'C', name: 'Pulse Intelligence software', from: `${formatRand(minSoftware)}+`, unit: 'per month, at launch', body: 'Self-serve access to the platform, from a free Explorer tier. In development: join the early-access list.', href: '/packages/#software' },
+];
+---
+<section class="cm section paper" aria-labelledby="cm-title">
+  <div class="wrap">
+    <header class="cm__head">
+      <span class="id">Act VI / Working together</span>
+      <h2 id="cm-title" class="headline">Clear scope. <span class="serif">Clear price.</span> Clear next step.</h2>
+      <p class="body">Three ways to work with us, priced separately so you only pay for what you use. Advertising spend is always separate from our fees.</p>
+    </header>
+    <ol class="cm__ways">
+      {ways.map((w) => (
+        <li class="cm__way">
+          <span class="cm__k">{w.k}</span>
+          <h3 class="title">{w.name}</h3>
+          <p class="cm__from"><span class="price price-lg">{w.from}</span> <span class="muted">{w.unit}</span></p>
+          <p class="cm__body">{w.body}</p>
+          <a class="link" href={w.href}>View details →</a>
+        </li>
+      ))}
+    </ol>
+    <p class="cm__note">{pricingMeta.statusNote} {pricingMeta.vatNote}</p>
+  </div>
+</section>
+<style>
+  .cm__head { display: grid; gap: 1.25rem; max-width: 52rem; }
+  .cm__ways { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--paper-ink); }
+  .cm__way { padding: 2rem clamp(1rem, 2.5vw, 2rem) 2rem 0; display: grid; gap: 1rem; align-content: start; }
+  .cm__way + .cm__way { border-left: 1px solid var(--paper-line); padding-left: clamp(1rem, 2.5vw, 2rem); }
+  .cm__k { font-family: var(--font-mono); font-size: .75rem; color: var(--paper-muted); }
+  .cm__from { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+  .cm__body { color: var(--text-2); font-size: .95rem; }
+  .cm__note { margin-top: 2.5rem; font-size: .82rem; color: var(--paper-muted); max-width: 70ch; }
+  @media (max-width: 860px) { .cm__ways { grid-template-columns: 1fr; } .cm__way + .cm__way { border-left: 0; border-top: 1px solid var(--paper-line); padding-left: 0; } }
+</style>

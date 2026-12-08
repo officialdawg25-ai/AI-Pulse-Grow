@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroSignal from '../components/home/HeroSignal.astro';
+import BusinessReality from '../components/home/BusinessReality.astro';
+import Ecosystem from '../components/home/Ecosystem.astro';
+import PlatformPreview from '../components/home/PlatformPreview.astro';
+import JourneyStrip from '../components/home/JourneyStrip.astro';
+import Commercial from '../components/home/Commercial.astro';
+import PackageExplorer from '../components/PackageExplorer.astro';
+import Principles from '../components/Principles.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site } from '../data/site';
+---
+<Base title={site.name} description="AI Pulse Grow connects business intelligence, growth strategy, creative direction, market and search intelligence, campaigns and performance measurement into one evidence-led growth operation for South African businesses.">
+  <HeroSignal />
+  <BusinessReality />
+  <Ecosystem />
+  <PlatformPreview />
+  <JourneyStrip />
+  <Commercial />
+  <PackageExplorer id="explorer-home" tone="ink" />
+  <Principles />
+  <FinalCta />
+</Base>

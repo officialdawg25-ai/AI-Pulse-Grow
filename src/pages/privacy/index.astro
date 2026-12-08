@@ -1,0 +1,19 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { site } from '../../data/site';
+---
+<Legal title="Privacy notice" description="How AI Pulse Grow collects, uses and protects personal information submitted through this website, in line with South Africa's Protection of Personal Information Act (POPIA)." path="/privacy/" updated="8 December 2026">
+  <p>This notice explains how {site.name} handles personal information submitted through this website, in line with the Protection of Personal Information Act, 2013 (POPIA).</p>
+  <h2>What we collect</h2>
+  <p>Through the business assessment and enquiry forms: your name, email address, and information about your business (name, industry, location, website, social channels, offering, stage, objectives, challenges, budget range and services of interest). We do not ask for identity numbers, banking details or passwords.</p>
+  <h2>Why we collect it</h2>
+  <p>Solely to respond to your enquiry, prepare a recommendation, consultation or proposal, and, if you become a customer, deliver the agreed work. We do not use it for marketing unless you separately opt in, and we do not sell it.</p>
+  <h2>Analytics</h2>
+  <p>This website currently does not load third-party analytics or advertising trackers. If that changes, this notice will be updated and, where required, consent requested first.</p>
+  <h2>Storage and retention</h2>
+  <p>Enquiries are processed by our website host and forwarded to the enquiry system we use to respond. Enquiries that do not lead to an engagement are deleted within 12 months unless you ask us to keep them.</p>
+  <h2>Your rights</h2>
+  <p>You may ask to access, correct or delete your personal information, or object to its processing. You may also lodge a complaint with the Information Regulator of South Africa.</p>
+  <h2>Contact</h2>
+  <p>{site.contactEmail ? <>Contact our information officer at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</> : 'Information officer contact details will be published here before the enquiry service goes live.'}</p>
+</Legal>

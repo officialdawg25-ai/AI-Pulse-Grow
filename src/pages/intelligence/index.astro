@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Ecosystem from '../../components/home/Ecosystem.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { disciplines } from '../../data/disciplines';
+import { breadcrumbLd } from '../../lib/seo';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Intelligence', href: '/intelligence/' }];
+---
+<Base title="The six intelligence disciplines" description="Business, Growth, Creative, Market & Search, Campaign and Performance Intelligence: six connected disciplines sharing one Business DNA, delivered by AI Pulse Grow." jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="Intelligence" title='Six disciplines. <span class="serif pulse">One shared understanding.</span>' lede="Each discipline answers a different commercial question. Together they form one loop: understand, decide, communicate, reach, act and learn." crumbs={crumbs} />
+
+  <section class="section--tight section">
+    <div class="wrap">
+      <ol class="ix">
+        {disciplines.map((d, i) => (
+          <li data-reveal>
+            <a href={`/intelligence/${d.slug}/`} class="ix__row">
+              <span class="ix__n">0{i + 1}</span>
+              <span class="ix__name">{d.name}{d.specialist && <span class="tag" style="margin-left:.75rem;vertical-align:middle">Specialist</span>}</span>
+              <span class="ix__q serif">{d.short}</span>
+              <span class="ix__go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section--tight section ink-1">
+    <div class="wrap split">
+      <div><span class="id">Why connected</span><h2 class="title" style="margin-top:1rem">Why one operation, not six suppliers</h2></div>
+      <div class="body">
+        <p>Most businesses buy these capabilities separately: a strategist here, a content writer there, someone else for search, another for ads, and a report nobody reads. Each supplier rebuilds their own picture of the business, and none of them is accountable for the whole.</p>
+        <p>AI Pulse Grow works from one Business DNA. A finding in Market & Search Intelligence changes the messaging in Creative Intelligence; a result in Performance Intelligence changes the priorities in Growth Intelligence. That feedback loop is where the compounding value is.</p>
+        <p>Campaign Intelligence is a specialist capability that sits across the others, connecting strategy, creative, audiences, channels and budget into coordinated execution.</p>
+      </div>
+    </div>
+  </section>
+
+  <Ecosystem />
+  <FinalCta />
+</Base>
+
+<style>
+  .ix { list-style: none; border-top: 1px solid var(--line); }
+  .ix__row { display: grid; grid-template-columns: 3rem minmax(0, 1.2fr) minmax(0, 1fr) 2rem; gap: 1.5rem; align-items: baseline; padding: 1.75rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .4s var(--ease), color .3s; }
+  .ix__row:hover { padding-left: .75rem; }
+  .ix__row:hover .ix__name, .ix__row:hover .ix__go { color: var(--pulse); }
+  .ix__n { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+  .ix__name { font-size: clamp(1.5rem, 3.4vw, 2.75rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+  .ix__q { font-size: 1.3rem; color: var(--text-2); }
+  .ix__go { font-size: 1.4rem; transition: transform .3s var(--ease); }
+  .ix__row:hover .ix__go { transform: translateX(4px); }
+  @media (max-width: 760px) { .ix__row { grid-template-columns: 2.25rem 1fr; } .ix__q { grid-column: 2; } .ix__go { display: none; } }
+</style>

@@ -1,0 +1,252 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { budgetRanges, businessStages, requestableServices } from '../../lib/enquiry';
+import { breadcrumbLd } from '../../lib/seo';
+import { site } from '../../data/site';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Get started', href: '/get-started/' }];
+const types = [
+  { id: 'assessment', label: 'Business assessment', hint: 'Tell us about your business and we recommend where to start.' },
+  { id: 'consultation', label: 'Consultation', hint: 'A conversation about a specific package or challenge.' },
+  { id: 'quotation', label: 'Quotation', hint: 'A written quote for a defined scope.' },
+  { id: 'early-access', label: 'Software early access', hint: 'Be contacted when Pulse Intelligence opens.' },
+];
+const steps = [
+  ['We review your submission', 'A specialist reads it. Target: a reply within two working days.'],
+  ['We reply with questions or a time to talk', 'Usually a 30-minute call. No charge and no obligation.'],
+  ['You receive a written proposal', 'Scope, deliverables, timeline and price, in writing.'],
+  ['Agreement and invoice', 'Work starts only after you accept the proposal. Once-off projects: 50% deposit.'],
+  ['Onboarding', 'We collect access and documents and begin Discovery.'],
+];
+---
+<Base title="Get started — business assessment" description="Tell AI Pulse Grow about your business to receive a recommended starting point, consultation or quotation. Nothing is charged by submitting." jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="Get started" title='Start with <span class="serif pulse">understanding.</span>' lede="A short business assessment gives us enough context to recommend a sensible first step. It takes about five minutes." crumbs={crumbs} />
+
+  <section class="section--tight section" style="padding-top:0">
+    <div class="wrap gs">
+      <form class="gs__form" data-enquiry novalidate>
+        <fieldset class="gs__set">
+          <legend class="gs__legend"><span>01</span>What would you like?</legend>
+          <div class="gs__types">
+            {types.map((t, i) => (
+              <label class="gs__type"><input type="radio" name="type" value={t.id} checked={i === 0} /><span><strong>{t.label}</strong><small>{t.hint}</small></span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="gs__set">
+          <legend class="gs__legend"><span>02</span>About you</legend>
+          <div class="gs__grid">
+            <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="120" /></div>
+            <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="gs__set">
+          <legend class="gs__legend"><span>03</span>About the business</legend>
+          <div class="gs__grid">
+            <div class="f"><label for="f-biz">Business name</label><input id="f-biz" name="businessName" autocomplete="organization" required maxlength="160" /></div>
+            <div class="f"><label for="f-ind">Industry</label><input id="f-ind" name="industry" required maxlength="120" placeholder="e.g. Hospitality, legal, retail" /></div>
+            <div class="f"><label for="f-loc">Location</label><input id="f-loc" name="location" required maxlength="120" placeholder="City or region" /></div>
+            <div class="f"><label for="f-web">Website <span class="opt">optional</span></label><input id="f-web" name="website" inputmode="url" maxlength="300" placeholder="yourbusiness.co.za" /></div>
+            <div class="f f--wide"><label for="f-soc">Social channels <span class="opt">optional</span></label><input id="f-soc" name="socials" maxlength="500" placeholder="e.g. Instagram @yourbusiness, Facebook page name" /></div>
+            <div class="f f--wide"><label for="f-off">Products and services</label><textarea id="f-off" name="offering" required maxlength="1500" rows="3" placeholder="What you sell, and to whom"></textarea></div>
+            <div class="f"><label for="f-stage">Business stage</label>
+              <select id="f-stage" name="stage" required><option value="">Choose…</option>{businessStages.map((s) => <option>{s}</option>)}</select></div>
+            <div class="f"><label for="f-budget">Budget range for our fees</label>
+              <select id="f-budget" name="budget" required><option value="">Choose…</option>{budgetRanges.map((s) => <option>{s}</option>)}</select>
+              <small class="hint">Excluding any advertising spend.</small></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="gs__set">
+          <legend class="gs__legend"><span>04</span>Goals and challenges</legend>
+          <div class="gs__grid">
+            <div class="f f--wide"><label for="f-obj">Main commercial objectives</label><textarea id="f-obj" name="objectives" required maxlength="1500" rows="3" placeholder="e.g. 30% more catering orders by June, enter a new area"></textarea></div>
+            <div class="f f--wide"><label for="f-chal">Current challenges <span class="opt">optional</span></label><textarea id="f-chal" name="challenges" maxlength="1500" rows="3"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="gs__set">
+          <legend class="gs__legend"><span>05</span>Services you are interested in <span class="opt">optional</span></legend>
+          <div class="gs__checks">
+            {requestableServices.map((s) => <label class="gs__check"><input type="checkbox" name="services" value={s} /><span>{s}</span></label>)}
+          </div>
+        </fieldset>
+
+        <div class="gs__hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="company_url" tabindex="-1" autocomplete="off" /></div>
+
+        <div class="gs__consent f">
+          <label class="gs__check"><input type="checkbox" name="consent" required /><span>I agree that AI Pulse Grow may use these details to respond to this enquiry, as described in the <a href="/privacy/">privacy notice</a>. They are not used for marketing without separate consent.</span></label>
+        </div>
+
+        <div class="gs__submit">
+          <button class="btn" type="submit" data-submit>Submit enquiry<span class="arrow" aria-hidden="true">→</span></button>
+          <p class="muted">Submitting does not create an obligation or a charge.</p>
+        </div>
+        <div class="gs__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+      </form>
+
+      <aside class="gs__aside" aria-labelledby="next-title">
+        <h2 id="next-title" class="label">What happens after you submit</h2>
+        <ol class="gs__steps">{steps.map(([t, b], i) => <li><span>0{i + 1}</span><div><strong>{t}</strong><p>{b}</p></div></li>)}</ol>
+        <p class="gs__privacy">We only ask for what we need to respond. We do not ask for ID numbers, banking details or passwords, and we will never ask for them by email.</p>
+        {site.contactEmail && <p class="gs__privacy">Prefer email? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gs { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .gs__form { display: grid; gap: 2.5rem; }
+  .gs__set { border: 0; padding: 0; margin: 0; }
+  .gs__legend { display: flex; gap: .8rem; align-items: baseline; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 1.25rem; padding: 0; }
+  .gs__legend > span:first-child { font-family: var(--font-mono); font-size: .72rem; color: var(--pulse); }
+  .opt { font-size: .75rem; font-weight: 400; color: var(--muted); }
+  .gs__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; }
+  .f { display: grid; gap: .4rem; align-content: start; }
+  .f--wide { grid-column: 1 / -1; }
+  .f label { font-size: .88rem; font-weight: 550; }
+  .f input, .f select, .f textarea { width: 100%; min-height: 48px; padding: .75rem .9rem; background: var(--ink-1); border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 1rem; transition: border-color .2s; }
+  .f textarea { resize: vertical; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--pulse); box-shadow: 0 0 0 3px var(--pulse-soft); }
+  .f [aria-invalid='true'] { border-color: #e5776b; }
+  .f .err { color: #f0a197; font-size: .82rem; }
+  .hint { color: var(--muted); font-size: .8rem; }
+  .gs__types { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .gs__type { position: relative; cursor: pointer; }
+  .gs__type input { position: absolute; opacity: 0; }
+  .gs__type span { display: grid; gap: .2rem; height: 100%; padding: .9rem 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius); transition: border-color .2s, background .2s; }
+  .gs__type small { color: var(--muted); font-size: .82rem; }
+  .gs__type input:checked + span { border-color: var(--pulse); background: var(--pulse-soft); }
+  .gs__type input:focus-visible + span { outline: 2px solid var(--pulse); outline-offset: 2px; }
+  .gs__checks { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.25rem; }
+  .gs__check { display: flex; gap: .7rem; align-items: flex-start; font-size: .93rem; cursor: pointer; }
+  .gs__check input { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--pulse); flex-shrink: 0; }
+  .gs__check a { color: var(--pulse); }
+  .gs__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .gs__submit { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .gs__submit .muted { font-size: .85rem; }
+  .gs__status:empty { display: none; }
+  .gs__status { padding: 1.25rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--line-strong); display: grid; gap: .6rem; }
+  .gs__status:global(.is-ok) { border-color: rgb(121 201 161 / .6); background: var(--grow-soft); }
+  .gs__status:global(.is-warn) { border-color: rgb(242 184 75 / .5); background: var(--pulse-soft); }
+  .gs__status :global(button) { justify-self: start; }
+  .gs__aside { position: sticky; top: 6rem; border-left: 1px solid var(--line); padding-left: 1.75rem; }
+  .gs__steps { list-style: none; margin-top: 1.25rem; display: grid; gap: 1.1rem; }
+  .gs__steps li { display: grid; grid-template-columns: 2rem 1fr; }
+  .gs__steps span { font-family: var(--font-mono); font-size: .7rem; color: var(--pulse); padding-top: .2rem; }
+  .gs__steps p { color: var(--text-2); font-size: .88rem; margin-top: .15rem; }
+  .gs__privacy { margin-top: 1.75rem; font-size: .82rem; color: var(--muted); }
+  @media (max-width: 900px) { .gs { grid-template-columns: 1fr; } .gs__aside { position: static; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 2rem; } }
+  @media (max-width: 600px) { .gs__grid, .gs__types, .gs__checks { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { validateEnquiry, fields } from '../../lib/enquiry';
+  import { track } from '../../scripts/track';
+
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry]')!;
+  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+
+  // Prefill from links such as the package explorer (?type=quotation&service=...&plan=...)
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  if (type) form.querySelector<HTMLInputElement>(`input[name="type"][value="${CSS.escape(type)}"]`)?.click();
+  params.getAll('service').forEach((s) => {
+    const box = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="services"]')).find((b) => b.value === s);
+    if (box) box.checked = true;
+  });
+  const plan = params.get('plan');
+  if (plan && ['start', 'advance', 'intelligence'].includes(plan)) {
+    const names: Record<string, string> = { start: 'Pulse Start', advance: 'Pulse Advance', intelligence: 'Pulse Intelligence' };
+    const obj = form.querySelector<HTMLTextAreaElement>('[name="objectives"]')!;
+    if (!obj.value) obj.placeholder = `Interested in ${names[plan]}. ${obj.placeholder}`;
+  }
+
+  const collect = () => {
+    const fd = new FormData(form);
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(fields)) out[key] = key === 'services' ? fd.getAll(key) : fd.get(key) ?? '';
+    out.consent = fd.get('consent') === 'on';
+    out.company_url = fd.get('company_url') || '';
+    return out;
+  };
+
+  const clearErrors = () => {
+    form.querySelectorAll('.err').forEach((e) => e.remove());
+    form.querySelectorAll('[aria-invalid]').forEach((e) => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+  };
+  const showErrors = (errors: Record<string, string>) => {
+    clearErrors();
+    let first: HTMLElement | null = null;
+    for (const [key, msg] of Object.entries(errors)) {
+      const input = form.querySelector<HTMLElement>(`[name="${key}"]`);
+      if (!input) continue;
+      const container = input.closest('.f, fieldset') as HTMLElement;
+      const p = document.createElement('p');
+      p.className = 'err'; p.id = `err-${key}`; p.textContent = msg;
+      container.appendChild(p);
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', p.id);
+      first ??= input;
+    }
+    first?.focus();
+  };
+
+  const setStatus = (cls: string, html: string) => {
+    status.className = `gs__status ${cls}`;
+    status.innerHTML = html;
+    status.focus();
+  };
+
+  const downloadCopy = (data: Record<string, unknown>) => {
+    const text = Object.entries(data).filter(([k]) => k !== 'company_url' && k !== 'consent')
+      .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    a.download = 'ai-pulse-grow-enquiry.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  const notSent = (data: Record<string, unknown>, reason: string) => {
+    setStatus('is-warn', `<strong>Your enquiry was not sent.</strong><p>${reason}</p><p>Nothing was stored. You can keep a copy of your answers so you do not have to type them again.</p><button type="button" class="btn btn--ghost" data-copy>Download a copy of my answers</button>`);
+    status.querySelector('[data-copy]')?.addEventListener('click', () => downloadCopy(data));
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = collect();
+    const result = validateEnquiry(data);
+    if (!result.ok) { showErrors(result.errors); return; }
+    clearErrors();
+    submit.disabled = true;
+    submit.firstChild!.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok && body.ok) {
+        track('enquiry_submit', { type: String(data.type) });
+        form.querySelectorAll('fieldset, .gs__consent, .gs__submit').forEach((el) => ((el as HTMLElement).hidden = true));
+        setStatus('is-ok', `<strong>Thank you. Your enquiry has been received.</strong><p>Reference: <code>${String(body.reference).replace(/[^A-Z0-9-]/g, '')}</code></p><p>A specialist will reply by email, with a target of two working days. Nothing has been charged.</p>`);
+      } else if (res.status === 422 && body.errors) {
+        showErrors(body.errors);
+      } else if (res.status === 429) {
+        notSent(data, 'Too many submissions from this connection. Please try again in an hour.');
+      } else if (res.status === 503 || res.status === 404 || res.status === 405) {
+        notSent(data, 'Our online enquiry service is not connected yet.');
+        track('enquiry_unavailable', { status: res.status });
+      } else {
+        notSent(data, body.message || 'Something went wrong on our side.');
+      }
+    } catch {
+      notSent(data, 'We could not reach our server. Please check your connection and try again.');
+    } finally {
+      submit.disabled = false;
+      submit.firstChild!.textContent = 'Submit enquiry';
+    }
+  });
+</script>

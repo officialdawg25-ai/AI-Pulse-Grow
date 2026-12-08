@@ -1,0 +1,17 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { commercialTerms } from '../../data/pricing';
+---
+<Legal title="Commercial terms" description="How AI Pulse Grow quotes, invoices and delivers work, including advertising spend, third-party costs and what we do and do not guarantee." path="/terms/" updated="8 December 2026">
+  <p>These terms summarise how we work. Each engagement is governed by the written proposal you accept, which takes precedence where it differs from this page.</p>
+  <h2>Key commitments</h2>
+  <ul>{commercialTerms.map((t) => <li>{t}</li>)}</ul>
+  <h2>Proposals and scope</h2>
+  <p>Prices on this website are proposed starting prices in South African rand, excluding VAT. A written proposal confirms scope, deliverables, assumptions, timeline and price. Work outside the agreed scope is quoted separately before it starts.</p>
+  <h2>Approvals</h2>
+  <p>We do not publish content, launch campaigns, commit advertising spend or change your accounts without written approval from an authorised person in your business. Turnaround targets assume approvals and inputs are provided on time.</p>
+  <h2>Software</h2>
+  <p>Pulse Intelligence software is not yet available for purchase. When it launches, subscriptions will be governed by separate software terms. Modules will not be charged for before they are available.</p>
+  <h2>Third parties</h2>
+  <p>Where technology implementation is required, we may refer you to Noctra Hours or another provider. Any such work is contracted, invoiced and delivered separately by that provider.</p>
+</Legal>

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { solutions, type Solution } from '../../data/solutions';
+import { projects, managedPlans, formatRand } from '../../data/pricing';
+import { breadcrumbLd } from '../../lib/seo';
+export function getStaticPaths() { return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props as { s: Solution };
+const plan = managedPlans.find((p) => p.id === s.plan)!;
+const first = s.startWith.map((id) => projects.find((p) => p.id === id)!);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Solutions', href: '/solutions/' }, { name: s.name, href: `/solutions/${s.slug}/` }];
+---
+<Base title={`For ${s.name.toLowerCase()}`} description={`${s.headline} ${s.situation}`} jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id={`Solutions · ${s.name}`} title={s.headline} lede={s.audience} crumbs={crumbs} />
+  <section class="section--tight section" style="padding-top:0">
+    <div class="wrap split">
+      <div><span class="id">The situation</span></div>
+      <div class="stack">
+        <p class="so__big">{s.situation}</p>
+        <p class="label">Common challenges</p>
+        <ul class="ticks body">{s.challenges.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section paper">
+    <div class="wrap">
+      <span class="id">Where we focus</span>
+      <ol class="so__focus">{s.focus.map((f, i) => <li><span>0{i + 1}</span><h2>{f.title}</h2><p>{f.body}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="section--tight section">
+    <div class="wrap split">
+      <div><span class="id">Recommended path</span><h2 class="title" style="margin-top:1rem">A sensible place to start</h2></div>
+      <ol class="so__path">
+        {first.map((p) => <li><span class="label">Once-off</span><a href={`/packages/#${p.id}`}>{p.name}</a><span class="price">{formatRand(p.price)}</span></li>)}
+        <li><span class="label">Then monthly</span><a href="/packages/#managed">{plan.name}</a><span class="price">{plan.from ? 'from ' : ''}{formatRand(plan.price)}/mo</span></li>
+      </ol>
+    </div>
+  </section>
+  <FinalCta />
+</Base>
+<style>
+  .so__big { font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.4; letter-spacing: -.02em; }
+  .so__focus { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
+  .so__focus li { border-top: 1px solid var(--paper-ink); padding-top: 1.25rem; display: grid; gap: .6rem; }
+  .so__focus span { font-family: var(--font-mono); font-size: .72rem; color: var(--paper-muted); }
+  .so__focus h2 { font-size: 1.4rem; letter-spacing: -.02em; }
+  .so__focus p { color: var(--text-2); }
+  .so__path { list-style: none; border-top: 1px solid var(--line); }
+  .so__path li { display: grid; grid-template-columns: 8rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .so__path a { font-size: 1.2rem; font-weight: 550; }
+  @media (max-width: 800px) { .so__focus { grid-template-columns: 1fr; } .so__path li { grid-template-columns: 1fr auto; } .so__path .label { grid-column: 1 / -1; } }
+</style>

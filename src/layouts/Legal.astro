@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { breadcrumbLd } from '../lib/seo';
+interface Props { title: string; description: string; path: string; updated: string }
+const { title, description, path, updated } = Astro.props;
+const crumbs = [{ name: 'Home', href: '/' }, { name: title, href: path }];
+---
+<Base title={title} description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
+  <PageHero id="Legal" title={title} crumbs={crumbs}><p class="muted" style="margin-top:1.5rem">Last updated {updated}. Draft for legal review before launch.</p></PageHero>
+  <div class="wrap legal"><slot /></div>
+</Base>
+<style>
+  .legal { max-width: calc(70ch + 2 * var(--gutter)); padding-bottom: var(--section); color: var(--text-2); }
+  .legal :global(h2) { color: var(--text); font-size: 1.35rem; margin: 2.5rem 0 .8rem; letter-spacing: -.02em; }
+  .legal :global(p + p), .legal :global(ul) { margin-top: 1em; }
+  .legal :global(ul) { padding-left: 1.25rem; display: grid; gap: .45rem; }
+</style>

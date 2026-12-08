@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+const areas = [
+  ['Business owner portal', 'View your Business DNA, deliverables, approvals and reports.'],
+  ['Pulse Intelligence platform', 'Software modules, starting with the first release.'],
+  ['Specialist and team workspace', 'Where AI Pulse Grow specialists deliver your work.'],
+  ['Administration and governance', 'Users, permissions, audit logs and usage.'],
+];
+---
+<Base title="Workspace" description="The AI Pulse Grow authenticated workspace is in development." noindex>
+  <PageHero id="Workspace · Not yet available" title='The workspace is <span class="serif pulse">being built.</span>' lede="There is no customer login yet. We will not ask you to create an account until there is something real behind it." />
+  <section class="section--tight section" style="padding-top:0">
+    <div class="wrap split">
+      <div><span class="id">Planned areas</span></div>
+      <dl class="dl">{areas.map(([a, b]) => <><dt>{a}</dt><dd>{b} <span class="tag tag--planned">Planned</span></dd></>)}</dl>
+    </div>
+    <div class="wrap" style="margin-top:3rem;display:flex;gap:.75rem;flex-wrap:wrap">
+      <a class="btn" href="/get-started/?type=early-access&service=Pulse+Intelligence+software+%28early+access%29">Join the early-access list<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="/pulse-intelligence/">See the platform roadmap</a>
+    </div>
+  </section>
+</Base>

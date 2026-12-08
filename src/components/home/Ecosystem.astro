@@ -1,0 +1,186 @@
+---
+import { disciplines } from '../../data/disciplines';
+const C = 320, R = 205;
+const nodes = disciplines.map((d, i) => {
+  const a = ((-90 + i * 60) * Math.PI) / 180;
+  const x = C + Math.cos(a) * R, y = C + Math.sin(a) * R;
+  const lx = C + Math.cos(a) * (R + 62), ly = C + Math.sin(a) * (R + 62);
+  const anchor = Math.abs(Math.cos(a)) < 0.2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end';
+  return { ...d, i, x, y, lx: anchor === 'middle' ? lx : C + Math.cos(a) * (R + 46), ly: anchor === 'middle' ? ly + (Math.sin(a) > 0 ? 6 : 4) : ly + 4, anchor };
+});
+const campaign = nodes.findIndex((n) => n.specialist);
+const short = (name: string) => name.replace(' Intelligence', '').replace(' & ', ' & ');
+---
+<section id="ecosystem" class="eco section ink-1" aria-labelledby="eco-title" data-eco>
+  <div class="wrap">
+    <header class="eco__head">
+      <span class="id">Act III / The intelligence ecosystem</span>
+      <h2 id="eco-title" class="headline" data-reveal>
+        One business. <span class="eco__dim">Multiple intelligence disciplines.</span> <span class="serif pulse">One connected operation.</span>
+      </h2>
+      <p class="lede" data-reveal>Six specialist disciplines share one core: your Business DNA. Each discipline adds to it and draws from it, so strategy, creative, campaigns and measurement work from the same understanding of your business. Select a discipline to see what it does.</p>
+    </header>
+
+    <div class="eco__body">
+      <figure class="eco__figure" aria-hidden="true">
+        <svg viewBox="0 0 640 640" class="eco__svg" data-eco-svg>
+          <defs>
+            <radialGradient id="coreGlow"><stop offset="0" stop-color="#f2b84b" stop-opacity=".45" /><stop offset="1" stop-color="#f2b84b" stop-opacity="0" /></radialGradient>
+          </defs>
+          <circle cx={C} cy={C} r={R + 62} class="eco__orbit eco__orbit--outer" />
+          <circle cx={C} cy={C} r={R} class="eco__orbit" />
+          <circle cx={C} cy={C} r={R * 0.55} class="eco__orbit eco__orbit--inner" />
+          {nodes.map((n) => (
+            <g class="eco__spoke" data-spoke={n.i}>
+              <line x1={C} y1={C} x2={n.x} y2={n.y} class="eco__line" />
+              <line x1={C} y1={C} x2={n.x} y2={n.y} class="eco__flow" style={`animation-delay:${n.i * -0.4}s`} />
+            </g>
+          ))}
+          {campaign >= 0 && nodes.filter((n) => n.i !== campaign && n.slug !== 'business-intelligence').map((n) => (
+            <path class="eco__bridge" data-bridge d={`M${nodes[campaign].x},${nodes[campaign].y} Q${C},${C} ${n.x},${n.y}`} />
+          ))}
+          <circle cx={C} cy={C} r="110" fill="url(#coreGlow)" class="eco__glow" />
+          <circle cx={C} cy={C} r="62" class="eco__core" />
+          <circle cx={C} cy={C} r="62" class="eco__beat" />
+          <text x={C} y={C - 6} text-anchor="middle" class="eco__coretext">PULSE CORE</text>
+          <text x={C} y={C + 12} text-anchor="middle" class="eco__coretext eco__coretext--sub">BUSINESS DNA</text>
+          {nodes.map((n) => (
+            <g class="eco__node" data-node={n.i}>
+              <circle cx={n.x} cy={n.y} r="30" class="eco__nodehalo" />
+              <circle cx={n.x} cy={n.y} r="22" class="eco__nodebody" />
+              <text x={n.x} y={n.y + 4} text-anchor="middle" class="eco__nodenum">0{n.i + 1}</text>
+              <text x={n.lx} y={n.ly} text-anchor={n.anchor} class="eco__label">{short(n.name)}</text>
+            </g>
+          ))}
+        </svg>
+      </figure>
+
+      <div class="eco__panelwrap">
+        <div class="eco__tabs" role="tablist" aria-label="Intelligence disciplines" data-tablist>
+          {disciplines.map((d, i) => (
+            <button class="eco__tab" role="tab" id={`eco-tab-${i}`} aria-controls={`eco-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={i} type="button">
+              <span class="eco__tabn">0{i + 1}</span>{d.name}{d.specialist && <span class="tag">Specialist</span>}
+            </button>
+          ))}
+        </div>
+        {disciplines.map((d, i) => (
+          <article class="eco__panel" role="tabpanel" id={`eco-panel-${i}`} aria-labelledby={`eco-tab-${i}`} data-panel={i} tabindex="0">
+            <span class="id id--plain">{d.code}</span>
+            <h3 class="title">{d.name}</h3>
+            <p class="eco__short serif">{d.short}</p>
+            <p class="body">{d.purpose}</p>
+            {d.specialist && <p class="eco__note">Campaign Intelligence is a specialist capability: it connects strategy, creative, audiences, channels and budgets into coordinated execution.</p>}
+            <div class="eco__cols">
+              <div>
+                <h4 class="label">Covers</h4>
+                <ul class="ticks">{d.topics.slice(0, 6).map((t) => <li>{t.name}</li>)}</ul>
+              </div>
+              <div>
+                <h4 class="label">You receive</h4>
+                <ul class="ticks">{d.deliverables.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            </div>
+            <a class="link" href={`/intelligence/${d.slug}/`} data-track={`eco_${d.slug}`}>Explore {d.name} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .eco__head { display: grid; gap: 1.75rem; max-width: 64rem; }
+  .eco__dim { color: var(--muted); }
+  .eco__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(3rem, 7vw, 5rem); align-items: start; }
+  .eco__figure { margin: 0; position: sticky; top: 6rem; }
+  .eco__panelwrap { min-width: 0; }
+  .eco__svg { width: 100%; height: auto; overflow: visible; }
+  .eco__orbit { fill: none; stroke: var(--line); stroke-width: 1; }
+  .eco__orbit--outer { stroke-dasharray: 2 6; }
+  .eco__orbit--inner { stroke-dasharray: 1 4; }
+  .eco__line { stroke: rgb(236 233 226 / .14); stroke-width: 1; transition: stroke .4s; }
+  .eco__flow { stroke: var(--pulse); stroke-width: 1.5; stroke-dasharray: 3 22; animation: flow 2.4s linear infinite; opacity: .55; transition: opacity .4s; }
+  @keyframes flow { to { stroke-dashoffset: -50; } }
+  .eco__bridge { fill: none; stroke: var(--grow); stroke-width: 1; stroke-dasharray: 2 5; opacity: .18; transition: opacity .4s; }
+  .eco__core { fill: var(--ink-0); stroke: var(--pulse); stroke-width: 1.5; }
+  .eco__beat { fill: none; stroke: var(--pulse); stroke-width: 1; transform-origin: 320px 320px; animation: beat 2.8s var(--ease) infinite; }
+  @keyframes beat { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.9); opacity: 0; } }
+  .eco__coretext { fill: var(--text); font: 600 13px var(--font-sans); letter-spacing: .16em; }
+  .eco__coretext--sub { fill: var(--muted); font: 500 9px var(--font-mono); letter-spacing: .14em; }
+  .eco__node { cursor: pointer; }
+  .eco__nodehalo { fill: transparent; stroke: transparent; transition: fill .4s, stroke .4s; }
+  .eco__nodebody { fill: var(--ink-2); stroke: var(--line-strong); stroke-width: 1; transition: fill .4s, stroke .4s; }
+  .eco__nodenum { fill: var(--text-2); font: 500 11px var(--font-mono); pointer-events: none; }
+  .eco__label { fill: var(--text-2); font: 550 15px var(--font-sans); letter-spacing: -.01em; transition: fill .3s; }
+  .eco__node:hover .eco__nodebody { stroke: var(--pulse); }
+  .eco__node.is-active .eco__nodebody { fill: var(--pulse); stroke: var(--pulse); }
+  .eco__node.is-active .eco__nodehalo { fill: var(--pulse-soft); stroke: rgb(242 184 75 / .35); }
+  .eco__node.is-active .eco__nodenum { fill: var(--ink-0); font-weight: 700; }
+  .eco__node.is-active .eco__label { fill: var(--text); }
+  .eco__spoke.is-active .eco__line { stroke: rgb(242 184 75 / .65); }
+  .eco__spoke.is-active .eco__flow { opacity: 1; }
+  .eco.is-campaign .eco__bridge { opacity: .75; }
+
+  .eco__tabs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .eco__tab { display: flex; align-items: center; gap: .9rem; text-align: left; padding: .8rem 0; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--text-2); font-size: 1rem; font-weight: 550; transition: color .25s, padding .35s var(--ease); }
+  .eco__tab:hover { color: var(--text); }
+  .eco__tab[aria-selected='true'] { color: var(--text); padding-left: .6rem; box-shadow: inset 2px 0 0 var(--pulse); }
+  .eco__tab .tag { margin-left: auto; }
+  .eco__tabn { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
+  .eco__panel { padding-top: 2rem; display: grid; gap: 1rem; }
+  .eco__panel:focus-visible { outline-offset: 8px; }
+  .eco__short { font-size: 1.45rem; color: var(--pulse); }
+  .eco__note { font-size: .9rem; color: var(--grow); border-left: 1px solid var(--grow); padding-left: .9rem; }
+  .eco__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: .5rem 1rem; }
+  .eco__cols .label { margin-bottom: .7rem; }
+  .eco__cols .ticks { font-size: .9rem; color: var(--text-2); }
+  :global(html:not(.js)) .eco__panel + .eco__panel { border-top: 1px solid var(--line); margin-top: 2rem; }
+
+  @media (max-width: 960px) {
+    .eco__body { grid-template-columns: 1fr; }
+    .eco__figure { position: relative; top: 0; max-width: 560px; margin-inline: auto; width: 100%; }
+    .eco__tabs { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; gap: .5rem; border: 0; padding-bottom: .5rem; scrollbar-width: none; }
+    .eco__tab { flex: 0 0 auto; border: 1px solid var(--line-strong); border-radius: 999px; padding: .55rem 1rem; scroll-snap-align: start; font-size: .88rem; }
+    .eco__tab[aria-selected='true'] { padding-left: 1rem; box-shadow: none; border-color: var(--pulse); background: var(--pulse-soft); }
+    .eco__tab .tag { display: none; }
+  }
+  @media (max-width: 600px) {
+    .eco__label { display: none; }
+    .eco__cols { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-eco]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const nodes = Array.from(root.querySelectorAll<SVGGElement>('[data-node]'));
+    const spokes = Array.from(root.querySelectorAll<SVGGElement>('[data-spoke]'));
+    const campaignIndex = tabs.findIndex((t) => t.querySelector('.tag'));
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      nodes.forEach((n, k) => n.classList.toggle('is-active', k === i));
+      spokes.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      root.classList.toggle('is-campaign', i === campaignIndex);
+      if (focus) tabs[i].focus();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const map: Record<string, number> = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: n - 1 };
+        if (e.key in map) { e.preventDefault(); select((map[e.key] + n) % n, true); }
+      });
+    });
+    nodes.forEach((n, i) => n.addEventListener('click', () => select(i)));
+    // Initial state without scrolling the page.
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === 0)); t.tabIndex = k === 0 ? 0 : -1; });
+    panels.forEach((p, k) => { p.hidden = k !== 0; });
+    nodes[0]?.classList.add('is-active');
+    spokes[0]?.classList.add('is-active');
+  }
+</script>

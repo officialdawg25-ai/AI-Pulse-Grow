@@ -1,0 +1,86 @@
+---
+import Logo from './Logo.astro';
+import { nav, primaryCta } from '../data/site';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="hdr" data-header>
+  <div class="hdr__bar wrap">
+    <a href="/" class="hdr__home" aria-label="AI Pulse Grow — home"><Logo /></a>
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hdr__actions">
+      <a class="btn hdr__cta" href={primaryCta.href} data-track="cta_header">{primaryCta.label}<span class="arrow" aria-hidden="true">→</span></a>
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <span class="hdr__burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mobile-nav" hidden data-menu>
+    <nav class="wrap" aria-label="Mobile">
+      <ul>
+        <li><a href="/">Home</a></li>
+        {nav.map((item, i) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}><span class="mnav__n">0{i + 1}</span>{item.label}</a></li>
+        ))}
+        <li><a href="/journey/">Customer journey</a></li>
+      </ul>
+      <a class="btn" href={primaryCta.href}>{primaryCta.label}<span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .4s var(--ease), border-color .4s; border-bottom: 1px solid transparent; }
+  .hdr.is-solid { background: rgb(6 7 8 / .82); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
+  .hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.5rem; }
+  .hdr__home { text-decoration: none; flex-shrink: 0; }
+  .hdr__nav ul { list-style: none; display: flex; gap: clamp(.9rem, 1.6vw, 1.8rem); }
+  .hdr__nav a { text-decoration: none; font-size: .88rem; color: var(--text-2); transition: color .2s; position: relative; padding-block: .4rem; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { color: var(--text); }
+  .hdr__nav a[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--pulse); transform: translateX(-50%); }
+  .hdr__actions { display: flex; align-items: center; gap: .75rem; }
+  .hdr__cta { min-height: 40px; padding: .55rem 1.05rem; font-size: .85rem; }
+  .hdr__toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; cursor: pointer; align-items: center; justify-content: center; }
+  .hdr__burger { display: grid; gap: 5px; width: 16px; }
+  .hdr__burger i { display: block; height: 1.5px; background: var(--text); transition: transform .3s var(--ease); }
+  .hdr__toggle[aria-expanded='true'] i:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .hdr__toggle[aria-expanded='true'] i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+
+  .mnav { position: fixed; inset: 4.5rem 0 0; background: var(--ink-0); overflow-y: auto; padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
+  .mnav ul { list-style: none; margin-bottom: 2rem; }
+  .mnav li a { display: flex; align-items: baseline; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 1.55rem; letter-spacing: -.02em; font-weight: 550; }
+  .mnav li a[aria-current='page'] { color: var(--pulse); }
+  .mnav__n { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
+
+  @media (max-width: 1080px) {
+    .hdr__nav { display: none; }
+    .hdr__toggle { display: inline-flex; }
+  }
+  @media (max-width: 420px) { .hdr__cta { display: none; } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const solid = () => header.classList.toggle('is-solid', window.scrollY > 24 || !menu.hidden);
+  solid();
+  window.addEventListener('scroll', solid, { passive: true });
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    solid();
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+</script>
