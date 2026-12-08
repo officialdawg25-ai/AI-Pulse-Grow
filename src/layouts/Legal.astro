@@ -8,11 +8,21 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: title, href: path }];
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site)]}>
   <PageHero id="Legal" title={title} crumbs={crumbs}><p class="muted" style="margin-top:1.5rem">Last updated {updated}. Draft for legal review before launch.</p></PageHero>
-  <div class="wrap legal"><slot /></div>
+  <div class="wrap legal">
+    <p class="notice legal__draft"><strong>Draft.</strong> This document has not yet been reviewed by a South African attorney. Items marked with a dashed underline are still to be confirmed by the business and must be completed before launch.</p>
+    <slot />
+  </div>
 </Base>
 <style>
   .legal { max-width: calc(70ch + 2 * var(--gutter)); padding-bottom: var(--section); color: var(--text-2); }
   .legal :global(h2) { color: var(--text); font-size: 1.35rem; margin: 2.5rem 0 .8rem; letter-spacing: -.02em; }
   .legal :global(p + p), .legal :global(ul) { margin-top: 1em; }
   .legal :global(ul) { padding-left: 1.25rem; display: grid; gap: .45rem; }
+  .legal :global(h3) { color: var(--text); font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
+  .legal :global(.tbc) { color: var(--text); border-bottom: 1px dashed var(--brand); padding-bottom: 1px; }
+  .legal :global(dl) { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: .5rem 1.5rem; margin-top: 1rem; }
+  .legal :global(dt) { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+  .legal :global(dd) { margin: 0; }
+  .legal :global(.legal__draft) { margin-top: 2rem; }
+  @media (max-width: 560px) { .legal :global(dl) { grid-template-columns: 1fr; gap: .2rem; } .legal :global(dd) { margin-bottom: .6rem; } }
 </style>

@@ -1,19 +1,98 @@
 ---
 import Legal from '../../layouts/Legal.astro';
-import { site } from '../../data/site';
+import { site, legal } from '../../data/site';
+const io = legal.informationOfficer;
 ---
-<Legal title="Privacy notice" description="How AI Pulse Grow collects, uses and protects personal information submitted through this website, in line with South Africa's Protection of Personal Information Act (POPIA)." path="/privacy/" updated="8 December 2026">
-  <p>This notice explains how {site.name} handles personal information submitted through this website, in line with the Protection of Personal Information Act, 2013 (POPIA).</p>
-  <h2>What we collect</h2>
-  <p>Through the business assessment and enquiry forms: your name, email address, and information about your business (name, industry, location, website, social channels, offering, stage, objectives, challenges, budget range and services of interest). We do not ask for identity numbers, banking details or passwords.</p>
-  <h2>Why we collect it</h2>
-  <p>Solely to respond to your enquiry, prepare a recommendation, consultation or proposal, and, if you become a customer, deliver the agreed work. We do not use it for marketing unless you separately opt in, and we do not sell it.</p>
-  <h2>Analytics</h2>
-  <p>This website currently does not load third-party analytics or advertising trackers. If that changes, this notice will be updated and, where required, consent requested first.</p>
-  <h2>Storage and retention</h2>
-  <p>Enquiries are processed by our website host and forwarded to the enquiry system we use to respond. Enquiries that do not lead to an engagement are deleted within 12 months unless you ask us to keep them.</p>
-  <h2>Your rights</h2>
-  <p>You may ask to access, correct or delete your personal information, or object to its processing. You may also lodge a complaint with the Information Regulator of South Africa.</p>
-  <h2>Contact</h2>
-  <p>{site.contactEmail ? <>Contact our information officer at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</> : 'Information officer contact details will be published here before the enquiry service goes live.'}</p>
+<Legal title="Privacy notice" description="How AI Pulse Grow collects, uses, shares and protects personal information, your rights under South Africa's Protection of Personal Information Act (POPIA), and how to reach our Information Officer." path="/privacy/" updated="8 December 2026">
+  <p>This notice explains how {site.name} collects and processes personal information through this website and in delivering our services, as required by the Protection of Personal Information Act 4 of 2013 (POPIA). It applies to visitors, people who send an enquiry, and contacts at client businesses.</p>
+
+  <h2 id="responsible-party">1. Who is responsible</h2>
+  <p>The responsible party for your personal information is:</p>
+  <dl>
+    <dt>Legal entity</dt><dd>{legal.entityName ?? <span class="tbc">Registered name of the operating company — to be confirmed</span>}{` (a ${site.parent} business)`}</dd>
+    <dt>Registration no.</dt><dd>{legal.registrationNumber ?? <span class="tbc">To be confirmed</span>}</dd>
+    <dt>Address</dt><dd>{legal.physicalAddress ?? <span class="tbc">Physical address — to be confirmed</span>}</dd>
+  </dl>
+
+  <h2 id="information-officer">2. Information Officer</h2>
+  <p>POPIA requires every responsible party to have an Information Officer who is accountable for compliance, handles requests from data subjects and works with the Information Regulator. Unless someone else is formally authorised, this is the head of the business. The Information Officer must be registered with the Information Regulator before the business processes personal information.</p>
+  <dl>
+    <dt>Name</dt><dd>{io.name ?? <span class="tbc">Information Officer's full name — to be confirmed</span>}</dd>
+    <dt>Role</dt><dd>{io.role ?? <span class="tbc">Position in the business — to be confirmed</span>}</dd>
+    <dt>Email</dt><dd>{io.email ? <a href={`mailto:${io.email}`}>{io.email}</a> : <span class="tbc">Dedicated privacy email — to be confirmed</span>}</dd>
+    {io.phone && <><dt>Phone</dt><dd>{io.phone}</dd></>}
+    {legal.deputyInformationOfficer && <><dt>Deputy</dt><dd>{legal.deputyInformationOfficer.name} · <a href={`mailto:${legal.deputyInformationOfficer.email}`}>{legal.deputyInformationOfficer.email}</a></dd></>}
+  </dl>
+
+  <h2 id="what">3. What we collect</h2>
+  <h3>When you send an enquiry or assessment request</h3>
+  <ul>
+    <li>Your name, email address and, if you give it, phone number and role.</li>
+    <li>Information about your business: name, industry, location, website and social channels, offering, stage, objectives, challenges, budget range and the services you are interested in.</li>
+    <li>Anything else you choose to write in free-text fields. Please do not include information about other people unless needed.</li>
+  </ul>
+  <h3>When you become a client</h3>
+  <ul>
+    <li>Contact details of the people we work with, approvals they give, and correspondence.</li>
+    <li>Business documents you share with us (for example brand guidelines, sales data or audience research). These can contain personal information about your customers; for that information you are the responsible party and we act as your operator under a written agreement (POPIA s20–21).</li>
+    <li>Billing details needed to invoice you. We do not store card numbers.</li>
+  </ul>
+  <h3>When you browse</h3>
+  <p>Our hosting provider processes technical data such as IP address, browser type and the pages requested, to deliver the site and protect it from abuse. This website does not currently use analytics, advertising or social-media trackers.</p>
+  <p>We do not ask for identity numbers, banking passwords or special personal information (such as health, religion or biometric data), and the site is not directed at children under 18.</p>
+
+  <h2 id="why">4. Why we use it, and on what basis</h2>
+  <ul>
+    <li><strong>Responding to your enquiry</strong> and preparing an assessment, consultation or proposal — because you asked us to (POPIA s11(1)(b): steps at your request to conclude a contract).</li>
+    <li><strong>Delivering agreed services</strong> — to perform our contract with your business (s11(1)(b)).</li>
+    <li><strong>Invoicing, tax and record-keeping</strong> — to comply with law (s11(1)(c)).</li>
+    <li><strong>Securing the website and preventing abuse</strong>, such as spam submissions — our legitimate interest (s11(1)(f)).</li>
+    <li><strong>Sending news or insights</strong> — only with your separate opt-in consent (s11(1)(a) and s69), which you can withdraw at any time.</li>
+  </ul>
+  <p>We do not sell personal information and do not use it for automated decisions that have legal or similarly significant effects on you (s71).</p>
+
+  <h2 id="ai">5. Use of AI tools</h2>
+  <p>We use AI tools to help analyse business information and draft work. We only put client information into AI services that contractually do not use it to train their models, we keep personal information out of prompts where it is not needed, and a person reviews every output before it is used or sent.</p>
+
+  <h2 id="sharing">6. Who we share it with</h2>
+  <p>We share personal information only with operators that process it on our behalf under written agreements requiring confidentiality and security (s20–21):</p>
+  <ul>
+    <li><strong>Website hosting and security</strong> — Cloudflare, Inc., which serves this site and passes enquiries on.</li>
+    <li><strong>Enquiry handling</strong> — {legal.enquiryOperator ?? <span class="tbc">the CRM or mailbox that receives enquiries — to be confirmed</span>}.</li>
+    <li><strong>Delivery partners</strong> — such as Noctra Hours, only if you agree to a referral for technology work.</li>
+    <li><strong>Professional advisers and authorities</strong> — accountants, auditors or regulators where the law requires.</li>
+  </ul>
+
+  <h2 id="transfers">7. Transfers outside South Africa</h2>
+  <p>Some of our providers store or process data outside South Africa (for example in the United States or European Union). We only use providers that are subject to laws, binding corporate rules or contracts giving protection substantially similar to POPIA, as required by section 72.</p>
+
+  <h2 id="security">8. How we protect it</h2>
+  <p>We apply reasonable technical and organisational measures (s19), including encrypted connections, access limited to the people who need it, server-side validation of submissions, rate limiting and no storage of form data on this website itself. If we have reasonable grounds to believe your information has been accessed by an unauthorised person, we will notify you and the Information Regulator as soon as reasonably possible (s22).</p>
+
+  <h2 id="retention">9. How long we keep it</h2>
+  <ul>
+    <li>Enquiries that do not lead to an engagement: deleted within 12 months, sooner on request.</li>
+    <li>Client records and correspondence: for the engagement plus 5 years, as required for tax and accounting records.</li>
+    <li>Marketing preferences: until you withdraw consent.</li>
+  </ul>
+
+  <h2 id="rights">10. Your rights</h2>
+  <p>You have the right to:</p>
+  <ul>
+    <li>ask whether we hold personal information about you and request a copy (s23; access requests are also governed by the Promotion of Access to Information Act, PAIA);</li>
+    <li>ask us to correct, update or delete information that is inaccurate, out of date, excessive or unlawfully obtained (s24);</li>
+    <li>object to processing based on legitimate interest, and to direct marketing at any time (s11(3));</li>
+    <li>withdraw consent where we rely on it, without affecting earlier processing;</li>
+    <li>lodge a complaint with the Information Regulator (s74).</li>
+  </ul>
+  <p>Contact the Information Officer (section 2) to exercise these rights. We will respond within a reasonable time and may need to confirm your identity first. Our PAIA manual {legal.paiaManualUrl ? <>is available <a href={legal.paiaManualUrl}>here</a></> : <span class="tbc">will be published here — to be confirmed</span>}.</p>
+
+  <h2 id="regulator">11. The Information Regulator</h2>
+  <p>If you are unhappy with how we have handled your information, please contact us first so we can try to resolve it. You may also complain directly to the Information Regulator (South Africa) through its website, <a href="https://inforegulator.org.za/" rel="noopener">inforegulator.org.za</a>.</p>
+
+  <h2 id="cookies">12. Cookies and similar technology</h2>
+  <p>This website does not set cookies of its own or use tracking pixels. Our hosting provider may set strictly necessary security cookies to tell people and automated traffic apart. If we add analytics later, we will update this notice and ask for consent first where required.</p>
+
+  <h2 id="changes">13. Changes</h2>
+  <p>We will update this notice when our practices change and show the date at the top. Material changes affecting clients will be communicated directly.</p>
 </Legal>

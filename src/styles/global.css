@@ -1,35 +1,42 @@
 /* ==========================================================================
    AI PULSE GROW — DESIGN SYSTEM
-   Palette is provisional: no official logo or brand assets exist in the
-   repository (see docs/AUDIT.md). All colour decisions live in these tokens
-   so the palette can be aligned to the official logo in one place.
+   Palette taken from the official AI PulseGrow logo:
+     brand orange #FC7834 · wordmark grey #AEAEAE · black.
+   Orange is reserved for meaning: the mark and network, active/selected
+   states, primary actions, focus and live signals. Everything decorative
+   (accents, labels, bullets) uses the wordmark grey.
    ========================================================================== */
 
 :root {
   /* Surfaces */
-  --ink-0: #060708;
-  --ink-1: #0c0e11;
-  --ink-2: #14171c;
-  --ink-3: #1d2128;
-  --line: rgb(236 233 226 / 0.1);
-  --line-strong: rgb(236 233 226 / 0.22);
+  --ink-0: #050505;
+  --ink-1: #0b0b0c;
+  --ink-2: #141415;
+  --ink-3: #1e1e20;
+  --line: rgb(236 236 236 / 0.1);
+  --line-strong: rgb(236 236 236 / 0.22);
 
   /* Text */
-  --text: #ece9e2;
-  --text-2: #b9b6ae;
-  --muted: #8b8a85;
+  --text: #ededed;
+  --text-2: #b8b8b8;
+  --muted: #8a8a8a;
 
-  /* Signal colours: THE PULSE (amber) and THE GROWTH (green). Used sparingly. */
-  --pulse: #f2b84b;
-  --pulse-soft: rgb(242 184 75 / 0.14);
+  /* Brand orange — reserved for meaningful emphasis (see header note). */
+  --brand: #fc7834;
+  --brand-soft: rgb(252 120 52 / 0.14);
+  --brand-line: rgb(252 120 52 / 0.45);
+  /* Accent for editorial emphasis: the logo's wordmark grey. */
+  --pulse: #aeaeae;
+  --pulse-soft: rgb(174 174 174 / 0.14);
+  /* Semantic green: verified information only. */
   --grow: #79c9a1;
   --grow-soft: rgb(121 201 161 / 0.14);
 
   /* Light editorial sections */
-  --paper: #f1ede4;
-  --paper-2: #e6e1d5;
-  --paper-ink: #131313;
-  --paper-muted: #5b5a55;
+  --paper: #efefed;
+  --paper-2: #e2e2df;
+  --paper-ink: #111111;
+  --paper-muted: #5a5a5a;
   --paper-line: rgb(19 19 19 / 0.12);
 
   /* Type */
@@ -68,11 +75,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; }
 
-:focus-visible { outline: 2px solid var(--pulse); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
 
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
-  background: var(--pulse); color: var(--ink-0); padding: .6rem 1rem; font-weight: 600; text-decoration: none;
+  background: var(--brand); color: var(--ink-0); padding: .6rem 1rem; font-weight: 600; text-decoration: none;
 }
 .skip-link:focus { top: 1rem; }
 
@@ -120,7 +127,7 @@ ul, ol { margin: 0; padding: 0; }
   font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--muted); display: inline-flex; align-items: center; gap: .6rem;
 }
-.id::before { content: ''; width: 6px; height: 6px; background: var(--pulse); border-radius: 50%; box-shadow: 0 0 0 3px var(--pulse-soft); }
+.id::before { content: ''; width: 5px; height: 5px; background: var(--muted); border-radius: 50%; }
 .id--plain::before { display: none; }
 /* 4. Explanatory body */
 .lede { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.5; color: var(--text-2); max-width: 40ch; text-wrap: pretty; }
@@ -134,6 +141,8 @@ ul, ol { margin: 0; padding: 0; }
 
 .muted { color: var(--muted); }
 .pulse { color: var(--pulse); }
+.paper .pulse { color: var(--paper-muted); }
+.brand { color: var(--brand); }
 .grow { color: var(--grow); }
 
 /* ---------- Buttons / links ---------- */
@@ -144,14 +153,14 @@ ul, ol { margin: 0; padding: 0; }
   background: var(--bg); color: var(--fg); text-decoration: none; font-weight: 600; font-size: .95rem;
   cursor: pointer; transition: transform .3s var(--ease), background .3s var(--ease), color .3s;
 }
-.btn:hover { transform: translateY(-1px); background: var(--pulse); color: var(--ink-0); }
+.btn:hover { transform: translateY(-1px); background: var(--brand); color: var(--ink-0); }
 .btn .arrow { transition: transform .3s var(--ease); }
 .btn:hover .arrow { transform: translateX(3px); }
 .btn--ghost { --bg: transparent; --fg: var(--text); border-color: var(--line-strong); }
 .btn--ghost:hover { background: var(--text); color: var(--ink-0); }
 .paper .btn { --bg: var(--paper-ink); --fg: var(--paper); }
 .paper .btn--ghost { --bg: transparent; --fg: var(--paper-ink); }
-.paper .btn:hover { background: var(--paper-ink); color: var(--pulse); }
+.paper .btn:hover { background: var(--brand); color: var(--paper-ink); }
 .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
 
 .link {
@@ -167,16 +176,16 @@ ul, ol { margin: 0; padding: 0; }
   letter-spacing: .12em; text-transform: uppercase; padding: .3rem .55rem; border: 1px solid var(--line-strong);
   border-radius: 999px; color: var(--text-2); white-space: nowrap;
 }
-.tag--dev { border-color: rgb(242 184 75 / .45); color: var(--pulse); }
+.tag--dev { border-color: var(--brand-line); color: var(--brand); }
 .tag--planned { color: var(--muted); }
 .tag--live { border-color: rgb(121 201 161 / .5); color: var(--grow); }
-.paper .tag--dev { color: #8a5a00; border-color: rgb(138 90 0 / .4); }
+.paper .tag--dev { color: #b2470e; border-color: rgb(178 71 14 / .4); }
 
 /* ---------- Lists ---------- */
 .ticks { list-style: none; }
 .ticks li { position: relative; padding-left: 1.5rem; }
 .ticks li + li { margin-top: .55rem; }
-.ticks li::before { content: ''; position: absolute; left: 0; top: .7em; width: .7rem; height: 1px; background: var(--pulse); }
+.ticks li::before { content: ''; position: absolute; left: 0; top: .7em; width: .7rem; height: 1px; background: var(--muted); }
 .ticks--x li::before { background: var(--muted); width: .55rem; transform: rotate(45deg); box-shadow: 0 0 0 0 transparent; }
 .ticks--x li::after { content: ''; position: absolute; left: 0; top: .7em; width: .55rem; height: 1px; background: var(--muted); transform: rotate(-45deg); }
 
@@ -199,7 +208,7 @@ ul, ol { margin: 0; padding: 0; }
 .page-hero .lede { margin-top: 2rem; }
 .page-hero__glow {
   position: absolute; top: -35%; right: -18%; width: min(62vw, 900px); aspect-ratio: 1; pointer-events: none;
-  background: radial-gradient(closest-side, rgb(242 184 75 / .085), rgb(242 184 75 / .02) 55%, transparent 100%);
+  background: radial-gradient(closest-side, rgb(252 120 52 / .06), rgb(252 120 52 / .015) 55%, transparent 100%);
 }
 
 .crumbs { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -213,7 +222,7 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 
 .notice {
-  border: 1px solid rgb(242 184 75 / .35); background: var(--pulse-soft); padding: 1rem 1.25rem;
+  border: 1px solid var(--line-strong); border-left: 2px solid var(--brand); background: var(--ink-1); padding: 1rem 1.25rem;
   border-radius: var(--radius); font-size: .95rem; color: var(--text);
 }
-.paper .notice { background: rgb(242 184 75 / .18); border-color: rgb(138 90 0 / .3); color: var(--paper-ink); }
+.paper .notice { background: var(--paper-2); border-color: var(--paper-line); border-left-color: var(--brand); color: var(--paper-ink); }

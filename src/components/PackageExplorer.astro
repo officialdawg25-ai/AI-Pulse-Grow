@@ -46,11 +46,11 @@ const { id = 'explorer', tone = 'paper' } = Astro.props;
   .px__opt span::before { content: ''; position: absolute; left: 1rem; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .55; }
   .px__opt input:checked + span { border-color: currentColor; background: rgb(19 19 19 / .05); font-weight: 550; }
   .px__opt input:checked + span::before { opacity: 1; background: radial-gradient(circle, currentColor 0 3px, transparent 4px); }
-  .px__opt input:focus-visible + span { outline: 2px solid #8a5a00; outline-offset: 2px; }
+  .px__opt input:focus-visible + span { outline: 2px solid var(--paper-ink); outline-offset: 2px; }
   .px__opt:hover span { border-color: currentColor; }
   .px__result { border: 1px solid var(--line-strong); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2rem); min-height: 20rem; display: grid; align-content: start; gap: 1rem; background: rgb(255 255 255 / .35); }
   .ink-1 .px__result { background: var(--ink-2); }
-  .ink-1 .px__opt input:checked + span { background: var(--pulse-soft); }
+  .ink-1 .px__opt input:checked + span { background: var(--brand-soft); box-shadow: inset 2px 0 0 var(--brand); }
   .px__empty { color: var(--muted); align-self: center; text-align: center; margin-block: auto; padding-block: 6rem; }
   .px__result :global(h3) { font-size: 1.6rem; letter-spacing: -.03em; line-height: 1.1; }
   .px__result :global(.px__price) { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -110,7 +110,7 @@ const steps = [
   .f label { font-size: .88rem; font-weight: 550; }
   .f input, .f select, .f textarea { width: 100%; min-height: 48px; padding: .75rem .9rem; background: var(--ink-1); border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 1rem; transition: border-color .2s; }
   .f textarea { resize: vertical; }
-  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--pulse); box-shadow: 0 0 0 3px var(--pulse-soft); }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
   .f [aria-invalid='true'] { border-color: #e5776b; }
   .f .err { color: #f0a197; font-size: .82rem; }
   .hint { color: var(--muted); font-size: .8rem; }
@@ -119,11 +119,11 @@ const steps = [
   .gs__type input { position: absolute; opacity: 0; }
   .gs__type span { display: grid; gap: .2rem; height: 100%; padding: .9rem 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius); transition: border-color .2s, background .2s; }
   .gs__type small { color: var(--muted); font-size: .82rem; }
-  .gs__type input:checked + span { border-color: var(--pulse); background: var(--pulse-soft); }
-  .gs__type input:focus-visible + span { outline: 2px solid var(--pulse); outline-offset: 2px; }
+  .gs__type input:checked + span { border-color: var(--brand); background: var(--brand-soft); }
+  .gs__type input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
   .gs__checks { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.25rem; }
   .gs__check { display: flex; gap: .7rem; align-items: flex-start; font-size: .93rem; cursor: pointer; }
-  .gs__check input { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--pulse); flex-shrink: 0; }
+  .gs__check input { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--brand); flex-shrink: 0; }
   .gs__check a { color: var(--pulse); }
   .gs__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .gs__submit { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
@@ -131,7 +131,7 @@ const steps = [
   .gs__status:empty { display: none; }
   .gs__status { padding: 1.25rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--line-strong); display: grid; gap: .6rem; }
   .gs__status:global(.is-ok) { border-color: rgb(121 201 161 / .6); background: var(--grow-soft); }
-  .gs__status:global(.is-warn) { border-color: rgb(242 184 75 / .5); background: var(--pulse-soft); }
+  .gs__status:global(.is-warn) { border-color: rgb(252 120 52 / .5); background: var(--brand-soft); }
   .gs__status :global(button) { justify-self: start; }
   .gs__aside { position: sticky; top: 6rem; border-left: 1px solid var(--line); padding-left: 1.75rem; }
   .gs__steps { list-style: none; margin-top: 1.25rem; display: grid; gap: 1.1rem; }

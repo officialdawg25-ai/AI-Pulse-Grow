@@ -18,10 +18,12 @@ The `functions/` directory is picked up automatically by Pages; `public/_headers
 ## Before going live
 
 - [ ] Confirm domain and set `PUBLIC_SITE_URL`.
-- [ ] Replace provisional logo/palette if an official logo exists (`src/components/Logo.astro`, tokens in `src/styles/global.css`, `public/favicon.svg`, then `node scripts/generate-images.cjs`).
+- [x] Official logo and palette applied (`src/components/Logo.astro`, `src/scripts/logo-mesh.ts`, tokens in `src/styles/global.css`; regenerate icons with `node scripts/generate-images.cjs`).
 - [ ] Set `contactEmail` (and phone/socials if real) in `src/data/site.ts`; this also completes the privacy notice.
 - [ ] Configure `ENQUIRY_WEBHOOK_URL` and submit a real test enquiry end to end.
-- [ ] Legal review of `/terms/` and `/privacy/` (marked as drafts).
+- [ ] Complete `legal` in `src/data/site.ts` (entity, registration/VAT, address, Information Officer, PAIA manual, enquiry operator) — every gap shows as a dashed marker on `/terms/` and `/privacy/`.
+- [ ] Register the Information Officer with the Information Regulator.
+- [ ] Legal review of `/terms/` and `/privacy/` (marked as drafts), then remove the draft notice in `src/layouts/Legal.astro`.
 - [ ] Validate pricing.
 - [ ] Verify the domain in Google Search Console and submit `/sitemap-index.xml`.
 - [ ] If analytics are added, update the privacy notice and CSP (`public/_headers`, `connect-src`/`script-src`).

@@ -23,7 +23,8 @@ npm run test:e2e      # browser tests, screenshots in test-results/
 | `src/data/disciplines.ts` | Six intelligence disciplines (drives home, index and detail pages) |
 | `src/data/journey.ts` | Customer journey stages and SLA targets |
 | `src/data/platform.ts` | Pulse Intelligence modules and honest status |
-| `src/data/site.ts` | Brand, principles, navigation, contact details (unset until confirmed) |
+| `src/data/site.ts` | Brand, principles, navigation, contact details and legal identity / Information Officer (unset until confirmed) |
+| `src/components/Logo.astro`, `src/scripts/logo-mesh.ts` | Official logo as live SVG and its breathing-network animation |
 | `src/styles/global.css` | Design tokens and type hierarchy |
 | `src/scripts/signal-field.ts` | Hero particle engine |
 | `src/lib/recommend.ts` | Package explorer logic |

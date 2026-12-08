@@ -25,7 +25,7 @@ const short = (name: string) => name.replace(' Intelligence', '').replace(' & ',
       <figure class="eco__figure" aria-hidden="true">
         <svg viewBox="0 0 640 640" class="eco__svg" data-eco-svg>
           <defs>
-            <radialGradient id="coreGlow"><stop offset="0" stop-color="#f2b84b" stop-opacity=".45" /><stop offset="1" stop-color="#f2b84b" stop-opacity="0" /></radialGradient>
+            <radialGradient id="coreGlow"><stop offset="0" stop-color="#fc7834" stop-opacity=".45" /><stop offset="1" stop-color="#fc7834" stop-opacity="0" /></radialGradient>
           </defs>
           <circle cx={C} cy={C} r={R + 62} class="eco__orbit eco__orbit--outer" />
           <circle cx={C} cy={C} r={R} class="eco__orbit" />
@@ -99,11 +99,11 @@ const short = (name: string) => name.replace(' Intelligence', '').replace(' & ',
   .eco__orbit--outer { stroke-dasharray: 2 6; }
   .eco__orbit--inner { stroke-dasharray: 1 4; }
   .eco__line { stroke: rgb(236 233 226 / .14); stroke-width: 1; transition: stroke .4s; }
-  .eco__flow { stroke: var(--pulse); stroke-width: 1.5; stroke-dasharray: 3 22; animation: flow 2.4s linear infinite; opacity: .55; transition: opacity .4s; }
+  .eco__flow { stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 3 22; animation: flow 2.4s linear infinite; opacity: .55; transition: opacity .4s; }
   @keyframes flow { to { stroke-dashoffset: -50; } }
   .eco__bridge { fill: none; stroke: var(--grow); stroke-width: 1; stroke-dasharray: 2 5; opacity: .18; transition: opacity .4s; }
-  .eco__core { fill: var(--ink-0); stroke: var(--pulse); stroke-width: 1.5; }
-  .eco__beat { fill: none; stroke: var(--pulse); stroke-width: 1; transform-origin: 320px 320px; animation: beat 2.8s var(--ease) infinite; }
+  .eco__core { fill: var(--ink-0); stroke: var(--brand); stroke-width: 1.5; }
+  .eco__beat { fill: none; stroke: var(--brand); stroke-width: 1; transform-origin: 320px 320px; animation: beat 2.8s var(--ease) infinite; }
   @keyframes beat { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.9); opacity: 0; } }
   .eco__coretext { fill: var(--text); font: 600 13px var(--font-sans); letter-spacing: .16em; }
   .eco__coretext--sub { fill: var(--muted); font: 500 9px var(--font-mono); letter-spacing: .14em; }
@@ -113,18 +113,18 @@ const short = (name: string) => name.replace(' Intelligence', '').replace(' & ',
   .eco__nodenum { fill: var(--text-2); font: 500 11px var(--font-mono); pointer-events: none; }
   .eco__label { fill: var(--text-2); font: 550 15px var(--font-sans); letter-spacing: -.01em; transition: fill .3s; }
   .eco__node:hover .eco__nodebody { stroke: var(--pulse); }
-  .eco__node.is-active .eco__nodebody { fill: var(--pulse); stroke: var(--pulse); }
-  .eco__node.is-active .eco__nodehalo { fill: var(--pulse-soft); stroke: rgb(242 184 75 / .35); }
+  .eco__node.is-active .eco__nodebody { fill: var(--brand); stroke: var(--brand); }
+  .eco__node.is-active .eco__nodehalo { fill: var(--brand-soft); stroke: rgb(252 120 52 / .35); }
   .eco__node.is-active .eco__nodenum { fill: var(--ink-0); font-weight: 700; }
   .eco__node.is-active .eco__label { fill: var(--text); }
-  .eco__spoke.is-active .eco__line { stroke: rgb(242 184 75 / .65); }
+  .eco__spoke.is-active .eco__line { stroke: rgb(252 120 52 / .65); }
   .eco__spoke.is-active .eco__flow { opacity: 1; }
   .eco.is-campaign .eco__bridge { opacity: .75; }
 
   .eco__tabs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
   .eco__tab { display: flex; align-items: center; gap: .9rem; text-align: left; padding: .8rem 0; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--text-2); font-size: 1rem; font-weight: 550; transition: color .25s, padding .35s var(--ease); }
   .eco__tab:hover { color: var(--text); }
-  .eco__tab[aria-selected='true'] { color: var(--text); padding-left: .6rem; box-shadow: inset 2px 0 0 var(--pulse); }
+  .eco__tab[aria-selected='true'] { color: var(--text); padding-left: .6rem; box-shadow: inset 2px 0 0 var(--brand); }
   .eco__tab .tag { margin-left: auto; }
   .eco__tabn { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
   .eco__panel { padding-top: 2rem; display: grid; gap: 1rem; }
@@ -141,7 +141,7 @@ const short = (name: string) => name.replace(' Intelligence', '').replace(' & ',
     .eco__figure { position: relative; top: 0; max-width: 560px; margin-inline: auto; width: 100%; }
     .eco__tabs { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; gap: .5rem; border: 0; padding-bottom: .5rem; scrollbar-width: none; }
     .eco__tab { flex: 0 0 auto; border: 1px solid var(--line-strong); border-radius: 999px; padding: .55rem 1rem; scroll-snap-align: start; font-size: .88rem; }
-    .eco__tab[aria-selected='true'] { padding-left: 1rem; box-shadow: none; border-color: var(--pulse); background: var(--pulse-soft); }
+    .eco__tab[aria-selected='true'] { padding-left: 1rem; box-shadow: none; border-color: var(--brand); background: var(--brand-soft); }
     .eco__tab .tag { display: none; }
   }
   @media (max-width: 600px) {

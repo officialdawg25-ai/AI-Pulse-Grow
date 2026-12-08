@@ -121,7 +121,7 @@ export function createSignalField({ canvas, count, dprCap }: FieldOptions) {
       }
       c.stroke();
       c.lineWidth = 1;
-      c.strokeStyle = `rgba(242,184,75,${0.4 * form})`;
+      c.strokeStyle = `rgba(252,120,52,${0.4 * form})`;
       c.beginPath();
       for (let k = 0; k < 6; k++) { c.moveTo(cx, cy); c.lineTo(xs[k], ys[k]); }
       c.stroke();
@@ -135,7 +135,7 @@ export function createSignalField({ canvas, count, dprCap }: FieldOptions) {
       for (let k = 0; k < 6; k++) {
         const s = (t * 0.35 + k / 6) % 1;
         const inward = k % 2 === 0 ? s : 1 - s;
-        c.fillStyle = `rgba(242,184,75,${0.85 * flow})`;
+        c.fillStyle = `rgba(252,120,52,${0.85 * flow})`;
         c.beginPath(); c.arc(xs[k] + (cx - xs[k]) * inward, ys[k] + (cy - ys[k]) * inward, 1.8, 0, Math.PI * 2); c.fill();
       }
     }
@@ -154,9 +154,9 @@ export function createSignalField({ canvas, count, dprCap }: FieldOptions) {
         a += Math.max(0, 1 - Math.abs(d - waveR) / 60) * 0.8 * (1 - expand * 0.6);
       }
       if (q.hub && form > 0.2) {
-        c.fillStyle = `rgba(242,184,75,${0.18 * form})`;
+        c.fillStyle = `rgba(252,120,52,${0.18 * form})`;
         c.beginPath(); c.arc(xs[i], ys[i], q.r * 3.2, 0, Math.PI * 2); c.fill();
-        c.fillStyle = `rgba(242,184,75,${clamp(a + form)})`;
+        c.fillStyle = `rgba(252,120,52,${clamp(a + form)})`;
       } else {
         c.fillStyle = `rgba(236,233,226,${clamp(a)})`;
       }
@@ -167,15 +167,15 @@ export function createSignalField({ canvas, count, dprCap }: FieldOptions) {
     if (pulse > 0.01) {
       const core = 6 + pulse * 10;
       const g = c.createRadialGradient(cx, cy, 0, cx, cy, core * 6);
-      g.addColorStop(0, `rgba(242,184,75,${0.55 * pulse})`);
-      g.addColorStop(1, 'rgba(242,184,75,0)');
+      g.addColorStop(0, `rgba(252,120,52,${0.55 * pulse})`);
+      g.addColorStop(1, 'rgba(252,120,52,0)');
       c.fillStyle = g; c.beginPath(); c.arc(cx, cy, core * 6, 0, Math.PI * 2); c.fill();
       c.fillStyle = `rgba(255,236,200,${pulse})`;
       c.beginPath(); c.arc(cx, cy, core * 0.55, 0, Math.PI * 2); c.fill();
       // Heartbeat rings
       for (let k = 0; k < 3; k++) {
         const ph = (t * 0.45 + k / 3) % 1;
-        c.strokeStyle = `rgba(242,184,75,${(1 - ph) * 0.45 * pulse})`;
+        c.strokeStyle = `rgba(252,120,52,${(1 - ph) * 0.45 * pulse})`;
         c.lineWidth = 1;
         c.beginPath(); c.arc(cx, cy, core + ph * R * 1.1, 0, Math.PI * 2); c.stroke();
       }
@@ -183,7 +183,7 @@ export function createSignalField({ canvas, count, dprCap }: FieldOptions) {
 
     // The expanding pulse wave
     if (expand > 0.01) {
-      c.strokeStyle = `rgba(242,184,75,${0.55 * (1 - expand)})`;
+      c.strokeStyle = `rgba(252,120,52,${0.55 * (1 - expand)})`;
       c.lineWidth = 1.5;
       c.beginPath(); c.arc(cx, cy, waveR, 0, Math.PI * 2); c.stroke();
     }

@@ -236,6 +236,32 @@ await check('robots.txt and sitemap reference the site', async () => {
     assert(drawn > 1000, 'canvas empty');
     await page.screenshot({ path: `${SHOTS}/reduced-motion-hero.png` });
   });
+  await check('reduced motion: logo network stays still', async () => {
+    const n = page.locator('.hdr svg[data-mesh] [data-n="0"]');
+    const a = await n.getAttribute('transform');
+    await page.waitForTimeout(600);
+    assert(a === (await n.getAttribute('transform')), 'logo moved under reduced motion');
+  });
+  await ctx.close();
+}
+
+// 6b. Logo: the network breathes continuously and links follow the people
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await check('logo: nodes move continuously and links stay attached', async () => {
+    await page.goto(BASE + '/privacy/', { waitUntil: 'networkidle' });
+    const svg = page.locator('.hdr svg[data-mesh]');
+    const read = () => svg.evaluate((s) => {
+      const n = s.querySelector('[data-n="5"]').getAttribute('transform');
+      const l = s.querySelector('line[data-a="1"][data-b="5"]');
+      return { n, x2: l.getAttribute('x2'), y2: l.getAttribute('y2') };
+    });
+    const a = await read(); await page.waitForTimeout(500); const b = await read();
+    assert(a.n !== b.n, 'logo is static');
+    assert(b.n === `translate(${b.x2} ${b.y2})`, `link detached: ${b.n} vs ${b.x2},${b.y2}`);
+    assert((await svg.locator('[data-n]').count()) === 13 && (await svg.locator('line').count()) === 23, 'wrong node/link count');
+  });
   await ctx.close();
 }
 

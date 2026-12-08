@@ -25,8 +25,8 @@ const phases = ['Signals', 'Connections', 'Network', 'Pulse', 'Intelligence'];
     </div>
 
     <div class="signal__layer signal__layer--c wrap" aria-hidden="true" data-layer-c>
-      <p class="signal__brand">AI Pulse Grow</p>
-      <p class="signal__brandline serif">Intelligence behind growth.</p>
+      <p class="signal__brand">AI PulseGrow</p>
+      <p class="signal__brandline">Amplify your presence, accelerate your growth</p>
     </div>
 
     <ol class="signal__phases wrap" aria-hidden="true" data-phases>
@@ -44,7 +44,7 @@ const phases = ['Signals', 'Connections', 'Network', 'Pulse', 'Intelligence'];
   .signal__backdrop {
     position: absolute; inset: 0;
     background:
-      radial-gradient(60% 50% at 70% 55%, rgb(242 184 75 / .07), transparent 70%),
+      radial-gradient(60% 50% at 70% 55%, rgb(252 120 52 / .05), transparent 70%),
       radial-gradient(1px 1px at 20% 30%, rgb(236 233 226 / .5), transparent 100%),
       radial-gradient(1px 1px at 80% 20%, rgb(236 233 226 / .4), transparent 100%),
       radial-gradient(1px 1px at 65% 75%, rgb(236 233 226 / .4), transparent 100%),
@@ -64,19 +64,19 @@ const phases = ['Signals', 'Connections', 'Network', 'Pulse', 'Intelligence'];
 
   .signal__layer--b, .signal__layer--c { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; }
   .signal__caption { position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text-2); }
-  .signal__layer--c { align-content: end; justify-items: center; text-align: center; gap: .75rem; padding-bottom: 14vh; }
+  .signal__layer--c { align-content: end; justify-items: center; text-align: center; gap: .75rem; padding-bottom: 11vh; }
   .signal__layer--c :global(svg) { color: var(--text); }
-  .signal__brand { font-size: clamp(2.6rem, 7.5vw, 6.5rem); font-weight: 650; letter-spacing: -.05em; text-transform: uppercase; line-height: .9; text-shadow: 0 0 60px rgb(6 7 8 / .9); }
-  .signal__brandline { font-size: clamp(1.4rem, 3vw, 2.4rem); color: var(--pulse); }
+  .signal__brand { font-size: clamp(2rem, 4.8vw, 4.2rem); font-weight: 600; letter-spacing: .14em; color: #c4c4c4; text-transform: uppercase; line-height: .9; text-shadow: 0 0 60px rgb(6 7 8 / .9); }
+  .signal__brandline { font-size: clamp(.66rem, 1.2vw, .9rem); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
 
   .signal__phases { position: absolute; left: 0; right: 0; bottom: 1.75rem; z-index: 3; list-style: none; display: none; gap: 1.5rem; justify-content: flex-end; font-family: var(--font-mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .signal.is-live .signal__phases { display: flex; }
   .signal__phases li { display: flex; gap: .45rem; align-items: center; transition: color .3s; }
   .signal__phases li span { opacity: .5; }
-  .signal__phases li.is-on { color: var(--pulse); }
+  .signal__phases li.is-on { color: var(--brand); }
   .signal__scrollhint { position: absolute; left: var(--gutter); bottom: 1.75rem; z-index: 3; display: none; align-items: center; gap: .6rem; font-family: var(--font-mono); font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
   .signal.is-live .signal__scrollhint { display: flex; }
-  .signal__scrollhint span { width: 1px; height: 28px; background: linear-gradient(var(--pulse), transparent); animation: hint 2s var(--ease) infinite; transform-origin: top; }
+  .signal__scrollhint span { width: 1px; height: 28px; background: linear-gradient(var(--brand), transparent); animation: hint 2s var(--ease) infinite; transform-origin: top; }
   @keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
   @media (max-width: 700px) {

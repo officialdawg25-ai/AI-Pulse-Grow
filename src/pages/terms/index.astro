@@ -1,17 +1,67 @@
 ---
 import Legal from '../../layouts/Legal.astro';
+import { site, legal } from '../../data/site';
 import { commercialTerms } from '../../data/pricing';
+const io = legal.informationOfficer;
 ---
-<Legal title="Commercial terms" description="How AI Pulse Grow quotes, invoices and delivers work, including advertising spend, third-party costs and what we do and do not guarantee." path="/terms/" updated="8 December 2026">
-  <p>These terms summarise how we work. Each engagement is governed by the written proposal you accept, which takes precedence where it differs from this page.</p>
-  <h2>Key commitments</h2>
+<Legal title="Terms of use and service" description="Terms for using the AI Pulse Grow website and for our services: proposals, fees, advertising spend, approvals, intellectual property, AI use, confidentiality and liability under South African law." path="/terms/" updated="8 December 2026">
+  <p>These terms apply to your use of this website (Part A) and to services we provide to your business (Part B). Each engagement is also governed by the written proposal you accept; where the proposal differs from these terms, the proposal wins.</p>
+
+  <h2 id="who">1. About us</h2>
+  <p>As required by section 43 of the Electronic Communications and Transactions Act 25 of 2002 (ECT Act):</p>
+  <dl>
+    <dt>Trading name</dt><dd>{site.name}, a {site.parent} business</dd>
+    <dt>Legal entity</dt><dd>{legal.entityName ?? <span class="tbc">Registered name and legal status — to be confirmed</span>}</dd>
+    <dt>Registration no.</dt><dd>{legal.registrationNumber ?? <span class="tbc">To be confirmed</span>}</dd>
+    <dt>VAT no.</dt><dd>{legal.vatNumber ?? <span class="tbc">To be confirmed, if registered</span>}</dd>
+    <dt>Address</dt><dd>{legal.physicalAddress ?? <span class="tbc">Physical address for service of legal documents — to be confirmed</span>}</dd>
+    <dt>Email</dt><dd>{site.contactEmail ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : <span class="tbc">To be confirmed</span>}</dd>
+    <dt>Information Officer</dt><dd>{io.name ?? <span class="tbc">To be confirmed</span>} (see the <a href="/privacy/#information-officer">privacy notice</a>)</dd>
+  </dl>
+
+  <h2 id="a">Part A — Using this website</h2>
+  <h3>2. Information on the site</h3>
+  <p>Content on this website is general information about our services, not professional advice for your specific situation. Prices shown are proposed starting prices in South African rand, excluding VAT, and are an invitation to request a proposal rather than an offer capable of acceptance. Descriptions of Pulse Intelligence software describe a product in development; features marked as planned or in development are not available.</p>
+  <h3>3. Acceptable use</h3>
+  <p>You may not use this website to send unlawful, misleading or harmful content, attempt to gain unauthorised access, overload or probe it for vulnerabilities without our written permission, or submit someone else's personal information without their authority.</p>
+  <h3>4. Intellectual property</h3>
+  <p>The {site.name} name, logo, text, design and code on this website belong to us or our licensors. You may share links and quote short extracts with attribution; any other reproduction needs our written permission.</p>
+  <h3>5. Links</h3>
+  <p>Links to other websites are provided for convenience. We are not responsible for their content or privacy practices.</p>
+  <h3>6. Availability</h3>
+  <p>We aim to keep the site available and accurate but do not guarantee it will be uninterrupted or error-free.</p>
+
+  <h2 id="b">Part B — Our services</h2>
+  <h3>7. Proposals and scope</h3>
+  <p>Every engagement starts with a written proposal stating scope, deliverables, assumptions, timeline, price and term. Work begins once you accept the proposal in writing and any initial invoice is paid. Work outside the agreed scope is quoted separately before it starts.</p>
+  <h3>8. Fees, advertising spend and payment</h3>
   <ul>{commercialTerms.map((t) => <li>{t}</li>)}</ul>
-  <h2>Proposals and scope</h2>
-  <p>Prices on this website are proposed starting prices in South African rand, excluding VAT. A written proposal confirms scope, deliverables, assumptions, timeline and price. Work outside the agreed scope is quoted separately before it starts.</p>
-  <h2>Approvals</h2>
-  <p>We do not publish content, launch campaigns, commit advertising spend or change your accounts without written approval from an authorised person in your business. Turnaround targets assume approvals and inputs are provided on time.</p>
-  <h2>Software</h2>
+  <p>Invoices are payable within 7 days unless the proposal says otherwise. We may pause work on accounts more than 14 days overdue after giving you written notice.</p>
+  <h3>9. Your responsibilities</h3>
+  <ul>
+    <li>Provide accurate information, access and approvals on time. Turnaround targets assume this.</li>
+    <li>Confirm you have the right to share any material you give us, including customer data and brand assets.</li>
+    <li>Remain responsible for your own legal, regulatory and advertising-platform compliance, and for decisions you make based on our recommendations.</li>
+  </ul>
+  <h3>10. Approvals</h3>
+  <p>We do not publish content, launch campaigns, commit advertising spend or change your accounts without written approval from a person you have authorised. Approval of a deliverable means you accept it for its intended use.</p>
+  <h3>11. Use of AI</h3>
+  <p>We use AI tools to assist with research, analysis and drafting. A person reviews all work before delivery. AI-assisted output can contain errors, so recommendations are labelled where they rest on inference rather than verified information, and important facts should be checked before you rely on them.</p>
+  <h3>12. Ownership of work</h3>
+  <p>Once paid for in full, you own the final deliverables created specifically for you. We keep ownership of our own methods, frameworks, templates, software and know-how, and grant you a licence to use any of them embedded in your deliverables for your business. Third-party materials (such as stock media or fonts) remain subject to their own licences. We may describe the general nature of our work for you only with your permission.</p>
+  <h3>13. Confidentiality and personal information</h3>
+  <p>Each party keeps the other's confidential information private and uses it only for the engagement. Where we process personal information on your behalf, we act as your operator under POPIA, process it only on your instructions, keep it secure and notify you of any compromise. See our <a href="/privacy/">privacy notice</a>.</p>
+  <h3>14. No guarantees of results</h3>
+  <p>Marketing outcomes depend on factors outside our control, including platforms, competitors and market conditions. We do not guarantee rankings, reach, followers, leads, sales or advertising returns. We commit to the agreed work, its quality and honest reporting.</p>
+  <h3>15. Liability</h3>
+  <p>To the extent permitted by law, our total liability arising from an engagement is limited to the fees you paid for that engagement in the three months before the claim arose, and neither party is liable for indirect or consequential loss, including lost profits. Nothing in these terms limits liability for fraud, gross negligence, or any right you have that cannot lawfully be excluded, including under the Consumer Protection Act 68 of 2008 where it applies.</p>
+  <h3>16. Term and termination</h3>
+  <p>Monthly services run for the term in the proposal, then continue month-to-month until either party gives 30 days' written notice. Either party may end an engagement immediately if the other materially breaches it and does not fix the breach within 14 days of written notice. You pay for work done up to the end date.</p>
+  <h3>17. Software</h3>
   <p>Pulse Intelligence software is not yet available for purchase. When it launches, subscriptions will be governed by separate software terms. Modules will not be charged for before they are available.</p>
-  <h2>Third parties</h2>
-  <p>Where technology implementation is required, we may refer you to Noctra Hours or another provider. Any such work is contracted, invoiced and delivered separately by that provider.</p>
+  <h3>18. Third parties and referrals</h3>
+  <p>Where technology implementation is needed, we may refer you to Noctra Hours or another provider. Any such work is contracted, invoiced and delivered separately by that provider.</p>
+
+  <h2 id="general">19. General</h2>
+  <p>These terms are governed by the law of the Republic of South Africa, and South African courts have jurisdiction. We may update these terms; the version in force when you accept a proposal applies to that engagement. If any part is found unenforceable, the rest remains in effect. Notices must be in writing, including by email to the addresses in section 1 or in your proposal.</p>
 </Legal>

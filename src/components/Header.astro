@@ -44,7 +44,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   .hdr__nav ul { list-style: none; display: flex; gap: clamp(.9rem, 1.6vw, 1.8rem); }
   .hdr__nav a { text-decoration: none; font-size: .88rem; color: var(--text-2); transition: color .2s; position: relative; padding-block: .4rem; }
   .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { color: var(--text); }
-  .hdr__nav a[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--pulse); transform: translateX(-50%); }
+  .hdr__nav a[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--brand); transform: translateX(-50%); }
   .hdr__actions { display: flex; align-items: center; gap: .75rem; }
   .hdr__cta { min-height: 40px; padding: .55rem 1.05rem; font-size: .85rem; }
   .hdr__toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; cursor: pointer; align-items: center; justify-content: center; }

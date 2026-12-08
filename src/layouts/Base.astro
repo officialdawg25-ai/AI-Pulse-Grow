@@ -40,8 +40,10 @@ const { title, description, image, noindex, jsonLd, bodyClass } = Astro.props;
     <script>
       import { initReveal } from '../scripts/reveal';
       import { bindTracking } from '../scripts/track';
+      import { initLogoMeshes } from '../scripts/logo-mesh';
       initReveal();
       bindTracking();
+      initLogoMeshes();
     </script>
   </body>
 </html>

@@ -1,22 +1,99 @@
 ---
 /**
- * Provisional mark (no official logo was found in the repository).
- * Concept: a signal (pulse waveform) passing through a ring (network),
- * resolving in a rising step (growth).
+ * Official AI PulseGrow mark, drawn as live SVG from the supplied logo:
+ * 13 connected people (nodes) and 23 links. src/scripts/logo-mesh.ts makes
+ * the network breathe in and out continuously (each node on its own phase,
+ * so links stretch and relax) and, on interactive instances, respond to the
+ * pointer. Static under prefers-reduced-motion and without JavaScript.
+ *
+ * variant: 'inline' = mark + wordmark on one line (header, footer)
+ *          'mark'   = mark only
+ *          'lockup' = mark, wordmark and tagline stacked (hero, final CTA)
  */
-interface Props { size?: number; withWordmark?: boolean; class?: string }
-const { size = 28, withWordmark = true, class: cls = '' } = Astro.props;
+interface Props {
+  size?: number;
+  variant?: 'inline' | 'mark' | 'lockup';
+  /** @deprecated use variant="mark" */
+  withWordmark?: boolean;
+  interactive?: boolean;
+  class?: string;
+}
+const { size = 34, withWordmark = true, interactive = false, class: cls = '' } = Astro.props;
+const variant = Astro.props.variant ?? (withWordmark ? 'inline' : 'mark');
+
+// Node positions traced from the official artwork (local units).
+const nodes: [number, number, number][] = [
+  [21, 92, 10], [97, 105, 15], [155, 55, 10], [290, 18, 10], [254, 104, 21],
+  [151, 174, 30], [245, 186, 15], [61, 205, 10], [111, 256, 10], [180, 265, 15],
+  [283, 242, 10], [44, 283, 15], [276, 310, 21],
+];
+const edges: [number, number][] = [
+  [1, 2], [1, 8], [2, 3], [2, 6], [2, 8], [3, 6], [3, 4], [3, 5], [4, 5], [5, 6], [5, 7], [6, 7],
+  [6, 8], [6, 9], [6, 10], [7, 11], [8, 9], [8, 12], [9, 12], [9, 10], [10, 11], [10, 13], [11, 13],
+].map(([a, b]) => [a - 1, b - 1]);
+
+// Small renderings: thicker links, larger nodes, no person glyphs.
+const unit = 344 / size; // viewBox units per CSS pixel
+const small = size < 56;
+const rScale = size <= 40 ? 1.7 : size <= 80 ? 1.25 : 1;
+const stroke = Math.max(3.4, (small ? 1.25 : 1.1) * unit);
+const glyphs = !small;
 ---
-<span class:list={['logo', cls]}>
-  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-    <circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5" />
-    <path d="M3.5 17.5h6l2.2-5.5 3.6 11 3-8.5 1.9 3h3.3l2.5-4h3.5" stroke="var(--pulse)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="16" cy="16" r="2" fill="currentColor" />
+<span class:list={['logo', `logo--${variant}`, cls]}>
+  <svg
+    class="logo__mark"
+    width={size}
+    height={size}
+    viewBox="-2 -6 316 350"
+    aria-hidden="true"
+    focusable="false"
+    data-mesh
+    data-interactive={interactive ? '' : undefined}
+  >
+    <g class="logo__links" stroke-width={stroke} stroke-linecap="round">
+      {edges.map(([a, b]) => (
+        <line data-a={a} data-b={b} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} />
+      ))}
+    </g>
+    {nodes.map(([x, y, r], i) => {
+      const R = r * rScale;
+      return (
+        <g class="logo__node" data-n={i} data-x={x} data-y={y} transform={`translate(${x} ${y})`}>
+          <g class="logo__nodein">
+            <circle r={R} />
+            {glyphs && (
+              <path
+                class="logo__person"
+                d={`M0 ${-0.62 * R}a${0.15 * R} ${0.15 * R} 0 1 1 0 ${0.3 * R}a${0.15 * R} ${0.15 * R} 0 1 1 0 ${-0.3 * R}Z` +
+                  `M${-0.2 * R} ${-0.26 * R}h${0.4 * R}v${0.42 * R}h${-0.06 * R}v${0.48 * R}h${-0.11 * R}v${-0.42 * R}h${-0.06 * R}v${0.42 * R}h${-0.11 * R}v${-0.48 * R}h${-0.06 * R}Z`}
+              />
+            )}
+          </g>
+        </g>
+      );
+    })}
   </svg>
-  {withWordmark && <span class="logo__word">AI Pulse <b>Grow</b></span>}
+  {variant === 'inline' && <span class="logo__word">AI PulseGrow</span>}
+  {variant === 'lockup' && (
+    <span class="logo__lock">
+      <span class="logo__word logo__word--lg">AI PulseGrow</span>
+      <span class="logo__tag">Amplify your presence, accelerate your growth</span>
+    </span>
+  )}
 </span>
+
 <style>
-  .logo { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); }
-  .logo__word { font-weight: 600; letter-spacing: -0.01em; font-size: 1.02rem; text-transform: uppercase; letter-spacing: .06em; font-size: .86rem; }
-  .logo__word b { font-weight: 600; color: var(--pulse); }
+  .logo { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); }
+  .logo__mark { overflow: visible; flex-shrink: 0; }
+  .logo__links line { stroke: var(--brand); }
+  .logo__node circle { fill: var(--brand); }
+  .logo__person { fill: var(--ink-0); }
+  /* Wordmark: grey, wide-tracked, as in the official artwork. "PulseGrow" is one word. */
+  .logo__word { font-weight: 600; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; color: #c4c4c4; white-space: nowrap; }
+  .logo--lockup { flex-direction: column; gap: clamp(1.25rem, 3vw, 2.25rem); text-align: center; }
+  .logo__lock { display: grid; gap: .9rem; justify-items: center; }
+  .logo__word--lg { font-size: clamp(1.6rem, 4.6vw, 3.6rem); letter-spacing: .14em; font-weight: 600; color: #b9b9b9; }
+  .logo__tag { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: .12em; font-size: clamp(.62rem, 1.1vw, .82rem); color: var(--brand); font-weight: 500; }
+  :global(.paper) .logo__person { fill: var(--paper); }
+  :global(.paper) .logo__word { color: var(--paper-muted); }
 </style>

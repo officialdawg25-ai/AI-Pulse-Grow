@@ -22,6 +22,37 @@ export const site = {
   socials: [] as { label: string; href: string }[],
 };
 
+/**
+ * Legal identity, required on the privacy notice (POPIA) and terms
+ * (ECT Act s43). Every null renders as a visible "to be confirmed" marker
+ * so the drafts cannot go live looking complete when they are not.
+ */
+export const legal = {
+  /** Registered legal name of the responsible party, e.g. "Orion Ventures (Pty) Ltd t/a AI PulseGrow". */
+  entityName: null as string | null,
+  registrationNumber: null as string | null,
+  vatNumber: null as string | null,
+  physicalAddress: null as string | null,
+  /**
+   * Information Officer (POPIA s55; PAIA s1). By law this is the head of the
+   * private body (for a company, the CEO / managing director or equivalent)
+   * unless that person has authorised someone else. Must be registered with
+   * the Information Regulator before processing begins.
+   */
+  informationOfficer: {
+    name: null as string | null,
+    role: null as string | null,
+    email: null as string | null,
+    phone: null as string | null,
+  },
+  /** Optional deputy (POPIA s56). */
+  deputyInformationOfficer: null as null | { name: string; email: string },
+  /** Where the PAIA manual will be published (PAIA s51). */
+  paiaManualUrl: null as string | null,
+  /** Who receives enquiries after the website (CRM, automation, mailbox). */
+  enquiryOperator: null as string | null,
+};
+
 export const principles = [
   {
     id: 'evidence',

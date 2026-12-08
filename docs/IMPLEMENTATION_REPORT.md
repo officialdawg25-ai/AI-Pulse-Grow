@@ -10,10 +10,9 @@ The repository contained a single `README.md` with a heading and nothing else: n
 
 | Decision | Why |
 |---|---|
-| Near-black environment with warm paper (`#f1ede4`) editorial sections | Restrained, cinematic, readable; avoids generic SaaS look |
-| Two signal colours only: **Pulse amber** `#f2b84b` and **Growth green** `#79c9a1` | Deliberately not purple/neon; amber reads as signal/heat, green as growth. **Provisional** — no official logo existed to derive the palette from; all colours are tokens in `src/styles/global.css` |
+| Palette taken from the official logo: near-black `#050505`, greys (`#ededed` text, `#aeaeae` wordmark grey as the secondary accent) and **brand orange `#fc7834`** | Orange is reserved for meaning: the logo, the primary action on hover, focus rings, the selected/active state (ecosystem node, tabs, explorer choice, form selections), live signals in motion pieces and draft markers. Labels, numbers, italic accents and hovers stay grey, so orange always signals "this is the one". Green `#79c9a1` is kept only for growth/approval states. All tokens in `src/styles/global.css` |
 | Type hierarchy: Inter Tight (display, editorial headlines, UI), Instrument Serif italic (editorial accents), JetBrains Mono (technical identifiers like `INT/01`) | Six distinct roles: cinematic display, editorial headline, technical identifier, body, interface label, pricing (tabular numerals). Self-hosted, latin subsets ~130 KB |
-| Provisional mark: a pulse waveform crossing a network ring, ending in a rising step | Encodes Pulse / Network / Flow / Growth. Replace if an official logo exists |
+| **Official mark, live**: the supplied logo redrawn as SVG (13 people, 23 links) in `src/components/Logo.astro`; `src/scripts/logo-mesh.ts` makes the network breathe in and out continuously, each person on its own phase so links stretch and relax; large instances lean towards the pointer | Expresses interconnection without a video or library (≈1 KB gz). One shared animation loop, paused off-screen and in background tabs, static under reduced motion and without JS. Small sizes drop the person glyphs and thicken links to stay legible. Favicon, `og.png` and `logo.png` generated from the same node map (`scripts/generate-images.cjs`) |
 | Visual concepts expressed through motion: particles → connections → network → pulse → identity | The brand becomes recognisable without the logo |
 
 Copy follows the brief’s standard: every section answers a commercial question; no vague superlatives, fabricated statistics, testimonials, client logos or ranking guarantees.
@@ -34,7 +33,7 @@ Copy follows the brief’s standard: every section answers a commercial question
 | `/insights/` + 3 articles | Original educational writing (Business DNA, attribution limits, prioritisation) |
 | `/about/` | Philosophy, Signal→Network→Flow→Growth method, principles, Orion Ventures / Noctra Hours operating model |
 | `/get-started/` | Business assessment / consultation / quotation / early-access form |
-| `/terms/`, `/privacy/` | Plain-language drafts (POPIA-aligned) for legal review |
+| `/terms/`, `/privacy/` | Full drafts for legal review. Privacy: responsible party, **Information Officer** (configurable in `src/data/site.ts` → `legal.informationOfficer`), what/why with POPIA s11 bases, AI use, operators, s72 cross-border transfers, s19 security and s22 breach notification, retention, s23–24 rights, Information Regulator, PAIA manual, cookies. Terms: ECT Act s43 disclosures, website use, proposals, fees and ad spend, approvals, AI use, IP, confidentiality/operator role, no-guarantee, liability (CPA-aware), termination, SA law. Unconfirmed facts render as visible dashed "to be confirmed" markers |
 | `/workspace/` | Honest “not yet available” page (noindex) — no fake login |
 | `404` | Branded not-found page |
 
@@ -86,7 +85,7 @@ Remaining: confirm production domain (`PUBLIC_SITE_URL`), verify in Google Searc
 |---|---|
 | `astro check` (TypeScript + Astro) | 0 errors, 0 warnings |
 | Unit tests (`npm test`) | **18/18 pass** — recommendation matrix, validation/sanitisation, Pages Function: 503 unconfigured, 422, 403 cross-origin & `null` origin, 400 honeypot, 415, 200 forward with token, 502 destination failure, 429 rate limit |
-| Browser tests (`npm run test:e2e`, Chromium) | **41/41 pass** — all 26 routes 200 with one h1, valid JSON-LD, unique titles, no console errors; 24 internal link targets resolve; no horizontal overflow on Pixel 5 for every route; mobile menu + Escape; explorer 9/9 combinations; explorer → form prefill; ecosystem tabs click + arrow keys + focus; form: empty-submit errors and focus, no-backend “not sent”, 503, 422 mapping, 200 confirmation; reduced-motion static hero; no-JS content visible |
+| Browser tests (`npm run test:e2e`, Chromium) | **43/43 pass** — logo network moves with links attached, and stays still under reduced motion; — all 26 routes 200 with one h1, valid JSON-LD, unique titles, no console errors; 24 internal link targets resolve; no horizontal overflow on Pixel 5 for every route; mobile menu + Escape; explorer 9/9 combinations; explorer → form prefill; ecosystem tabs click + arrow keys + focus; form: empty-submit errors and focus, no-backend “not sent”, 503, 422 mapping, 200 confirmation; reduced-motion static hero; no-JS content visible |
 | Hero under 4× CPU throttling, Galaxy S9+ viewport | **59 fps** while scrolling the full sequence |
 | Homepage HTML | 15.9 KB gzipped |
 | Visual inspection | Desktop and mobile screenshots reviewed; fixes made for: hero headline overflowing the viewport, collapsed whitespace in headlines, ecosystem panels all showing (`hidden` overridden by `display:grid`), mobile layout widened by the ecosystem tab row, clipped hero glow, muddy first hero transition, unlabeled campaign motif, static network behind headline in reduced motion |
@@ -101,14 +100,14 @@ Outstanding risks: CSP allows `'unsafe-inline'` scripts (Astro inlines one tiny 
 
 ## J. Deployment
 
-**Not deployed. No preview URL exists.** Blocker: no Cloudflare account access or credentials in this session. The repository is ready for Cloudflare Pages (build `npm run build`, output `dist`, `functions/` auto-detected). Steps: [`DEPLOYMENT.md`](DEPLOYMENT.md).
+**Not deployed to Cloudflare.** Blocker: no Cloudflare account access or credentials in this session. A private **review preview** of the static build is hosted as a claude.ai artifact (owner-only until shared): https://claude.ai/artifact/Wzvq4fxQhAFStCHHkNV1u2 . It is a copy with links rewritten to relative paths; the Pages Function does not run there, so the form correctly reports that enquiries are not sent. The repository is ready for Cloudflare Pages (build `npm run build`, output `dist`, `functions/` auto-detected). Steps: [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ## K. Remaining work (prioritised)
 
 1. **Connect Cloudflare Pages** and set `PUBLIC_SITE_URL` → first verified preview URL. *(Blocked on account access.)*
 2. **Enquiry destination**: set `ENQUIRY_WEBHOOK_URL` (CRM or automation) and publish a contact email — until then visitors are told plainly their enquiry was not sent. *(Blocked on business decision.)*
-3. **Official logo and palette**: replace provisional mark/tokens if they exist. *(Blocked on assets.)*
-4. Legal review of terms and privacy; appoint and name an information officer (POPIA).
+3. **Legal details**: fill `legal` in `src/data/site.ts` (registered entity, registration and VAT numbers, address, Information Officer name/role/email, PAIA manual link, enquiry operator), register the Information Officer with the Information Regulator, then have an attorney review `/terms/` and `/privacy/`. *(Blocked on business details.)*
+4. **Brand name spelling**: the logo reads "AI PULSEGROW" (one word); site copy still says "AI Pulse Grow". Confirm which is correct, then update `site.name`.
 5. Validate proposed pricing with early customers; measure delivery hours to complete the profitability template.
 6. Search Console verification and sitemap submission; analytics with consent.
 7. Create a dedicated Supabase project; review and apply the proposed schema with RLS tests; build authentication and the first-release modules.
