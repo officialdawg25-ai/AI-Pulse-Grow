@@ -1,0 +1,14 @@
+name = "ai-pulse-grow-source-ingestion"
+main = "index.js"
+compatibility_date = "2026-12-04"
+workers_dev = true
+usage_model = "standard"
+
+[[r2_buckets]]
+binding = "SOURCE_BUCKET"
+bucket_name = "ai-pulse-grow-sources"
+
+[vars]
+SUPABASE_URL = "https://bqfctpypxzlqojnyrpcf.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_lBC_cprlz_gh5gZVTf2KCA_fvVPqgYy"
+APP_ORIGIN = "https://ai-pulse-grow.pages.dev"
