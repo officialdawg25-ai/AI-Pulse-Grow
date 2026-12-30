@@ -1,0 +1,4 @@
+project_id = "ai-pulse-grow"
+
+[functions.orion-status]
+verify_jwt = false
